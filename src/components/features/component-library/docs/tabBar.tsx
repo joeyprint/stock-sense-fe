@@ -47,7 +47,7 @@ export const tabBarDoc: ComponentDocData = {
       good: false,
       text: 'ใส่เกิน 5 แท็บ หรือมีแต่ไอคอน',
       preview: (
-        <div className="flex gap-4 rounded-lg border border-border bg-white px-4 py-2 [&_svg]:size-5">
+        <div className="flex max-w-full justify-between gap-1 rounded-lg border border-border bg-white px-3 py-2 sm:gap-4 [&_svg]:size-5">
           <HouseIcon aria-hidden />
           <SearchIcon aria-hidden />
           <BookOpenIcon aria-hidden />

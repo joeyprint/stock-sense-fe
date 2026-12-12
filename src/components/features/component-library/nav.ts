@@ -1,4 +1,5 @@
-import { CATALOG, LIBRARY_ROOT } from './catalog';
+import { CATALOG } from './catalog';
+import { LIBRARY_ROOT } from './catalogItem';
 
 // Sidebar of the local /components-library, grouped like the Hi-fi Docs boards.
 /** No href = designed in the Hi-fi but not built yet. heading = small sub-group label. */

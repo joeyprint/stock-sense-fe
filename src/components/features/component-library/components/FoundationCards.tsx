@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { LIBRARY_ROOT } from '../catalog';
+import { LIBRARY_ROOT } from '../catalogItem';
 import { PaletteStrips } from './PaletteSwatches';
 import { TypeScale } from './TypeScale';
 
