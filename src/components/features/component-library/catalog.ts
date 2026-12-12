@@ -93,7 +93,12 @@ export const CATALOG: CatalogGroup[] = [
         meta: '3 variant · 6 สี · 5 สัญญาณ',
         href: `${LIBRARY_ROOT}/chip`,
       },
-      { name: 'Price change', description: 'ราคาขึ้นลง สีคู่ ▲▼ เสมอ', meta: 'ขึ้น · ลง · ไม่เปลี่ยน' },
+      {
+        name: 'Price change',
+        description: 'ราคาขึ้นลง สีคู่ ▲▼ เสมอ',
+        meta: 'ขึ้น · ลง · ไม่เปลี่ยน',
+        href: `${LIBRARY_ROOT}/price-change`,
+      },
       { name: 'Chart', description: 'กราฟราคาพร้อมช่วงเวลา', meta: 'เส้น · แท่งเทียน · Indicator' },
       { name: 'Portfolio card', description: 'การ์ดมูลค่าพอร์ตสไตล์บัตร', meta: 'มือถือ · desktop' },
       {

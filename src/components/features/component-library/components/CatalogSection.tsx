@@ -12,6 +12,7 @@ import { CATALOG } from '../catalog';
 import { ComboboxDemo } from './demos/ComboboxDemo';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { signals } from '../docs/chip';
+import { PriceChange } from '@/components/ui/PriceChange';
 import { watchlistRow } from '../docs/skeleton';
 import { ToastPicture } from '../docs/toast';
 import { ComponentCard } from './ComponentCard';
@@ -38,6 +39,12 @@ const PREVIEWS: Record<string, ReactNode> = {
     <EmptyState illustration="watchlist" title="ยังไม่มีหุ้น" headingLevel={3} className="py-0" />
   ),
   'Chip & Signal': signals,
+  'Price change': (
+    <div className="flex gap-3">
+      <PriceChange value={2.14} />
+      <PriceChange value={-0.69} />
+    </div>
+  ),
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
