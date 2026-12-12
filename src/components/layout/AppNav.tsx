@@ -1,27 +1,34 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { ChatLauncher } from './ChatLauncher';
-import { HeaderActions, SearchLink } from './HeaderLinks';
+import { HeaderActions } from './HeaderLinks';
 import { activeHref, CHAT_PAGE, NAV_ITEMS, TOP_NAV_ITEMS } from './navItems';
 import { NavRail } from './NavRail';
 import { NotificationsPopover } from './NotificationsPopover';
 import { TabBar } from './TabBar';
 import { TopNav } from './TopNav';
 
+type AppNavProps = {
+  pathname?: string;
+  /** Search box in the desktop top nav. */
+  search?: ReactNode;
+};
+
 /**
  * Menus and the "ถาม AI" button for every screen size; CSS shows one menu: tab bar below 768px,
  * rail below 1280px, top nav from there. The chat page fills phones and tablets, so it has no menu
  * there. Order of layers: menus z-10, FAB z-20.
  */
-export function AppNav({ pathname = '' }: { pathname?: string }) {
+export function AppNav({ pathname = '', search }: AppNavProps) {
   const active = activeHref(pathname);
   return (
     <>
       <TopNav
         items={TOP_NAV_ITEMS}
         active={active}
-        search={<SearchLink />}
+        search={search}
         actions={<HeaderActions bell={<NotificationsPopover />} />}
         className="sticky top-0 z-10 hidden xl:block"
       />
@@ -45,6 +52,6 @@ export function AppNav({ pathname = '' }: { pathname?: string }) {
 }
 
 /** Reads the URL, so it needs <Suspense fallback={<AppNav />}> (Cache Components). */
-export function ActiveAppNav() {
-  return <AppNav pathname={usePathname()} />;
+export function ActiveAppNav(props: Pick<AppNavProps, 'search'>) {
+  return <AppNav {...props} pathname={usePathname()} />;
 }

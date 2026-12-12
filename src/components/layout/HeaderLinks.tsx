@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 import { iconButtonVariants } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
 
-/** Looks like the search field and opens the search page. */
-// shortcut: plain link until F2, which puts StockSearch in the top nav and a modal on tablets.
+/** Tablet header: looks like the search field and opens the search page. */
+// shortcut: plain link until F2.2 turns it into a modal.
 export function SearchLink({ className }: { className?: string }) {
   return (
     <Link

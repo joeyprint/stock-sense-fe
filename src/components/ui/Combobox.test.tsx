@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { Combobox } from './Combobox';
@@ -74,4 +74,14 @@ it('shows the loading state while results are on the way', async () => {
   render(<Harness status="loading" />);
   await userEvent.type(screen.getByRole('combobox'), 'r');
   expect(screen.getByLabelText('กำลังค้นหา')).toHaveAttribute('aria-busy', 'true');
+});
+
+it('closes the list on the first Esc without clearing the text', async () => {
+  render(<Harness />);
+  const input = screen.getByRole('combobox');
+  await userEvent.type(input, 'r');
+  // false = the browser's own "clear the search box" was cancelled.
+  expect(fireEvent.keyDown(input, { key: 'Escape' })).toBe(false);
+  expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  expect(fireEvent.keyDown(input, { key: 'Escape' })).toBe(true);
 });
