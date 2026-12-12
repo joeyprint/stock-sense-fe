@@ -10,6 +10,7 @@ import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
 import { CATALOG } from '../catalog';
 import { ComboboxDemo } from './demos/ComboboxDemo';
+import { NavDemo } from './demos/NavDemo';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { signals } from '../docs/chip';
 import { PriceChart } from '@/components/ui/PriceChart';
@@ -52,6 +53,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   Chart: (
     <PriceChart bars={sampleBars('1M')} summary="ตัวอย่างกราฟราคา" className="h-full lg:h-full" />
   ),
+  'Tab bar': <NavDemo />,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
