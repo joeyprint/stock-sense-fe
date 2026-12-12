@@ -13,7 +13,8 @@ export type ComponentDocData = {
   hero: ReactNode;
   anatomy: { preview: ReactNode; parts: { title: string; detail: string }[] };
   variants: DocTile[];
-  states: DocTile[];
+  /** Leave out when the Hi-fi board has no States section: the section and its tab are hidden. */
+  states?: DocTile[];
   spec: { property: string; value: string; classes: string }[];
   usage: { good: boolean; text: string; preview: ReactNode }[];
   a11y: ReactNode[];
