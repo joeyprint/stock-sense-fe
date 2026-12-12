@@ -54,7 +54,7 @@ export const tabBarDoc: ComponentDocData = {
   a11y: [
     'ใช้ <nav aria-label="เมนูหลัก"> และ aria-current="page"',
     'แต่ละแท็บสูง 64 (ขั้นต่ำ 48)',
-    'ซ่อนเมื่อคีย์บอร์ดเปิด (ทำใน App Layout)',
+    'เมื่อคีย์บอร์ดเปิด คีย์บอร์ดของเครื่องจะทับ Tab bar เอง',
   ],
   props: [
     {
