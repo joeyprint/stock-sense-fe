@@ -56,7 +56,9 @@ describe('apiFetch', () => {
       }),
     );
 
-    const error = await apiFetch('/watchlist', { method: 'POST', body: {} }).catch((e) => e);
+    const error = await apiFetch('/watchlist', { method: 'POST', body: {} }).catch(
+      (caught) => caught,
+    );
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({
       status: 409,

@@ -7,10 +7,10 @@ describe('shouldRetry', () => {
   });
 
   it.each([
-    ['network', new ApiError(0, 'NETWORK_ERROR', 'x')],
-    ['503', new ApiError(503, 'SERVICE_UNAVAILABLE', 'x')],
-    ['unknown error', new Error('boom')],
-  ])('retries %s once', (_, error) => {
+    { name: 'network', error: new ApiError(0, 'NETWORK_ERROR', 'x') },
+    { name: '503', error: new ApiError(503, 'SERVICE_UNAVAILABLE', 'x') },
+    { name: 'unknown error', error: new Error('boom') },
+  ])('retries $name once', ({ error }) => {
     expect(shouldRetry(0, error)).toBe(true);
     expect(shouldRetry(1, error)).toBe(false);
   });
