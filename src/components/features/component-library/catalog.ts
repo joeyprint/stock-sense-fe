@@ -141,7 +141,12 @@ export const CATALOG: CatalogGroup[] = [
     group: 'Surfaces',
     note: 'พื้นผิวและป๊อปอัป',
     items: [
-      { name: 'Card', description: 'กล่องเนื้อหาหลัก มุม 14 เงาบาง', meta: '3 ระดับเงา' },
+      {
+        name: 'Card',
+        description: 'กล่องเนื้อหาหลัก มุม 16 เงาบาง',
+        meta: '3 แบบ',
+        href: `${LIBRARY_ROOT}/card`,
+      },
       {
         name: 'Bottom sheet & Modal',
         description: 'ป๊อปอัปบนมือถือและบนจอใหญ่',

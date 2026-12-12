@@ -12,6 +12,7 @@ import { CATALOG } from '../catalog';
 import { ComboboxDemo } from './demos/ComboboxDemo';
 import { NavDemo } from './demos/NavDemo';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { SampleCard } from '../docs/card';
 import { signals } from '../docs/chip';
 import { PriceChart } from '@/components/ui/PriceChart';
 import { sampleBars } from './demos/sampleBars';
@@ -56,6 +57,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   ),
   'Tab bar': <NavDemo />,
   'Nav rail & Top nav': topNavPicture,
+  Card: <SampleCard />,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
