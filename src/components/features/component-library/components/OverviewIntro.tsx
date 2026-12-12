@@ -1,4 +1,4 @@
-import { Activity, Eye, Sparkles } from 'lucide-react';
+import { ActivityIcon, EyeIcon, SparklesIcon } from 'lucide-react';
 
 const STATS = [
   { value: '7', label: 'ชุดสี 50–900' },
@@ -9,13 +9,13 @@ const STATS = [
 ];
 
 const PRINCIPLES = [
-  { Icon: Eye, title: 'อ่านง่ายสำหรับมือใหม่', text: 'ตัวเลขสำคัญตัวใหญ่ ศัพท์เทคนิคมีปุ่ม ? อธิบาย' },
+  { Icon: EyeIcon, title: 'อ่านง่ายสำหรับมือใหม่', text: 'ตัวเลขสำคัญตัวใหญ่ ศัพท์เทคนิคมีปุ่ม ? อธิบาย' },
   {
-    Icon: Activity,
+    Icon: ActivityIcon,
     title: 'สีมีความหมาย ไม่ใช้สีอย่างเดียว',
     text: 'ขึ้นลงใช้สีคู่กับ ▲▼ ทุกครั้ง คนตาบอดสีก็อ่านได้',
   },
-  { Icon: Sparkles, title: 'AI โปร่งใส', text: 'ทุกคำแนะนำมีเหตุผลและบอกว่าไม่ใช่คำแนะนำการลงทุน' },
+  { Icon: SparklesIcon, title: 'AI โปร่งใส', text: 'ทุกคำแนะนำมีเหตุผลและบอกว่าไม่ใช่คำแนะนำการลงทุน' },
 ];
 
 const RULES = [

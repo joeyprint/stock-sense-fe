@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Page } from '@/components/layout/Page';
@@ -20,7 +20,7 @@ export function SearchScreen() {
           <div className="mx-auto flex h-16 max-w-7xl items-center gap-1 pr-4 pl-1 md:px-6 xl:px-8">
             <h1 className="sr-only xl:hidden">ค้นหา</h1>
             <Link href="/" aria-label="ย้อนกลับ" className={iconButtonVariants()}>
-              <ArrowLeft aria-hidden />
+              <ArrowLeftIcon aria-hidden />
             </Link>
             <StockSearchField
               value={query}

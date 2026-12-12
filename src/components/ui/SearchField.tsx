@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react';
+import { SearchIcon, XIcon } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { FIELD_CONTROL, FIELD_FRAME } from './Field';
@@ -23,7 +23,7 @@ export function SearchField({
 }: SearchFieldProps) {
   return (
     <div className={cn(FIELD_FRAME, className)}>
-      <Search aria-hidden />
+      <SearchIcon aria-hidden />
       <input
         type="search"
         aria-label={label}
@@ -45,7 +45,7 @@ export function SearchField({
           }}
           className="grid size-8 place-items-center rounded-md hover:bg-primary-50 [&_svg]:size-4"
         >
-          <X />
+          <XIcon />
         </button>
       )}
     </div>

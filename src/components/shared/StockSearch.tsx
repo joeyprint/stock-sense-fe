@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
 import { Autocomplete } from '@/components/ui/Autocomplete';
 import type { SearchStatus } from '@/components/ui/AutocompletePanel';
@@ -42,8 +42,8 @@ export function StockSearch({ results, onSelect, onToggleStar, ...props }: Stock
       highlightFirst
       footer={
         <span className="flex items-center [&_svg]:size-3">
-          <ArrowUp aria-label="ลูกศรขึ้น" />
-          <ArrowDown aria-label="ลูกศรลง" />
+          <ArrowUpIcon aria-label="ลูกศรขึ้น" />
+          <ArrowDownIcon aria-label="ลูกศรลง" />
           &nbsp;เลือก · Enter เปิดกราฟ · Esc ปิด
         </span>
       }

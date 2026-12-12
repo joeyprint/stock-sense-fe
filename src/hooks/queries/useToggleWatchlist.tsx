@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { Check } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import { toast } from '@/components/ui/Toast';
 import { ApiError } from '@/lib/api/client';
 import type { StockSearchPage } from '@/lib/api/stocks';
@@ -51,7 +51,7 @@ export function useToggleWatchlist() {
     },
     onSuccess: (_, { symbol, inWatchlist }) =>
       toast(inWatchlist ? `เพิ่ม ${symbol} เข้า Watchlist` : `ลบ ${symbol} ออกจาก Watchlist`, {
-        icon: <Check aria-hidden />,
+        icon: <CheckIcon aria-hidden />,
       }),
     onError: (error, toggle) => {
       setStar(queryClient, { ...toggle, inWatchlist: !toggle.inWatchlist });

@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react';
+import { SearchIcon, XIcon } from 'lucide-react';
 import { FIELD_FRAME } from '@/components/ui/Field';
 import { SelectField } from '@/components/ui/SelectField';
 import { AutocompletePanel } from '@/components/ui/AutocompletePanel';
@@ -18,9 +18,9 @@ export const searchDoc: ComponentDocData = {
     preview: (
       <div className="w-full max-w-80 space-y-1" aria-hidden>
         <div className={`${FIELD_FRAME} border-primary-500 inset-ring inset-ring-primary-500`}>
-          <Search />
+          <SearchIcon />
           <span className="flex-1 text-body text-foreground">R</span>
-          <X className="size-4" />
+          <XIcon className="size-4" />
         </div>
         <AutocompletePanel {...panel} query="R" status="success" results={rResults} recent={[]} />
       </div>

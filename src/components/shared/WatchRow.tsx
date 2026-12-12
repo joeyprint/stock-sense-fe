@@ -1,4 +1,4 @@
-import { CirclePause, Trash2 } from 'lucide-react';
+import { CirclePauseIcon, Trash2Icon } from 'lucide-react';
 import Link from 'next/link';
 import { Chip, Signal } from '@/components/ui/Chip';
 import { PriceChange } from '@/components/ui/PriceChange';
@@ -86,7 +86,7 @@ export function WatchRow(props: WatchRowProps) {
       </div>
       {inactive ? (
         <>
-          <Chip color="gray" icon={<CirclePause />}>
+          <Chip color="gray" icon={<CirclePauseIcon />}>
             หยุดซื้อขาย
           </Chip>
           {onRemove && (
@@ -96,7 +96,7 @@ export function WatchRow(props: WatchRowProps) {
               aria-label={`ลบ ${ticker} ออกจาก Watchlist`}
               className="relative z-10 -mr-2 grid size-10 cursor-pointer place-items-center rounded-md text-gray-600 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-primary-700"
             >
-              <Trash2 className="size-4.5" aria-hidden />
+              <Trash2Icon className="size-4.5" aria-hidden />
             </button>
           )}
         </>

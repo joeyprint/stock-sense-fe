@@ -1,4 +1,4 @@
-import { Bell, User } from 'lucide-react';
+import { BellIcon, UserIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { iconButtonVariants } from '@/components/ui/IconButton';
@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 function NotificationsLink() {
   return (
     <Link href="/notifications" aria-label="แจ้งเตือน" className={iconButtonVariants()}>
-      <Bell aria-hidden />
+      <BellIcon aria-hidden />
     </Link>
   );
 }
@@ -27,7 +27,7 @@ export function HeaderActions({ bell = <NotificationsLink /> }: { bell?: ReactNo
         className={cn(iconButtonVariants(), 'md:hidden xl:inline-flex')}
       >
         <span className="grid size-8 place-items-center rounded-full bg-primary-100 xl:size-10">
-          <User className="size-4.5 xl:size-5" aria-hidden />
+          <UserIcon className="size-4.5 xl:size-5" aria-hidden />
         </span>
       </Link>
     </div>

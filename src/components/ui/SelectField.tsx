@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, ChevronDown } from 'lucide-react';
+import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select as SelectPrimitive } from 'radix-ui';
 import { useId, type FocusEventHandler, type Ref } from 'react';
 import { cn } from '@/lib/utils';
@@ -62,7 +62,7 @@ function SelectField({
           className="-mx-3 flex h-full min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 px-3 text-left text-body text-foreground outline-none disabled:cursor-not-allowed disabled:text-gray-500 data-placeholder:text-gray-500"
         >
           <SelectPrimitive.Value placeholder={placeholder} />
-          <ChevronDown className="text-primary-700" aria-hidden />
+          <ChevronDownIcon className="text-primary-700" aria-hidden />
         </SelectPrimitive.Trigger>
         <SelectPrimitive.Portal>
           <SelectPrimitive.Content
@@ -89,7 +89,7 @@ function SelectField({
                     <span className={DROPDOWN_DESCRIPTION}>{option.description}</span>
                   )}
                   <SelectPrimitive.ItemIndicator className="ml-auto text-primary-700">
-                    <Check className="size-4.5" aria-hidden />
+                    <CheckIcon className="size-4.5" aria-hidden />
                   </SelectPrimitive.ItemIndicator>
                 </SelectPrimitive.Item>
               ))}

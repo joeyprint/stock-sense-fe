@@ -1,7 +1,7 @@
 'use client';
 
 import { cva, type VariantProps } from 'class-variance-authority';
-import { X } from 'lucide-react';
+import { XIcon } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useRef, type ReactNode, type RefObject } from 'react';
 import { useCloseOnBack } from '@/hooks/useCloseOnBack';
@@ -86,7 +86,7 @@ export function Sheet({
           <header className="flex shrink-0 items-center justify-between gap-3 p-4 pb-2">
             <Dialog.Title className="text-h3">{title}</Dialog.Title>
             <Dialog.Close asChild>
-              <IconButton icon={<X />} label="ปิด" variant="tonal" />
+              <IconButton icon={<XIcon />} label="ปิด" variant="tonal" />
             </Dialog.Close>
           </header>
           <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">

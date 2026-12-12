@@ -1,4 +1,4 @@
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { iconButtonVariants } from '@/components/ui/IconButton';
@@ -33,7 +33,7 @@ export function Page({ title, backHref, hideTitle, header, children }: PageProps
               aria-label="ย้อนกลับ"
               className={cn(iconButtonVariants(), '-ml-2 md:-mr-2')}
             >
-              <ChevronLeft aria-hidden />
+              <ChevronLeftIcon aria-hidden />
             </Link>
           ) : (
             <div className="flex-1 md:hidden">

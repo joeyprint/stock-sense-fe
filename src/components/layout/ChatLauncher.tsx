@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles, X } from 'lucide-react';
+import { SparklesIcon, XIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
@@ -33,13 +33,13 @@ export function ChatLauncher({ pathname }: { pathname: string }) {
             className="fixed right-4 bottom-[calc(var(--tab-bar-height)+1rem)] z-20 md:right-6 md:bottom-6 xl:hidden"
           >
             <Link href={CHAT_PAGE}>
-              <Sparkles aria-hidden />
+              <SparklesIcon aria-hidden />
               ถาม AI
             </Link>
           </Fab>
           <Fab
             ref={panelButtonRef}
-            icon={<Sparkles aria-hidden />}
+            icon={<SparklesIcon aria-hidden />}
             onClick={open}
             className={cn('fixed right-8 bottom-8 z-20 hidden', !panelOpen && 'xl:inline-flex')}
           >
@@ -60,7 +60,7 @@ export function ChatLauncher({ pathname }: { pathname: string }) {
             closeButton={
               <IconButton
                 autoFocus
-                icon={<X />}
+                icon={<XIcon />}
                 label="ปิดแชท"
                 onClick={() => {
                   // The button is hidden while the panel is open: show it first, then focus it.

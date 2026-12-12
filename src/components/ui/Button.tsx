@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircleIcon } from 'lucide-react';
 import { Slot } from 'radix-ui';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
@@ -114,7 +114,7 @@ function Button({
       ) : (
         <>
           {loading ? (
-            <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden />
+            <LoaderCircleIcon className="animate-spin motion-reduce:animate-none" aria-hidden />
           ) : (
             icon
           )}

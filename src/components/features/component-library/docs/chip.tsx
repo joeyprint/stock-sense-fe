@@ -1,4 +1,4 @@
-import { CirclePause } from 'lucide-react';
+import { CirclePauseIcon } from 'lucide-react';
 import { Chip, Signal } from '@/components/ui/Chip';
 import { FilterChipDemo } from '../components/demos/FilterChipDemo';
 import { chipProps, chipSpec } from './chipSpec';
@@ -27,7 +27,7 @@ export const signals = (
 );
 
 const inactive = (
-  <Chip color="gray" icon={<CirclePause />}>
+  <Chip color="gray" icon={<CirclePauseIcon />}>
     หยุดซื้อขาย
   </Chip>
 );

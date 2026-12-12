@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { CatalogItem } from '../catalog';
@@ -41,7 +41,7 @@ export function ComponentCard({ item, preview }: { item: CatalogItem; preview?: 
           <span className="text-cap font-bold text-muted-foreground">{item.meta}</span>
           {item.href && (
             <span className="flex items-center gap-1 text-small font-bold text-primary-700">
-              ดูรายละเอียด <ChevronRight className="size-4" aria-hidden />
+              ดูรายละเอียด <ChevronRightIcon className="size-4" aria-hidden />
             </span>
           )}
         </div>

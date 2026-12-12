@@ -1,6 +1,6 @@
 'use client';
 
-import { Search } from 'lucide-react';
+import { SearchIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchModal } from '@/components/features/search/containers/SearchModal';
 import { cn } from '@/lib/utils';
@@ -22,7 +22,7 @@ export function SearchLink({ className }: { className?: string }) {
         className,
       )}
     >
-      <Search className="size-4.5" aria-hidden />
+      <SearchIcon className="size-4.5" aria-hidden />
       ค้นหาหุ้นหรือ ETF
     </Link>
   );

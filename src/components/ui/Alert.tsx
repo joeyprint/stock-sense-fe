@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Check, Info, TriangleAlert, X } from 'lucide-react';
+import { CheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -30,10 +30,10 @@ const OUTLINED: Record<AlertSeverity, string> = {
 };
 
 const ICONS: Record<AlertSeverity, ReactNode> = {
-  success: <Check aria-hidden />,
-  warning: <TriangleAlert aria-hidden />,
-  error: <TriangleAlert aria-hidden />,
-  info: <Info aria-hidden />,
+  success: <CheckIcon aria-hidden />,
+  warning: <TriangleAlertIcon aria-hidden />,
+  error: <TriangleAlertIcon aria-hidden />,
+  info: <InfoIcon aria-hidden />,
 };
 
 const alertVariants = cva(
@@ -85,7 +85,7 @@ function Alert({ severity, variant, title, children, action, onClose, className 
           onClick={onClose}
           className="-m-1 shrink-0 cursor-pointer rounded-md p-1 opacity-70 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-primary-700"
         >
-          <X />
+          <XIcon />
         </button>
       )}
     </div>

@@ -1,10 +1,10 @@
-import { Plus } from 'lucide-react';
+import { PlusIcon } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { ComponentDocData } from './types';
 
 const addStock = (
-  <Button size="sm" icon={<Plus />}>
+  <Button size="sm" icon={<PlusIcon />}>
     เพิ่มหุ้น
   </Button>
 );
@@ -125,7 +125,7 @@ export const emptyStateDoc: ComponentDocData = {
     { name: 'action', type: 'ReactNode', defaultValue: '–', description: 'ปุ่ม Contained 1 ปุ่ม' },
     { name: 'headingLevel', type: '2 | 3', defaultValue: '2', description: 'ระดับ heading ในหน้า' },
   ],
-  code: '<EmptyState illustration="watchlist" title="ยังไม่มีหุ้นใน Watchlist"\n  action={<Button icon={<Plus />}>เพิ่มหุ้น</Button>} />',
+  code: '<EmptyState illustration="watchlist" title="ยังไม่มีหุ้นใน Watchlist"\n  action={<Button icon={<PlusIcon />}>เพิ่มหุ้น</Button>} />',
   related: ['Skeleton', 'Button'],
   prev: 'Skeleton',
   next: 'Chip & Signal',

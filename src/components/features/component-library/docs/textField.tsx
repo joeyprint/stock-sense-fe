@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { SearchIcon } from 'lucide-react';
 import { SelectField } from '@/components/ui/SelectField';
 import { TextField } from '@/components/ui/TextField';
 import { textFieldProps, textFieldSpec } from './textFieldSpec';
@@ -45,7 +45,7 @@ export const textFieldDoc: ComponentDocData = {
     {
       title: 'Prefix icon',
       preview: (
-        <TextField label="ค้นหา" placeholder="ค้นหาหุ้น" prefixIcon={<Search />} className={TILE} />
+        <TextField label="ค้นหา" placeholder="ค้นหาหุ้น" prefixIcon={<SearchIcon />} className={TILE} />
       ),
     },
     {

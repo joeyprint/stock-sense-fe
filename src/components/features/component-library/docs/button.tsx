@@ -1,4 +1,4 @@
-import { Plus, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { PlusIcon, SlidersHorizontalIcon, SparklesIcon } from 'lucide-react';
 import { BUTTON_COLORS, Button } from '@/components/ui/Button';
 import { buttonStates, buttonUsage } from './buttonExamples';
 import { buttonProps, buttonSpec } from './buttonSpec';
@@ -29,7 +29,7 @@ export const buttonDoc: ComponentDocData = {
   ),
   anatomy: {
     preview: (
-      <Button size="lg" icon={<Plus />}>
+      <Button size="lg" icon={<PlusIcon />}>
         เพิ่มหุ้น
       </Button>
     ),
@@ -59,8 +59,8 @@ export const buttonDoc: ComponentDocData = {
       title: 'มีไอคอน',
       preview: (
         <>
-          <Button icon={<Plus />}>เพิ่มหุ้น</Button>
-          <Button variant="outlined" icon={<SlidersHorizontal />}>
+          <Button icon={<PlusIcon />}>เพิ่มหุ้น</Button>
+          <Button variant="outlined" icon={<SlidersHorizontalIcon />}>
             Indicator
           </Button>
         </>
@@ -79,7 +79,7 @@ export const buttonDoc: ComponentDocData = {
       title: 'ปุ่ม AI',
       caption: 'ใช้สี Secondary',
       preview: (
-        <Button color="secondary" icon={<Sparkles />}>
+        <Button color="secondary" icon={<SparklesIcon />}>
           ถาม AI
         </Button>
       ),
@@ -96,7 +96,7 @@ export const buttonDoc: ComponentDocData = {
     'Contrast ของตัวหนังสือทุกสีผ่าน 4.5:1',
   ],
   props: buttonProps,
-  code: '<Button variant="contained" color="primary" size="lg" icon={<Plus />}>\n  เพิ่มหุ้น\n</Button>',
+  code: '<Button variant="contained" color="primary" size="lg" icon={<PlusIcon />}>\n  เพิ่มหุ้น\n</Button>',
   related: ['Icon button & FAB', 'Segmented control'],
   next: 'Icon button & FAB',
 };
