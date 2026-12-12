@@ -9,3 +9,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'เรียนรู้', href: '/learn', icon: BookOpen },
   { label: 'พอร์ต', href: '/portfolio', icon: ChartPie },
 ];
+
+/** The top nav has a search box in place of the search page. */
+export const TOP_NAV_ITEMS = NAV_ITEMS.filter(({ href }) => href !== '/search');
