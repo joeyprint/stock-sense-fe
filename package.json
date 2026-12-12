@@ -9,7 +9,8 @@
     "lint": "eslint",
     "api:types": "openapi-typescript ../stock-sense-api/internal/httpapi/openapi.yaml -o src/lib/api/schema.d.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "jest"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
