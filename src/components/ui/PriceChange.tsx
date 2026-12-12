@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { Minus, Triangle } from 'lucide-react';
 import { formatSignedCurrency, formatSignedPercent } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -14,7 +15,12 @@ const priceChangeVariants = cva(
   },
 );
 
-const ARROWS = { up: '▲', down: '▼', flat: '—' };
+// Solid triangle up / down, dash when flat. Icons scale with the text size.
+const ARROWS = {
+  up: <Triangle className="fill-current" />,
+  down: <Triangle className="rotate-180 fill-current" />,
+  flat: <Minus />,
+};
 const SPOKEN = { up: 'ขึ้น', down: 'ลง', flat: 'ไม่เปลี่ยน' };
 
 type PriceChangeProps = {
@@ -59,9 +65,13 @@ function PriceChange({
         className,
       )}
     >
-      {/* Screen readers get words ("ขึ้น 2.14 เปอร์เซ็นต์") instead of ▲ and symbols. */}
-      <span aria-hidden>
-        {ARROWS[direction]} {shown}
+      {/* Screen readers get words ("ขึ้น 2.14 เปอร์เซ็นต์") instead of the arrow icon and symbols. */}
+      <span
+        aria-hidden
+        className="inline-flex items-center gap-1 [&_svg]:size-[0.75em] [&_svg]:shrink-0"
+      >
+        {ARROWS[direction]}
+        {shown}
       </span>
       <span className="sr-only">{spoken}</span>
       {suffix && <span>{suffix}</span>}
