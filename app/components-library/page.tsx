@@ -183,7 +183,7 @@ export default function ComponentLibraryPage() {
           </ul>
         </Section>
 
-        <Section id="typography" title="ตัวอักษร: 7 ระดับ" note="Lato (อังกฤษ ตัวเลข) + Chakra Petch (ไทย) · line-height ลงตัวกับ grid 4/8 · ฟอนต์จริงจะมาใน F0.3">
+        <Section id="typography" title="ตัวอักษร: 7 ระดับ" note="Lato (อังกฤษ ตัวเลข) + Chakra Petch (ไทย) · line-height ลงตัวกับ grid 4/8">
           <ul className="divide-y divide-border rounded-xl border border-border bg-card">
             {TYPE.map(([cls, spec, sample, use]) => (
               <li key={cls} className="grid gap-1 px-4 py-4 md:grid-cols-[180px_minmax(0,1fr)] md:items-center md:gap-6">

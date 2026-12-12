@@ -174,7 +174,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-lato), var(--font-chakra), system-ui, sans-serif;
   --font-heading: var(--font-sans);
 }
 

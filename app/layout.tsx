@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Chakra_Petch, Lato } from "next/font/google";
 import "./globals.css";
 
-// shortcut: Geist stays until F0.3 swaps in Lato + Chakra Petch.
-const sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
+// Hi-fi stack: Lato for English and numbers, Chakra Petch picks up the Thai glyphs Lato lacks.
+const lato = Lato({ variable: "--font-lato", subsets: ["latin"], weight: ["400", "700", "900"] });
+const chakra = Chakra_Petch({ variable: "--font-chakra", subsets: ["thai"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "StockSense",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="th" className={`${sans.variable} antialiased`}>
+    <html lang="th" className={`${lato.variable} ${chakra.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
