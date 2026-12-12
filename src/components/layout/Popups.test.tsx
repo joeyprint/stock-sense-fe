@@ -1,30 +1,15 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type Link from 'next/link';
 import { AppNav } from './AppNav';
 import { ChatLauncher } from './ChatLauncher';
 import { CloseChatLink } from './CloseChatLink';
 import { NotificationsPopover } from './NotificationsPopover';
 
-// Keeps jsdom from trying to navigate when a link is clicked.
 const mockBack = jest.fn();
 jest.mock('next/navigation', () => ({ useRouter: () => ({ back: mockBack }) }));
 beforeEach(() => mockBack.mockClear());
 
-jest.mock('next/link', () => ({
-  __esModule: true,
-  default: ({ onClick, onNavigate, ...props }: React.ComponentProps<typeof Link>) => (
-    <a
-      {...props}
-      href={String(props.href)}
-      onClick={(event) => {
-        onClick?.(event);
-        onNavigate?.({ preventDefault: () => {} });
-        event.preventDefault();
-      }}
-    />
-  ),
-}));
+jest.mock('next/link', () => jest.requireActual('@/test/MockLink'));
 
 it('opens the notifications under the bell and closes when going to the full list', async () => {
   const user = userEvent.setup();

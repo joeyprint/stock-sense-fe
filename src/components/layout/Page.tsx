@@ -3,8 +3,9 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { iconButtonVariants } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
-import { HeaderActions, SearchLink } from './HeaderLinks';
+import { HeaderActions } from './HeaderLinks';
 import { Logo } from './Logo';
+import { SearchLink } from './SearchLink';
 
 type PageProps = {
   title: string;
@@ -12,7 +13,7 @@ type PageProps = {
   backHref?: string;
   /** Phones and desktop keep the title for screen readers only (Overview). */
   hideTitle?: boolean;
-  /** Replaces the phone and tablet header; it must have its own h1 (chat). */
+  /** Replaces the phone and tablet header; it must have its own h1 (chat, search). */
   header?: ReactNode;
   children: ReactNode;
 };

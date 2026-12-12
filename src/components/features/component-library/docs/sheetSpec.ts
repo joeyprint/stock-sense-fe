@@ -30,4 +30,10 @@ export const sheetProps: ComponentDocData['props'] = [
     defaultValue: 'true',
     description: 'ปิดเมื่อแตะ scrim',
   },
+  {
+    name: 'initialFocusRef',
+    type: 'RefObject',
+    defaultValue: '–',
+    description: 'ช่องที่โฟกัสตอนเปิด แทนปุ่มปิด',
+  },
 ];

@@ -1,25 +1,8 @@
-import { Bell, Search, User } from 'lucide-react';
+import { Bell, User } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { iconButtonVariants } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
-
-/** Tablet header: looks like the search field and opens the search page. */
-// shortcut: plain link until F2.2 turns it into a modal.
-export function SearchLink({ className }: { className?: string }) {
-  return (
-    <Link
-      href="/search"
-      className={cn(
-        'flex h-12 items-center gap-2 rounded-lg border border-border bg-gray-50 px-3 text-small text-primary-700 hover:border-primary-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700',
-        className,
-      )}
-    >
-      <Search className="size-4.5" aria-hidden />
-      ค้นหาหุ้นหรือ ETF
-    </Link>
-  );
-}
 
 /** Bell that goes to the notifications page. */
 function NotificationsLink() {

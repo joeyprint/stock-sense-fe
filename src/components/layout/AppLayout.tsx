@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from 'react';
 import { NavSearch } from '@/components/features/search/containers/NavSearch';
+import { SearchModalProvider } from '@/components/features/search/containers/SearchModal';
 import { ActiveAppNav, AppNav } from './AppNav';
 
 /** Shell around every app page (Hi-fi "App Layout"). Each page renders a <Page> inside it. */
@@ -16,11 +17,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
       >
         ข้ามไปเนื้อหา
       </a>
-      <Suspense fallback={<AppNav search={<NavSearch />} />}>
-        <ActiveAppNav search={<NavSearch />} />
-      </Suspense>
-      {/* Desktop: content shrinks beside the open chat panel. */}
-      <div className="min-w-0 flex-1 xl:group-has-data-chat-panel/app:pr-100">{children}</div>
+      <SearchModalProvider>
+        <Suspense fallback={<AppNav search={<NavSearch />} />}>
+          <ActiveAppNav search={<NavSearch />} />
+        </Suspense>
+        {/* Desktop: content shrinks beside the open chat panel. */}
+        <div className="min-w-0 flex-1 xl:group-has-data-chat-panel/app:pr-100">{children}</div>
+      </SearchModalProvider>
     </div>
   );
 }
