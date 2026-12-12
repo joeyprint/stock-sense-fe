@@ -31,14 +31,26 @@ export const CATALOG: CatalogGroup[] = [
         name: 'Text field',
         description: 'ช่องกรอกพร้อม label helper และ error',
         meta: '5 state · prefix / suffix',
+        href: `${LIBRARY_ROOT}/text-field`,
       },
-      { name: 'Search & Select', description: 'ค้นหาหุ้น เลือกวันที่ และ dropdown', meta: '3 แบบ' },
+      {
+        name: 'Search & Select',
+        description: 'Combobox ค้นหา เลือกวันที่ และ dropdown',
+        meta: '3 แบบ',
+        href: `${LIBRARY_ROOT}/search`,
+      },
       {
         name: 'Checkbox · Radio · Switch',
         description: 'ตัวเลือกเปิดปิดและเลือกหลายข้อ',
         meta: '3 component · 4 state',
+        href: `${LIBRARY_ROOT}/selection`,
       },
-      { name: 'Segmented control', description: 'สลับช่วงเวลาหรือมุมมอง', meta: '2–5 ตัวเลือก' },
+      {
+        name: 'Segmented control',
+        description: 'สลับช่วงเวลาหรือมุมมอง',
+        meta: '2–5 ตัวเลือก',
+        href: `${LIBRARY_ROOT}/segmented`,
+      },
     ],
   },
   {

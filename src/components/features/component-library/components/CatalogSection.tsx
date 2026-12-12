@@ -1,13 +1,31 @@
 import { Bell, Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
+import { Checkbox } from '@/components/ui/Checkbox';
+import { Segmented } from '@/components/ui/Segmented';
+import { Switch } from '@/components/ui/Switch';
+import { TextField } from '@/components/ui/TextField';
 import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
 import { CATALOG } from '../catalog';
+import { ComboboxDemo } from './demos/ComboboxDemo';
 import { ComponentCard } from './ComponentCard';
 
 // Live previews for components that exist in code. Add one here when a component is built.
 const PREVIEWS: Record<string, ReactNode> = {
+  'Text field': (
+    <TextField label="จำนวนหุ้น" defaultValue="0.555" suffix="หุ้น" className="w-full max-w-60" />
+  ),
+  'Search & Select': <ComboboxDemo />,
+  'Checkbox · Radio · Switch': (
+    <div className="flex flex-col">
+      <Checkbox label="RSI" defaultChecked />
+      <Switch label="แจ้งเตือนราคา" defaultChecked />
+    </div>
+  ),
+  'Segmented control': (
+    <Segmented label="ช่วงเวลา" options={['1D', '1W', '1M', '1Y']} defaultValue="1M" />
+  ),
   Button: (
     <>
       <Button size="sm">บันทึก</Button>

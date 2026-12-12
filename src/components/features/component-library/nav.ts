@@ -23,7 +23,12 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   },
   {
     group: 'Patterns',
-    items: [{ label: 'Empty & Loading' }, { label: 'หุ้น Inactive' }, { label: 'Responsive' }],
+    items: [
+      { label: 'Form (react-hook-form)', href: `${LIBRARY_ROOT}/form` },
+      { label: 'Empty & Loading' },
+      { label: 'หุ้น Inactive' },
+      { label: 'Responsive' },
+    ],
   },
   {
     group: 'Artboards',

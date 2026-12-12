@@ -1,0 +1,47 @@
+import type { ComponentDocData } from './types';
+
+// Spec table and props of Hi-fi "Docs · Search & Select".
+export const searchSpec: ComponentDocData['spec'] = [
+  { property: 'ความสูงช่อง', value: '48px', classes: 'h-12' },
+  { property: 'Dropdown', value: 'ห่างช่อง 4 · มุม 12 · padding 4', classes: 'mt-1 rounded-lg p-1' },
+  { property: 'เงา dropdown', value: '0 12 28 · 16%', classes: 'shadow-dropdown' },
+  { property: 'แถว', value: 'สูง 48 · แถวที่เลือก primary-50', classes: 'min-h-12 bg-primary-50' },
+  { property: 'คีย์ลัด desktop', value: 'กด / เพื่อโฟกัส', classes: 'ทำใน F2 (Navbar)' },
+  { property: 'Debounce', value: '250ms', classes: 'ทำใน query hook เช่น useStocksSearch (F2)' },
+  { property: 'Z-index', value: '30', classes: 'z-30' },
+];
+
+export const searchProps: ComponentDocData['props'] = [
+  {
+    name: 'label',
+    type: 'string',
+    defaultValue: '–',
+    description: 'สิ่งที่ค้นหา สำหรับ screen reader (บังคับ)',
+  },
+  { name: 'value', type: 'string', defaultValue: '–', description: 'คำค้น' },
+  {
+    name: 'onValueChange',
+    type: '(value) => void',
+    defaultValue: '–',
+    description: 'พิมพ์หรือกดคำค้นล่าสุด',
+  },
+  {
+    name: 'results',
+    type: 'StockOption[]',
+    defaultValue: '–',
+    description: 'ผลของคำค้นปัจจุบัน (มาจาก query hook)',
+  },
+  {
+    name: 'status',
+    type: "'idle' | 'loading' | 'success' | 'error'",
+    defaultValue: '–',
+    description: 'สถานะการค้นหา',
+  },
+  { name: 'recent', type: 'string[]', defaultValue: '[]', description: 'คำค้นล่าสุด' },
+  {
+    name: 'onSelect',
+    type: '(option) => void',
+    defaultValue: '–',
+    description: 'เปิด Stock Details',
+  },
+];
