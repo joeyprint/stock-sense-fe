@@ -2,119 +2,180 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* `dark:` only applies under a .dark ancestor, which Phase 1 never sets (light theme only).
+   Without this, shadcn's dark: classes would follow the OS setting. */
 @custom-variant dark (&:is(.dark *));
+
+/* ── 1. Primitive tokens: Hi-fi board "Design Tokens" ─────────────────────────
+   Tailwind's defaults are reset so only these exist: a class like bg-zinc-500,
+   text-sm or rounded-3xl produces nothing. `static` emits every variable even if no class uses it,
+   so inline styles and canvas code (charts) can read var(--color-*). */
+@theme static {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-transparent: transparent;
+
+  --color-primary-50: hsl(204 55.6% 96.5%);
+  --color-primary-100: hsl(198.9 61.3% 93.9%);
+  --color-primary-200: hsl(197.7 62.9% 86.3%);
+  --color-primary-300: hsl(197.5 67.9% 79.2%);
+  --color-primary-400: hsl(195.4 70.3% 69.6%);
+  --color-primary-500: hsl(195.3 59.8% 63.9%);
+  --color-primary-600: hsl(195.6 32% 50.4%);
+  --color-primary-700: hsl(196.3 30.6% 37.8%);
+  --color-primary-800: hsl(196.9 30.7% 24.9%);
+  --color-primary-900: hsl(196.4 31.4% 13.7%);
+
+  --color-secondary-50: hsl(20 52.9% 96.7%);
+  --color-secondary-100: hsl(23.3 64.3% 94.5%);
+  --color-secondary-200: hsl(23.7 68.3% 87.6%);
+  --color-secondary-300: hsl(24.9 74.5% 81.6%);
+  --color-secondary-400: hsl(27.3 79.7% 72.9%);
+  --color-secondary-500: hsl(30.2 81.6% 63.7%);
+  --color-secondary-600: hsl(29.5 44.1% 50.2%);
+  --color-secondary-700: hsl(28.9 43% 37.8%);
+  --color-secondary-800: hsl(28.4 43.3% 24.9%);
+  --color-secondary-900: hsl(28.1 45.7% 13.7%);
+
+  --color-success-50: hsl(89 78.4% 92.7%);
+  --color-success-100: hsl(86.3 82.6% 86.5%);
+  --color-success-200: hsl(84.4 77.1% 74.3%);
+  --color-success-300: hsl(84.4 63.5% 68.8%);
+  --color-success-400: hsl(83.6 52.9% 63.3%);
+  --color-success-500: hsl(83.4 45.9% 57.3%);
+  --color-success-600: hsl(83.5 31.6% 45.9%);
+  --color-success-700: hsl(84.4 31% 34.1%);
+  --color-success-800: hsl(84 30.4% 22.5%);
+  --color-success-900: hsl(84 33.3% 11.8%);
+
+  --color-warning-50: hsl(40 75% 96.9%);
+  --color-warning-100: hsl(39.2 81.3% 93.7%);
+  --color-warning-200: hsl(40 85.7% 86.3%);
+  --color-warning-300: hsl(42.3 89.7% 77.1%);
+  --color-warning-400: hsl(44.4 89.8% 65.5%);
+  --color-warning-500: hsl(45.1 79.3% 60.2%);
+  --color-warning-600: hsl(44.5 48.8% 48.2%);
+  --color-warning-700: hsl(44.5 46.4% 35.9%);
+  --color-warning-800: hsl(44.2 47.1% 23.7%);
+  --color-warning-900: hsl(43.1 50% 12.5%);
+
+  --color-error-50: hsl(0 42.9% 97.3%);
+  --color-error-100: hsl(4.6 44.8% 94.3%);
+  --color-error-200: hsl(6.2 50.9% 88.8%);
+  --color-error-300: hsl(5.2 54.8% 83.5%);
+  --color-error-400: hsl(6.3 60.4% 78.2%);
+  --color-error-500: hsl(7.1 66.9% 72.7%);
+  --color-error-600: hsl(9.3 59.4% 57.5%);
+  --color-error-700: hsl(8.9 43.1% 42.7%);
+  --color-error-800: hsl(8.4 43.8% 28.6%);
+  --color-error-900: hsl(8.3 45% 15.7%);
+
+  --color-info-50: hsl(222.9 46.7% 97.1%);
+  --color-info-100: hsl(220 51.7% 94.3%);
+  --color-info-200: hsl(220.6 54.4% 88.8%);
+  --color-info-300: hsl(219.2 57.6% 83.3%);
+  --color-info-400: hsl(217.7 61.4% 77.6%);
+  --color-info-500: hsl(216.3 66.7% 71.8%);
+  --color-info-600: hsl(214.1 49.8% 56.3%);
+  --color-info-700: hsl(214.1 38% 41.8%);
+  --color-info-800: hsl(214.4 38% 27.8%);
+  --color-info-900: hsl(216 38.5% 15.3%);
+
+  --color-gray-50: hsl(210 18.2% 95.7%);
+  --color-gray-100: hsl(220 15.8% 92.5%);
+  --color-gray-200: hsl(220 15.8% 85.1%);
+  --color-gray-300: hsl(220 16.1% 78%);
+  --color-gray-400: hsl(218.4 16.8% 70.8%);
+  --color-gray-500: hsl(218.7 16.8% 63.7%);
+  --color-gray-600: hsl(218.6 11.1% 50.6%);
+  --color-gray-700: hsl(220 11% 37.5%);
+  --color-gray-800: hsl(217.5 12.5% 25.1%);
+  --color-gray-900: hsl(216 14.3% 13.7%);
+
+  /* Type: 7 levels (Hi-fi board "Typography & Spacing") */
+  --text-*: initial;
+  --text-h1: 32px;
+  --text-h1--line-height: 40px;
+  --text-h1--font-weight: 900;
+  --text-h2: 24px;
+  --text-h2--line-height: 32px;
+  --text-h2--font-weight: 700;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h3--font-weight: 700;
+  --text-sub: 18px;
+  --text-sub--line-height: 28px;
+  --text-sub--font-weight: 700;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-cap: 12px;
+  --text-cap--line-height: 20px;
+
+  /* Radius: sm 4 · md 8 · lg 12 · xl 16 · 2xl 24 · full (names match the Hi-fi, decided 12 Dec 2026).
+     Note: these differ from Tailwind's defaults (Tailwind lg = 8px) and there is no xs/3xl/4xl.
+     shadcn components that use rounded-xs/3xl/4xl get square corners: map them to these when adding one. */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* Shadows used in the Hi-fi */
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px hsl(195 50% 20% / 0.06);
+  --shadow-raised: 0 1px 2px hsl(195 50% 20% / 0.15);
+  --shadow-float: 0 16px 32px -12px hsl(195 60% 35% / 0.45);
+
+  /* Spacing keeps Tailwind's 4px unit, which shadcn's classes assume: Hi-fi space-1 (8px) = p-2. */
+}
+
+/* ── 2. Semantic tokens that shadcn components read, pointed at the palette ── */
+:root {
+  --radius: 12px;
+  --background: var(--color-gray-50);
+  --foreground: var(--color-primary-900);
+  --card: var(--color-white);
+  --card-foreground: var(--color-primary-900);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-primary-900);
+  --primary: var(--color-primary-500);
+  --primary-foreground: var(--color-primary-900);
+  --secondary: var(--color-secondary-500);
+  --secondary-foreground: var(--color-secondary-900);
+  --muted: var(--color-gray-100);
+  --muted-foreground: var(--color-primary-700);
+  --accent: var(--color-primary-50);
+  --accent-foreground: var(--color-primary-900);
+  --destructive: var(--color-error-700);
+  --border: var(--color-gray-200);
+  --input: var(--color-gray-200);
+  --ring: var(--color-primary-500);
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
 }
 
 @layer base {
@@ -122,9 +183,10 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-body text-foreground;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
