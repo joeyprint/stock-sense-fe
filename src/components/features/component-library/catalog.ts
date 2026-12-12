@@ -75,7 +75,12 @@ export const CATALOG: CatalogGroup[] = [
         meta: 'shimmer 1.4 วิ',
         href: `${LIBRARY_ROOT}/skeleton`,
       },
-      { name: 'Empty state', description: 'ภาพประกอบ Lottie + ปุ่มเดียว', meta: '6 หน้าจอ · Lottie' },
+      {
+        name: 'Empty state',
+        description: 'ภาพประกอบ Lottie + ปุ่มเดียว',
+        meta: '6 หน้าจอ · Lottie',
+        href: `${LIBRARY_ROOT}/empty-state`,
+      },
     ],
   },
   {
