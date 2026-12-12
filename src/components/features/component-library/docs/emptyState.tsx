@@ -45,7 +45,7 @@ export const emptyStateDoc: ComponentDocData = {
       />
     ),
     parts: [
-      { title: 'ภาพประกอบ', detail: 'วงกลม 72 · primary-100 · ไอคอน primary-700 (Lottie ภายหลัง)' },
+      { title: 'ภาพประกอบ', detail: 'Lottie 200 × 136–160 · loop · สีจาก token' },
       { title: 'หัวข้อ', detail: '18px ตัวหนา · บอกสถานะ' },
       { title: 'คำอธิบาย', detail: '1 บรรทัด · บอกประโยชน์' },
       { title: 'ปุ่ม', detail: 'Contained 1 ปุ่ม (ไม่บังคับ)' },
@@ -92,13 +92,13 @@ export const emptyStateDoc: ComponentDocData = {
   spec: [
     {
       property: 'ภาพประกอบ',
-      value: '72px วงกลม · Lottie 120–160 ภายหลัง',
-      classes: 'size-18 rounded-full bg-primary-100',
+      value: 'Lottie 200 × 160 (Watchlist) · 200 × 136 (ค้นหา) · ที่ยังไม่มีไฟล์ใช้ไอคอนในวงกลม 72',
+      classes: 'h-40 w-50 · h-34 w-50 · size-18',
     },
     { property: 'หัวข้อ', value: '18px ตัวหนา', classes: 'text-sub' },
     { property: 'คำอธิบาย', value: '14px primary-700', classes: 'text-small text-primary-700' },
     { property: 'ระยะ', value: 'ภาพ → หัวข้อ 16 · หัวข้อ → ปุ่ม 16', classes: 'mt-4' },
-    { property: 'Reduce motion', value: 'แสดงเฟรมแรกนิ่ง (เมื่อใช้ Lottie)', classes: '–' },
+    { property: 'Reduce motion', value: 'แสดงเฟรมแรกนิ่ง', classes: '–' },
   ],
   usage: [
     { good: true, text: 'บอกเหตุผลที่ว่างและปุ่มเดียวที่พาไปต่อ', preview: emptyPortfolio },
@@ -111,12 +111,12 @@ export const emptyStateDoc: ComponentDocData = {
   a11y: [
     'ภาพประกอบเป็น aria-hidden เพราะหัวข้อบอกครบแล้ว',
     'หัวข้อเป็น heading ตั้งระดับให้ตรงกับหน้าด้วย headingLevel',
-    'เมื่อเปลี่ยนเป็น Lottie: ปิด loop เมื่อผู้ใช้ตั้ง Reduce motion',
+    'Lottie หยุดที่เฟรมแรกเมื่อผู้ใช้ตั้ง Reduce motion',
   ],
   props: [
     {
       name: 'illustration',
-      type: "'watchlist' | 'search' | 'portfolio' | 'notif' | 'soon'",
+      type: "'watchlist' | 'search' | 'search-start' | 'portfolio' | 'notif' | 'soon'",
       defaultValue: '–',
       description: 'ภาพประกอบ',
     },
