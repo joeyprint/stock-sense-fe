@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 /* `dark:` only applies under a .dark ancestor, which Phase 1 never sets (light theme only).
    Without this, shadcn's dark: classes would follow the OS setting. */
@@ -186,7 +186,7 @@
     @apply bg-background text-body text-foreground;
   }
   button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  [role='button']:not(:disabled) {
     cursor: pointer;
   }
   html {

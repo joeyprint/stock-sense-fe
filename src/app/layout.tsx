@@ -1,17 +1,21 @@
-import type { Metadata } from "next";
-import { Chakra_Petch, Lato } from "next/font/google";
-import "@/styles/globals.css";
+import type { Metadata } from 'next';
+import { Chakra_Petch, Lato } from 'next/font/google';
+import '@/styles/globals.css';
 
 // Hi-fi stack: Lato for English and numbers, Chakra Petch picks up the Thai glyphs Lato lacks.
-const lato = Lato({ variable: "--font-lato", subsets: ["latin"], weight: ["400", "700", "900"] });
-const chakra = Chakra_Petch({ variable: "--font-chakra", subsets: ["thai"], weight: ["400", "500", "600", "700"] });
+const lato = Lato({ variable: '--font-lato', subsets: ['latin'], weight: ['400', '700', '900'] });
+const chakra = Chakra_Petch({
+  variable: '--font-chakra',
+  subsets: ['thai'],
+  weight: ['400', '500', '600', '700'],
+});
 
 export const metadata: Metadata = {
-  title: "StockSense",
-  description: "ติดตามหุ้นสหรัฐฯ และ Watchlist",
+  title: 'StockSense',
+  description: 'ติดตามหุ้นสหรัฐฯ และ Watchlist',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="th" className={`${lato.variable} ${chakra.variable} antialiased`}>
       <body>{children}</body>
