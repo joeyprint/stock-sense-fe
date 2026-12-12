@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { findComponent } from '../../catalog';
 
@@ -80,8 +80,12 @@ export function PrevNext({ prev, next }: { prev?: string; next?: string }) {
     const href = findComponent(name)?.href;
     const body = (
       <>
-        <span className="block text-cap text-muted-foreground">
-          {direction === 'prev' ? '← ก่อนหน้า' : 'ถัดไป →'}
+        <span
+          className={`flex items-center gap-1 text-cap text-muted-foreground ${direction === 'next' ? 'justify-end' : ''}`}
+        >
+          {direction === 'prev' && <ArrowLeft className="size-3.5" aria-hidden />}
+          {direction === 'prev' ? 'ก่อนหน้า' : 'ถัดไป'}
+          {direction === 'next' && <ArrowRight className="size-3.5" aria-hidden />}
         </span>
         <span className="text-body font-bold">{name}</span>
         {!href && <span className="block text-cap text-gray-500">ยังไม่ทำ</span>}
