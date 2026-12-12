@@ -79,7 +79,7 @@ export const navDoc: ComponentDocData = {
   a11y: [
     'ใช้ <nav aria-label="เมนูหลัก"> + aria-current="page" เหมือน Tab bar',
     'โลโก้อ่านว่า "StockSense หน้าแรก"',
-    'skip link "ข้ามไปเนื้อหา" อยู่ใน App Layout · คีย์ลัด / มากับหน้าค้นหา (F2)',
+    'skip link "ข้ามไปเนื้อหา" อยู่ใน App Layout · คีย์ลัด / ไปที่ช่องค้นหา (useSlashShortcut)',
   ],
   props: navProps,
   code: '<NavRail items={NAV_ITEMS} active="/" />\n<TopNav items={TOP_NAV_ITEMS} active="/" search={<StockSearch … />} actions={…} />',

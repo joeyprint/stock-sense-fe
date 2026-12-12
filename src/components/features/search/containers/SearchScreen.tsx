@@ -16,7 +16,7 @@ export function SearchScreen() {
       title="ค้นหา"
       hideTitle
       header={
-        <header className="sticky top-0 z-8 border-b border-border bg-white xl:top-[73px]">
+        <header className="sticky top-0 z-8 border-b border-border bg-white xl:top-(--top-nav-height)">
           <div className="mx-auto flex h-16 max-w-7xl items-center gap-1 pr-4 pl-1 md:px-6 xl:px-8">
             <h1 className="sr-only xl:hidden">ค้นหา</h1>
             <Link href="/" aria-label="ย้อนกลับ" className={iconButtonVariants()}>

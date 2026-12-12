@@ -61,6 +61,24 @@ export const searchProps: ComponentDocData['props'] = [
     description: 'ปุ่มท้ายแถว เช่น ดาว Watchlist',
   },
   {
+    name: 'placeholder / emptyHint',
+    type: 'string',
+    defaultValue: "'ค้นหา' / 'ลองพิมพ์คำอื่น'",
+    description: 'ข้อความในช่องว่าง / คำแนะนำเมื่อไม่พบ',
+  },
+  {
+    name: 'maxLength / autoFocus',
+    type: 'number / boolean',
+    defaultValue: '–',
+    description: 'เหมือน input ทั่วไป',
+  },
+  {
+    name: 'inputRef',
+    type: 'Ref<HTMLInputElement>',
+    defaultValue: '–',
+    description: 'ใช้สั่งโฟกัส เช่น useSlashShortcut',
+  },
+  {
     name: 'hint / footer',
     type: 'ReactNode',
     defaultValue: '–',

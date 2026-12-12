@@ -22,6 +22,12 @@ export const navProps: ComponentDocData['props'] = [
     description: 'NAV_ITEMS (rail) หรือ TOP_NAV_ITEMS (top ไม่มีแท็บค้นหา เพราะมีช่องค้นหาแล้ว)',
   },
   { name: 'active', type: 'string', defaultValue: '–', description: 'href ของหน้าปัจจุบัน' },
+  {
+    name: 'onSearch',
+    type: '() => void',
+    defaultValue: '–',
+    description: 'NavRail: เปิดค้นหาทับหน้าเดิม แทนการไปหน้า /search',
+  },
   { name: 'search', type: 'ReactNode', defaultValue: '–', description: 'TopNav: ช่องค้นหา' },
   { name: 'actions', type: 'ReactNode', defaultValue: '–', description: 'TopNav: ปุ่มไอคอนด้านขวา' },
 ];

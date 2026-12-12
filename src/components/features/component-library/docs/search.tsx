@@ -4,6 +4,7 @@ import { SelectField } from '@/components/ui/SelectField';
 import { AutocompletePanel } from '@/components/ui/AutocompletePanel';
 import { TextField } from '@/components/ui/TextField';
 import { AutocompleteDemo } from '../components/demos/AutocompleteDemo';
+import { SearchFieldDemo } from '../components/demos/SearchFieldDemo';
 import { searchProps, searchSpec } from './searchSpec';
 import { rResults, panel, searchStates, searchUsage } from './searchExamples';
 import type { ComponentDocData } from './types';
@@ -39,6 +40,11 @@ export const searchDoc: ComponentDocData = {
       preview: <AutocompleteDemo />,
     },
     {
+      title: 'Search field',
+      caption: 'SearchField · ช่องพิมพ์อย่างเดียว ผลขึ้นในหน้าเอง เช่น /search',
+      preview: <SearchFieldDemo />,
+    },
+    {
       title: 'Select',
       caption: 'SelectField · ไม่เกิน 7 ข้อ · รายการหน้าตาเดียวกับ Search',
       preview: (
@@ -71,6 +77,8 @@ export const searchDoc: ComponentDocData = {
   code:
     '<Autocomplete label="ค้นหา Indicator" value={query} onValueChange={setQuery}\n' +
     '  results={options} status={status} recent={recent} onSelect={pick} />\n\n' +
+    '// ช่องพิมพ์อย่างเดียว ไม่มีรายการแนะนำ (Autocomplete ใช้ตัวนี้ข้างใน)\n' +
+    '<SearchField label="ค้นหาหุ้น" value={query} onValueChange={setQuery} hint={<kbd>/</kbd>} />\n\n' +
     '// ค้นหาหุ้น (components/shared) สร้างบน Autocomplete\n' +
     '<StockSearch value={query} onValueChange={setQuery} results={data ?? []}\n' +
     '  status={status} onSelect={(stock) => router.push(`/stocks/${stock.symbol}`)} />',

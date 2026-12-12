@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { CatalogItem } from '../catalog';
+import type { CatalogItem } from '../catalogItem';
 import { Pill } from './Doc';
 
 /** Catalog card: live preview on top, name + status + meta below. Planned items have no link. */
