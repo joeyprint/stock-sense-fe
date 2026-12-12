@@ -99,7 +99,12 @@ export const CATALOG: CatalogGroup[] = [
         meta: 'ขึ้น · ลง · ไม่เปลี่ยน',
         href: `${LIBRARY_ROOT}/price-change`,
       },
-      { name: 'Chart', description: 'กราฟราคาพร้อมช่วงเวลา', meta: 'เส้น · แท่งเทียน · Indicator' },
+      {
+        name: 'Chart',
+        description: 'กราฟราคาพร้อมช่วงเวลา',
+        meta: 'เส้น · แท่งเทียน',
+        href: `${LIBRARY_ROOT}/chart`,
+      },
       { name: 'Portfolio card', description: 'การ์ดมูลค่าพอร์ตสไตล์บัตร', meta: 'มือถือ · desktop' },
       {
         name: 'List row',

@@ -12,6 +12,8 @@ import { CATALOG } from '../catalog';
 import { ComboboxDemo } from './demos/ComboboxDemo';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { signals } from '../docs/chip';
+import { PriceChart } from '@/components/ui/PriceChart';
+import { sampleBars } from './demos/sampleBars';
 import { watchList } from '../docs/listRow';
 import { PriceChange } from '@/components/ui/PriceChange';
 import { watchlistRow } from '../docs/skeleton';
@@ -47,6 +49,9 @@ const PREVIEWS: Record<string, ReactNode> = {
     </div>
   ),
   'List row': watchList,
+  Chart: (
+    <PriceChart bars={sampleBars('1M')} summary="ตัวอย่างกราฟราคา" className="h-full lg:h-full" />
+  ),
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
