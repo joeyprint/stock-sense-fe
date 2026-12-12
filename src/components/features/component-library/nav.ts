@@ -35,9 +35,9 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: 'Artboards',
     items: [
       { label: 'Buttons', href: `${LIBRARY_ROOT}/buttons` },
-      { label: 'Inputs & Selection' },
-      { label: 'Feedback & Data' },
-      { label: 'Navigation & Surfaces' },
+      { label: 'Inputs & Selection', href: `${LIBRARY_ROOT}/inputs` },
+      { label: 'Feedback & Data', href: `${LIBRARY_ROOT}/feedback` },
+      { label: 'Navigation & Surfaces', href: `${LIBRARY_ROOT}/navigation` },
     ],
   },
 ];
