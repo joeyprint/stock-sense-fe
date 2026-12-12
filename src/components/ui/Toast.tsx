@@ -16,7 +16,7 @@ type ToastItem = ToastOptions & { id: number; message: string };
 export const TOAST_FRAME =
   'flex items-center gap-3 rounded-lg bg-gray-800 py-3 pr-3 pl-4 text-small text-white shadow-toast [&_svg]:size-4.5 [&_svg]:shrink-0';
 export const TOAST_ACTION =
-  'shrink-0 cursor-pointer rounded-md px-1 font-bold text-primary-200 outline-none hover:text-primary-100 focus-visible:outline-2 focus-visible:outline-primary-200';
+  'shrink-0 cursor-pointer rounded-md px-1 font-bold text-primary-200 hover:text-primary-100 focus-visible:outline-2 focus-visible:outline-primary-200';
 
 // One toast at a time: a new one replaces the old (Hi-fi). Module store so toast() works anywhere.
 let current: ToastItem | null = null;

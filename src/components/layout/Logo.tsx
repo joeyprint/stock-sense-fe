@@ -7,7 +7,7 @@ export function Logo({ withName }: { withName?: boolean }) {
     <Link
       href="/"
       aria-label="StockSense หน้าแรก"
-      className="flex shrink-0 items-center gap-2 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+      className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
     >
       <span
         className={`grid place-items-center bg-primary-500 text-primary-900 ${

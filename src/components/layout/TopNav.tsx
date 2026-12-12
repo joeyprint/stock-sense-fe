@@ -27,7 +27,7 @@ export function TopNav({ items, active, search, actions, className }: TopNavProp
               href={href}
               aria-current={href === active ? 'page' : undefined}
               className={cn(
-                'flex items-center border-y-3 border-transparent px-3 whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary-700',
+                'flex items-center border-y-3 border-transparent px-3 whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary-700',
                 href === active
                   ? 'border-b-primary-500 font-bold text-primary-900'
                   : 'text-primary-700 hover:text-primary-900',
