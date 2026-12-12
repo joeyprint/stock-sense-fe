@@ -2,7 +2,7 @@ import { TextField } from '@/components/ui/TextField';
 import type { ComponentDocData } from './types';
 
 // Freeze the focus look for the States tile (the frame is the field's only direct <div>).
-const FOCUSED =
+export const FOCUSED =
   '[&>div]:border-primary-500 [&>div]:ring-4 [&>div]:ring-primary-100 [&>div]:inset-ring [&>div]:inset-ring-primary-500';
 export const TILE = 'w-full';
 

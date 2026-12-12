@@ -32,21 +32,24 @@ const inactive = (
   </Chip>
 );
 
+/** Every chip the app uses. */
+export const appChips = (
+  <div className="flex flex-wrap gap-2">
+    <Signal kind="up">เข้าเพิ่ม</Signal>
+    <Signal kind="hold">ถือ</Signal>
+    <Signal kind="dn">ควรขาย</Signal>
+    <Signal kind="ai">AI</Signal>
+    <Signal kind="info">ETF ใหม่</Signal>
+    <Chip>EMA 50</Chip>
+    {inactive}
+  </div>
+);
+
 // Content of Hi-fi "Docs · Chip & Signal". Hi-fi has no States section.
 export const chipDoc: ComponentDocData = {
   name: 'Chip & Signal',
   summary: 'ป้ายสั้นๆ สำหรับสถานะ หมวด และสัญญาณซื้อ ถือ ขาย สัญญาณทุกตัวมีไอคอนคู่กับสีเสมอ',
-  hero: (
-    <div className="flex flex-wrap justify-center gap-2">
-      <Signal kind="up">เข้าเพิ่ม</Signal>
-      <Signal kind="hold">ถือ</Signal>
-      <Signal kind="dn">ควรขาย</Signal>
-      <Signal kind="ai">AI</Signal>
-      <Chip color="info">ETF ใหม่</Chip>
-      <Chip>EMA 50</Chip>
-      {inactive}
-    </div>
-  ),
+  hero: appChips,
   anatomy: {
     preview: <Signal kind="up">เข้าเพิ่ม</Signal>,
     parts: [

@@ -36,6 +36,28 @@ export function DocSection({
   );
 }
 
+/** Small titled group of examples inside a section (Hi-fi DS boards). */
+export function DocGroup({
+  title,
+  note,
+  className,
+  children,
+}: {
+  title: string;
+  note?: string;
+  /** How the examples line up; a wrapping row by default. */
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex min-w-0 flex-col gap-3">
+      <h3 className="text-cap font-bold">{title}</h3>
+      <div className={cn('flex flex-wrap items-center gap-2', className)}>{children}</div>
+      {note && <p className="text-cap text-muted-foreground">{note}</p>}
+    </div>
+  );
+}
+
 /** Small rounded label used in the library only (the real Chip comes with "Chip & Signal"). */
 export function Pill({ className, children }: { className?: string; children: ReactNode }) {
   return (
