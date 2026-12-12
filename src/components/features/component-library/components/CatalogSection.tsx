@@ -9,7 +9,7 @@ import { TextField } from '@/components/ui/TextField';
 import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
 import { CATALOG } from '../catalog';
-import { ComboboxDemo } from './demos/ComboboxDemo';
+import { AutocompleteDemo } from './demos/AutocompleteDemo';
 import { NavDemo } from './demos/NavDemo';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SampleCard } from '../docs/card';
@@ -29,7 +29,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   'Text field': (
     <TextField label="จำนวนหุ้น" defaultValue="0.555" suffix="หุ้น" className="w-full max-w-60" />
   ),
-  'Search & Select': <ComboboxDemo />,
+  'Search & Select': <AutocompleteDemo />,
   'Checkbox · Radio · Switch': (
     <div className="flex flex-col">
       <Checkbox label="RSI" defaultChecked />

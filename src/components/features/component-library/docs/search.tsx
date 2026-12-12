@@ -1,9 +1,9 @@
 import { Search, X } from 'lucide-react';
 import { FIELD_FRAME } from '@/components/ui/Field';
 import { SelectField } from '@/components/ui/SelectField';
-import { ComboboxPanel } from '@/components/ui/ComboboxPanel';
+import { AutocompletePanel } from '@/components/ui/AutocompletePanel';
 import { TextField } from '@/components/ui/TextField';
-import { ComboboxDemo } from '../components/demos/ComboboxDemo';
+import { AutocompleteDemo } from '../components/demos/AutocompleteDemo';
 import { searchProps, searchSpec } from './searchSpec';
 import { rResults, panel, searchStates, searchUsage } from './searchExamples';
 import type { ComponentDocData } from './types';
@@ -12,8 +12,8 @@ import type { ComponentDocData } from './types';
 export const searchDoc: ComponentDocData = {
   name: 'Search & Select',
   summary:
-    'Combobox: ช่องค้นหาแบบ autocomplete ใช้กับรายการอะไรก็ได้ รายการขึ้นใต้ช่องทันทีที่พิมพ์ ไม่มีป๊อปอัป รวมถึง select และช่องเลือกวันที่ใช้ในฟอร์ม · ค้นหาหุ้นใช้ StockSearch (components/shared) ที่สร้างบนตัวนี้',
-  hero: <ComboboxDemo />,
+    'Autocomplete: ช่องค้นหาที่มีรายการแนะนำ ใช้กับรายการอะไรก็ได้ รายการขึ้นใต้ช่องทันทีที่พิมพ์ ไม่มีป๊อปอัป รวมถึง select และช่องเลือกวันที่ใช้ในฟอร์ม · ค้นหาหุ้นใช้ StockSearch (components/shared) ที่สร้างบนตัวนี้',
+  hero: <AutocompleteDemo />,
   anatomy: {
     preview: (
       <div className="w-full max-w-80 space-y-1" aria-hidden>
@@ -22,7 +22,7 @@ export const searchDoc: ComponentDocData = {
           <span className="flex-1 text-body text-foreground">R</span>
           <X className="size-4" />
         </div>
-        <ComboboxPanel {...panel} query="R" status="success" results={rResults} recent={[]} />
+        <AutocompletePanel {...panel} query="R" status="success" results={rResults} recent={[]} />
       </div>
     ),
     parts: [
@@ -33,7 +33,11 @@ export const searchDoc: ComponentDocData = {
     ],
   },
   variants: [
-    { title: 'Search', caption: 'StockSearch บนมือถือ: แตะแล้วเต็มจอ', preview: <ComboboxDemo /> },
+    {
+      title: 'Search',
+      caption: 'Autocomplete · รายการขึ้นใต้ช่อง (ค้นหาหุ้นบนมือถือใช้หน้า /search)',
+      preview: <AutocompleteDemo />,
+    },
     {
       title: 'Select',
       caption: 'SelectField · ไม่เกิน 7 ข้อ · รายการหน้าตาเดียวกับ Search',
@@ -65,9 +69,9 @@ export const searchDoc: ComponentDocData = {
   ],
   props: searchProps,
   code:
-    '<Combobox label="ค้นหา Indicator" value={query} onValueChange={setQuery}\n' +
+    '<Autocomplete label="ค้นหา Indicator" value={query} onValueChange={setQuery}\n' +
     '  results={options} status={status} recent={recent} onSelect={pick} />\n\n' +
-    '// ค้นหาหุ้น (components/shared) สร้างบน Combobox\n' +
+    '// ค้นหาหุ้น (components/shared) สร้างบน Autocomplete\n' +
     '<StockSearch value={query} onValueChange={setQuery} results={data ?? []}\n' +
     '  status={status} onSelect={(stock) => router.push(`/stocks/${stock.symbol}`)} />',
   related: ['Text field', 'Nav rail & Top nav'],

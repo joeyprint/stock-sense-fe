@@ -2,8 +2,8 @@
 
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
-import { Combobox } from '@/components/ui/Combobox';
-import type { SearchStatus } from '@/components/ui/ComboboxPanel';
+import { Autocomplete } from '@/components/ui/Autocomplete';
+import type { SearchStatus } from '@/components/ui/AutocompletePanel';
 import { MAX_QUERY_LENGTH, type StockSearchItem } from '@/lib/api/stocks';
 import { WatchStar } from './WatchStar';
 
@@ -25,7 +25,7 @@ type StockSearchProps = {
   className?: string;
 };
 
-/** Stock search in the desktop nav: Combobox with stock rows and wording. */
+/** Stock search in the desktop nav: Autocomplete with stock rows and wording. */
 export function StockSearch({ results, onSelect, onToggleStar, ...props }: StockSearchProps) {
   const findStock = (symbol: string) => results.find((stock) => stock.symbol === symbol);
   const options = results.map((stock) => ({
@@ -34,7 +34,7 @@ export function StockSearch({ results, onSelect, onToggleStar, ...props }: Stock
     description: `${stock.name} · ${stock.exchange}`,
   }));
   return (
-    <Combobox
+    <Autocomplete
       {...props}
       label="ค้นหาหุ้น"
       placeholder="ค้นหาหุ้นหรือ ETF"

@@ -9,23 +9,23 @@ import {
   DROPDOWN_PANEL,
 } from './dropdownStyles';
 
-export type ComboboxOption = { value: string; label: string; description?: string };
+export type AutocompleteOption = { value: string; label: string; description?: string };
 export type SearchStatus = 'idle' | 'loading' | 'success' | 'error';
 
-type ComboboxPanelProps = {
+type AutocompletePanelProps = {
   listboxId: string;
   query: string;
   status: SearchStatus;
-  results: ComboboxOption[];
+  results: AutocompleteOption[];
   /** Second line when nothing matches, e.g. how to search better. */
   emptyHint?: string;
   recent: string[];
   activeIndex: number;
   /** Optional so a static preview can render one state of the dropdown. */
-  onSelect?: (option: ComboboxOption) => void;
+  onSelect?: (option: AutocompleteOption) => void;
   onRecent?: (query: string) => void;
   /** Button at the end of a row, e.g. a star. Keep it out of the tab order: focus stays in the box. */
-  renderAction?: (option: ComboboxOption) => ReactNode;
+  renderAction?: (option: AutocompleteOption) => ReactNode;
   footer?: ReactNode;
   className?: string;
 };
@@ -45,7 +45,7 @@ function Highlight({ label, query }: { label: string; query: string }) {
 }
 
 /** What shows under the search box: recent searches, loading, not found, error or results. */
-export function ComboboxPanel(props: ComboboxPanelProps) {
+export function AutocompletePanel(props: AutocompletePanelProps) {
   const { listboxId, query, status, results, recent, activeIndex, onSelect, onRecent, className } =
     props;
   const emptyHint = props.emptyHint ?? 'ลองพิมพ์คำอื่น';

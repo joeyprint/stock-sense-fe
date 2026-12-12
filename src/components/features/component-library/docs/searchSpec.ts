@@ -31,7 +31,7 @@ export const searchProps: ComponentDocData['props'] = [
   },
   {
     name: 'results',
-    type: 'ComboboxOption[]',
+    type: 'AutocompleteOption[]',
     defaultValue: '–',
     description: 'ผลของคำค้นปัจจุบัน (มาจาก query hook)',
   },

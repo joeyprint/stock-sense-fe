@@ -1,4 +1,4 @@
-import { ComboboxPanel } from '@/components/ui/ComboboxPanel';
+import { AutocompletePanel } from '@/components/ui/AutocompletePanel';
 import { SAMPLE_INDICATORS } from '../components/demos/sampleOptions';
 import type { ComponentDocData } from './types';
 
@@ -12,7 +12,7 @@ export const searchStates: ComponentDocData['states'] = [
     title: 'ว่าง',
     caption: 'แสดงล่าสุด',
     preview: (
-      <ComboboxPanel
+      <AutocompletePanel
         {...panel}
         query=""
         status="idle"
@@ -26,7 +26,7 @@ export const searchStates: ComponentDocData['states'] = [
     title: 'กำลังพิมพ์',
     caption: 'รอ 250ms ค่อยค้น',
     preview: (
-      <ComboboxPanel
+      <AutocompletePanel
         {...panel}
         query="R"
         status="loading"
@@ -40,7 +40,7 @@ export const searchStates: ComponentDocData['states'] = [
     title: 'ไม่พบ',
     caption: 'แนะนำคำอื่น',
     preview: (
-      <ComboboxPanel
+      <AutocompletePanel
         {...panel}
         query="XYZ"
         status="success"
@@ -54,7 +54,7 @@ export const searchStates: ComponentDocData['states'] = [
     title: 'Error',
     caption: 'เน็ตล่ม / server ล่ม',
     preview: (
-      <ComboboxPanel
+      <AutocompletePanel
         {...panel}
         query="R"
         status="error"
@@ -71,7 +71,7 @@ export const searchUsage: ComponentDocData['usage'] = [
     good: true,
     text: 'ให้รายการขึ้นใต้ช่องทันทีที่พิมพ์ และทำตัวที่ตรงคำค้นเป็นตัวหนา',
     preview: (
-      <ComboboxPanel
+      <AutocompletePanel
         {...panel}
         query="R"
         status="success"

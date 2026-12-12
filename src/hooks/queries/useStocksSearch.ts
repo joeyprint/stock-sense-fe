@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { SearchStatus } from '@/components/ui/ComboboxPanel';
+import type { SearchStatus } from '@/components/ui/AutocompletePanel';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchStocks } from '@/lib/api/stocks';
 

@@ -9,7 +9,7 @@ import { Field } from './Field';
 
 type SelectFieldProps = {
   label: string;
-  /** Up to 7 options (Hi-fi). The open list looks the same as Combobox suggestions. */
+  /** Up to 7 options (Hi-fi). The open list looks the same as Autocomplete suggestions. */
   options: { value: string; label: string; description?: string }[];
   value?: string;
   defaultValue?: string;

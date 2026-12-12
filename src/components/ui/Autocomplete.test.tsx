@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { Combobox } from './Combobox';
-import type { ComboboxOption, SearchStatus } from './ComboboxPanel';
+import { Autocomplete } from './Autocomplete';
+import type { AutocompleteOption, SearchStatus } from './AutocompletePanel';
 
-const INDICATORS: ComboboxOption[] = [
+const INDICATORS: AutocompleteOption[] = [
   { value: 'rsi', label: 'RSI', description: 'Relative Strength Index' },
   { value: 'roc', label: 'ROC', description: 'Rate of Change' },
   { value: 'macd', label: 'MACD' },
@@ -22,7 +22,7 @@ function Harness({
     (option) => value && option.label.toLowerCase().startsWith(value.toLowerCase()),
   );
   return (
-    <Combobox
+    <Autocomplete
       label="ค้นหา Indicator"
       value={value}
       onValueChange={setValue}
