@@ -63,7 +63,12 @@ export const CATALOG: CatalogGroup[] = [
         meta: '3 variant · 4 สี',
         href: `${LIBRARY_ROOT}/alert`,
       },
-      { name: 'Toast', description: 'แจ้งผลสั้นๆ พร้อมปุ่มเลิกทำ', meta: 'หาย 4 วิ · มี action ได้ 1 ปุ่ม' },
+      {
+        name: 'Toast',
+        description: 'แจ้งผลสั้นๆ พร้อมปุ่มเลิกทำ',
+        meta: 'หาย 4 วิ · มี action ได้ 1 ปุ่ม',
+        href: `${LIBRARY_ROOT}/toast`,
+      },
       { name: 'Skeleton', description: 'โครงตอนโหลด รูปทรงเหมือนของจริง', meta: 'shimmer 1.4 วิ' },
       { name: 'Empty state', description: 'ภาพประกอบ Lottie + ปุ่มเดียว', meta: '6 หน้าจอ · Lottie' },
     ],

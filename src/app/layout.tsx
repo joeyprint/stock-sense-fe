@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Chakra_Petch, Lato } from 'next/font/google';
+import { Toaster } from '@/components/ui/Toast';
 import { QueryProvider } from '@/context/QueryProvider';
 import '@/styles/globals.css';
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="th" className={`${lato.variable} ${chakra.variable} antialiased`}>
       <body>
         <QueryProvider>{children}</QueryProvider>
+        <Toaster />
       </body>
     </html>
   );

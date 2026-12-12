@@ -10,6 +10,7 @@ import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
 import { CATALOG } from '../catalog';
 import { ComboboxDemo } from './demos/ComboboxDemo';
+import { ToastPicture } from '../docs/toast';
 import { ComponentCard } from './ComponentCard';
 
 // Live previews for components that exist in code. Add one here when a component is built.
@@ -28,6 +29,7 @@ const PREVIEWS: Record<string, ReactNode> = {
     <Segmented label="ช่วงเวลา" options={['1D', '1W', '1M', '1Y']} defaultValue="1M" />
   ),
   Alert: <Alert severity="warning" title="RSI ใกล้โซนร้อน" className="w-full max-w-64" />,
+  Toast: <ToastPicture message="ลบ WBA ออกแล้ว" action="เลิกทำ" />,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
