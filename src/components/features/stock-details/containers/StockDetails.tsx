@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Segmented } from '@/components/ui/Segmented';
 import { toast } from '@/components/ui/Toast';
 import { useCandles } from '@/hooks/queries/useCandles';
-import { useStock } from '@/hooks/queries/useStock';
+import { useSearchedStock, useStock } from '@/hooks/queries/useStock';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
 import { ApiError } from '@/lib/api/client';
 import type { ChartRange } from '@/lib/api/stocks';
@@ -26,6 +26,7 @@ export function StockDetails({ symbol }: { symbol: string }) {
   // Asked together: the chart does not wait for the header.
   const { data: stock, error, isPending, refetch } = useStock(symbol);
   const candles = useCandles(symbol, range);
+  const searchedStock = useSearchedStock(symbol);
   const toggleWatchlist = useToggleWatchlist();
 
   // A failed refresh keeps the stock already on screen.
@@ -51,7 +52,7 @@ export function StockDetails({ symbol }: { symbol: string }) {
           <p role="status" className="sr-only">
             กำลังโหลดข้อมูล {symbol}
           </p>
-          <StockHeaderSkeleton />
+          <StockHeaderSkeleton stock={searchedStock} />
         </div>
       )}
       {/* Phones and tablets: button under the chart. Desktop: beside the ranges. */}

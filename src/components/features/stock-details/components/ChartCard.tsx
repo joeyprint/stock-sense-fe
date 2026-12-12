@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Lottie } from '@/components/ui/Lottie';
 import { PriceChart } from '@/components/ui/PriceChart';
 import type { Candles, ChartRange } from '@/lib/api/stocks';
 import { isOutsideRegularHours } from '@/lib/marketHours';
@@ -51,7 +52,7 @@ export function ChartCard({
             className={cn('transition-opacity', loading && 'opacity-40')}
           />
         )}
-        {loading && (
+        {loading && candles && (
           <p
             role="status"
             className="absolute inset-0 grid place-items-center text-small text-muted-foreground"
@@ -60,6 +61,14 @@ export function ChartCard({
               กำลังโหลดกราฟ {RANGE_LABELS[range]}…
             </span>
           </p>
+        )}
+        {loading && !candles && (
+          <div className="flex h-full flex-col items-center justify-center gap-2">
+            <Lottie src="/lottie/chart-loading.json" className="h-45 w-full max-w-75" />
+            <p role="status" className="text-cap text-muted-foreground motion-safe:animate-pulse">
+              กำลังโหลดกราฟ {RANGE_LABELS[range]}…
+            </p>
+          </div>
         )}
         {!candles && !loading && (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center text-small text-muted-foreground">

@@ -3,8 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { ApiError } from '@/lib/api/client';
 import { getCandles, getStock } from '@/lib/api/stocks';
 import { addToWatchlist } from '@/lib/api/watchlist';
-import { renderWithQuery } from '@/test/renderWithQuery';
-import { makeCandles, makeStockDetails } from '@/test/stocks';
+import { STOCKS_SEARCH_KEY } from '@/hooks/queries/useStocksSearch';
+import { makeTestQueryClient, renderWithQuery } from '@/test/renderWithQuery';
+import { makeCandles, makeSearchPage, makeStock, makeStockDetails } from '@/test/stocks';
 import { StockDetails } from './StockDetails';
 
 jest.mock('next/link', () => jest.requireActual('@/test/MockLink'));
@@ -34,6 +35,17 @@ it('shows the price, its change, how old it is and the market status', async () 
   expect(screen.getByText('ราคาเมื่อ 12 ธ.ค. 07:59 น.')).toBeInTheDocument();
   expect(screen.getByText('ตลาดปิด')).toBeInTheDocument();
   expect(screen.queryByText('ล่าช้า 15 นาที')).not.toBeInTheDocument();
+});
+
+it('names the company while loading when search already showed it', () => {
+  get.mockReturnValue(new Promise(() => {}));
+  const queryClient = makeTestQueryClient();
+  queryClient.setQueryData(
+    [...STOCKS_SEARCH_KEY, 'nv'],
+    makeSearchPage([makeStock('NVDL'), makeStock('NVDA')]),
+  );
+  renderWithQuery(<StockDetails symbol="NVDA" />, queryClient);
+  expect(screen.getByText('NASDAQ · NVDA Inc.')).toBeInTheDocument();
 });
 
 it('marks a delayed price while the market is open', async () => {

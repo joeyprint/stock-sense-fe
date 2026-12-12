@@ -33,7 +33,7 @@ export function SearchResults({ query, onQueryChange, onOpen, listClassName }: S
       </p>
       {status === 'idle' && recent.length === 0 && (
         <EmptyState
-          illustration="search"
+          illustration="search-start"
           title="ค้นหาหุ้นหรือ ETF"
           description="พิมพ์ชื่อบริษัทหรือสัญลักษณ์ เช่น “Nvidia” หรือ “NVDA”"
         />
