@@ -133,6 +133,17 @@
   --shadow-toast: 0 6px 16px hsl(195 40% 10% / 0.25);
   --shadow-sheet: 0 16px 40px hsl(195 40% 10% / 0.25);
 
+  /* Motion: Skeleton shimmer (Hi-fi motion.shimmer). */
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
   /* Spacing keeps Tailwind's 4px unit, which shadcn's classes assume: Hi-fi space-1 (8px) = p-2. */
 }
 

@@ -10,6 +10,7 @@ import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
 import { CATALOG } from '../catalog';
 import { ComboboxDemo } from './demos/ComboboxDemo';
+import { watchlistRow } from '../docs/skeleton';
 import { ToastPicture } from '../docs/toast';
 import { ComponentCard } from './ComponentCard';
 
@@ -30,6 +31,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   ),
   Alert: <Alert severity="warning" title="RSI ใกล้โซนร้อน" className="w-full max-w-64" />,
   Toast: <ToastPicture message="ลบ WBA ออกแล้ว" action="เลิกทำ" />,
+  Skeleton: watchlistRow,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
