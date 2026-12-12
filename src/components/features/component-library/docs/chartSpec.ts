@@ -11,9 +11,11 @@ export const chartSpec: ComponentDocData['spec'] = [
   { property: 'เส้น', value: '2px', classes: 'lineWidth: 2' },
   {
     property: 'เวลาบนแกน',
-    value: 'ช่วงรายวันแสดงวันที่ · 1H / 1D แสดงเวลา',
+    value: 'ช่วงรายวันแสดงวันที่ตลาด · 1H / 1D แสดงเวลาไทย',
     classes: 'timeScale.timeVisible',
   },
+  { property: 'Volume', value: 'ล่าง 20% ของกราฟ', classes: 'success-300 / error-300' },
+  { property: 'พื้นนอกเวลาตลาด', value: 'เต็มความสูง', classes: 'gray-100' },
   { property: 'Library', value: 'Lightweight Charts v5', classes: 'lightweight-charts@5.4.0' },
 ];
 
@@ -25,6 +27,24 @@ export const chartProps: ComponentDocData['props'] = [
     description: 'bars จาก API (time เป็นวินาที เก่าไปใหม่) · ว่างแสดง "ไม่มีการซื้อขายในช่วงนี้"',
   },
   { name: 'type', type: "'line' | 'candle'", defaultValue: "'line'", description: '' },
+  {
+    name: 'showVolume',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'แท่ง volume ด้านล่าง · bars ต้องมี volume',
+  },
+  {
+    name: 'showLastPrice',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'ป้ายราคาปิดล่าสุดบนแกนราคา',
+  },
+  {
+    name: 'isShaded',
+    type: '(time: number) => boolean',
+    defaultValue: '–',
+    description: 'พื้นเทาหลังแท่งที่ตอบ true เช่น isOutsideRegularHours · ประกาศนอก component',
+  },
   {
     name: 'summary',
     type: 'string',

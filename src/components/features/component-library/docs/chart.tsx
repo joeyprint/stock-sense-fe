@@ -1,4 +1,5 @@
 import { PriceChart } from '@/components/ui/PriceChart';
+import { ExtendedHoursDemo } from '../components/demos/ExtendedHoursDemo';
 import { PriceChartDemo } from '../components/demos/PriceChartDemo';
 import { sampleBars } from '../components/demos/sampleBars';
 import { chartProps, chartSpec } from './chartSpec';
@@ -43,6 +44,25 @@ export const chartDoc: ComponentDocData = {
           className={TILE_CHART}
         />
       ),
+    },
+    {
+      title: 'Volume + ราคาล่าสุด',
+      caption: 'showVolume showLastPrice',
+      preview: (
+        <PriceChart
+          bars={sampleBars('1M')}
+          type="candle"
+          showVolume
+          showLastPrice
+          summary="ตัวอย่าง volume"
+          className={TILE_CHART}
+        />
+      ),
+    },
+    {
+      title: 'นอกเวลาตลาด',
+      caption: 'isShaded · พื้นเทาคือก่อนเปิดและหลังปิด',
+      preview: <ExtendedHoursDemo className={TILE_CHART} />,
     },
   ],
   spec: chartSpec,
