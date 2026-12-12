@@ -123,7 +123,12 @@ export const CATALOG: CatalogGroup[] = [
     group: 'Navigation',
     note: 'เมนูของแต่ละขนาดจอ',
     items: [
-      { name: 'Tab bar', description: 'เมนูล่าง 4 แท็บบนมือถือ', meta: 'Mobile' },
+      {
+        name: 'Tab bar',
+        description: 'เมนูล่าง 4 แท็บบนมือถือ',
+        meta: 'Mobile',
+        href: `${LIBRARY_ROOT}/tab-bar`,
+      },
       {
         name: 'Nav rail & Top nav',
         description: 'เมนูซ้ายของ tablet และเมนูบนของ desktop',
