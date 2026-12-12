@@ -11,7 +11,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { label: 'Color', href: `${LIBRARY_ROOT}/color` },
       { label: 'Typography & Spacing', href: `${LIBRARY_ROOT}/typography` },
-      { label: 'App Layout' },
+      { label: 'App Layout', href: `${LIBRARY_ROOT}/app-layout` },
     ],
   },
   {
