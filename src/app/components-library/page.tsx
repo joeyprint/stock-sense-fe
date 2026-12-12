@@ -119,7 +119,7 @@ export default function ComponentLibraryPage() {
         <header>
           <h1 className="text-h2 lg:text-h1">Design tokens</h1>
           <p className="mt-2 max-w-prose text-small text-muted-foreground">
-            ค่าทั้งหมดมาจากบอร์ด Tokens และ Typography ใน Hi-fi · Tailwind ถูกรีเซ็ต ใช้ได้แค่ token ในหน้านี้ · ต้นฉบับอยู่ที่ <code>app/globals.css</code>
+            ค่าทั้งหมดมาจากบอร์ด Tokens และ Typography ใน Hi-fi · Tailwind ถูกรีเซ็ต ใช้ได้แค่ token ในหน้านี้ · ต้นฉบับอยู่ที่ <code>src/styles/globals.css</code>
           </p>
         </header>
 
