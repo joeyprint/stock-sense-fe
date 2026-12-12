@@ -151,6 +151,7 @@ export const CATALOG: CatalogGroup[] = [
         name: 'Bottom sheet & Modal',
         description: 'ป๊อปอัปบนมือถือและบนจอใหญ่',
         meta: 'sheet · modal 560',
+        href: `${LIBRARY_ROOT}/sheet`,
       },
     ],
   },

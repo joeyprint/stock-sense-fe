@@ -18,6 +18,7 @@ import { PriceChart } from '@/components/ui/PriceChart';
 import { sampleBars } from './demos/sampleBars';
 import { watchList } from '../docs/listRow';
 import { topNavPicture } from '../docs/nav';
+import { sheetPicture } from '../docs/sheetPictures';
 import { PriceChange } from '@/components/ui/PriceChange';
 import { watchlistRow } from '../docs/skeleton';
 import { ToastPicture } from '../docs/toast';
@@ -58,6 +59,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   'Tab bar': <NavDemo />,
   'Nav rail & Top nav': topNavPicture,
   Card: <SampleCard />,
+  'Bottom sheet & Modal': sheetPicture,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>

@@ -1,0 +1,91 @@
+'use client';
+
+import { cva, type VariantProps } from 'class-variance-authority';
+import { X } from 'lucide-react';
+import { Dialog } from 'radix-ui';
+import { useRef, type ReactNode } from 'react';
+import { cn } from '@/lib/utils';
+import { IconButton } from './IconButton';
+
+// Hi-fi "Docs · Bottom sheet & Modal". `auto` is the sheet with `md:` overrides, so CSS picks the
+// look and nothing depends on the screen size in JS. inset + m-auto centres without a transform,
+// which the open/close animation needs for itself.
+const sheetVariants = cva(
+  'fixed z-40 flex flex-col bg-white text-foreground shadow-sheet outline-none motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=open]:animate-in',
+  {
+    variants: {
+      variant: {
+        auto: 'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-2xl duration-250 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom md:inset-0 md:m-auto md:h-fit md:w-140 md:max-w-[calc(100%-2rem)] md:rounded-xl md:duration-200 md:data-[state=closed]:fade-out-0 md:data-[state=closed]:slide-out-to-bottom-0 md:data-[state=closed]:zoom-out-95 md:data-[state=open]:fade-in-0 md:data-[state=open]:slide-in-from-bottom-0 md:data-[state=open]:zoom-in-95',
+        sheet:
+          'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-2xl duration-250 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
+        modal:
+          'inset-0 m-auto h-fit max-h-[90dvh] w-140 max-w-[calc(100%-2rem)] rounded-xl duration-200 data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+      },
+    },
+    defaultVariants: { variant: 'auto' },
+  },
+);
+
+type SheetProps = VariantProps<typeof sheetVariants> & {
+  open: boolean;
+  title: string;
+  onClose: () => void;
+  /** false: a tap on the scrim does nothing (half-filled forms). Esc and the close button still work. */
+  dismissible?: boolean;
+  className?: string;
+  children: ReactNode;
+};
+
+/** Pop-up for a short task: bottom sheet on phones, 560px modal from tablet up. Keep it mounted and toggle `open`. */
+export function Sheet({
+  open,
+  title,
+  onClose,
+  variant = 'auto',
+  dismissible = true,
+  className,
+  children,
+}: SheetProps) {
+  // Radix returns focus only to its own Trigger; we open from anywhere, so remember who had it.
+  // shortcut: Safari doesn't focus a clicked button, so focus falls back to the page there; pass the opener in if that matters.
+  const openerRef = useRef<HTMLElement | null>(null);
+  return (
+    <Dialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-gray-900/40 duration-250 motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          aria-modal
+          className={cn(sheetVariants({ variant }), className)}
+          onOpenAutoFocus={() => {
+            openerRef.current = document.activeElement as HTMLElement | null;
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            openerRef.current?.focus();
+          }}
+          onInteractOutside={(event) => !dismissible && event.preventDefault()}
+        >
+          {variant !== 'modal' && (
+            <div
+              aria-hidden
+              className={cn(
+                'mx-auto mt-2 h-1 w-8 shrink-0 rounded-full bg-gray-300',
+                variant === 'auto' && 'md:hidden',
+              )}
+            />
+          )}
+          <header className="flex shrink-0 items-center justify-between gap-3 p-4 pb-2">
+            <Dialog.Title className="text-h3">{title}</Dialog.Title>
+            <Dialog.Close asChild>
+              <IconButton icon={<X />} label="ปิด" variant="tonal" />
+            </Dialog.Close>
+          </header>
+          <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            {children}
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
