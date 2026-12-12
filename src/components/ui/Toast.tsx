@@ -71,8 +71,7 @@ export function Toaster() {
           )}
         </ToastPrimitive.Root>
       )}
-      {/* shortcut: --tab-bar-height is set by the app layout (F1.7); until then 16px from the bottom. */}
-      <ToastPrimitive.Viewport className="fixed inset-x-0 bottom-[calc(var(--tab-bar-height,0px)+1rem)] z-50 flex flex-col items-center px-4 outline-none lg:bottom-8" />
+      <ToastPrimitive.Viewport className="fixed inset-x-0 bottom-[calc(var(--tab-bar-height)+1rem)] z-50 flex flex-col items-center px-4 outline-none xl:bottom-8" />
     </ToastPrimitive.Provider>
   );
 }

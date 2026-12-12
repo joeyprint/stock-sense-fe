@@ -116,7 +116,7 @@ export const emptyStateDoc: ComponentDocData = {
   props: [
     {
       name: 'illustration',
-      type: "'watchlist' | 'search' | 'portfolio' | 'notif'",
+      type: "'watchlist' | 'search' | 'portfolio' | 'notif' | 'soon'",
       defaultValue: '–',
       description: 'ภาพประกอบ',
     },
