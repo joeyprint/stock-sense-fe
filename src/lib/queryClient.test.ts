@@ -21,4 +21,6 @@ it('makeQueryClient sets the app defaults', () => {
   expect(queries?.staleTime).toBe(30000);
   expect(queries?.retry).toBe(shouldRetry);
   expect(mutations?.retry).toBe(false);
+  expect(queries?.networkMode).toBe('always');
+  expect(mutations?.networkMode).toBe('always');
 });

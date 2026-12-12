@@ -24,6 +24,8 @@ type ComboboxPanelProps = {
   /** Optional so a static preview can render one state of the dropdown. */
   onSelect?: (option: ComboboxOption) => void;
   onRecent?: (query: string) => void;
+  /** Button at the end of a row, e.g. a star. Keep it out of the tab order: focus stays in the box. */
+  renderAction?: (option: ComboboxOption) => ReactNode;
   footer?: ReactNode;
   className?: string;
 };
@@ -117,6 +119,11 @@ export function ComboboxPanel(props: ComboboxPanelProps) {
             </span>
             {option.description && (
               <span className={DROPDOWN_DESCRIPTION}>{option.description}</span>
+            )}
+            {props.renderAction && (
+              <span className="-mr-2 ml-auto" onClick={(event) => event.stopPropagation()}>
+                {props.renderAction(option)}
+              </span>
             )}
           </li>
         ))}

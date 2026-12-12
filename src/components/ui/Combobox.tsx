@@ -22,6 +22,8 @@ type ComboboxProps = {
   highlightFirst?: boolean;
   /** On the right of the empty box, e.g. its shortcut key. */
   hint?: ReactNode;
+  /** Button at the end of each result, e.g. a star. */
+  renderAction?: (option: ComboboxOption) => ReactNode;
   /** Under the results, e.g. how to use the keys. */
   footer?: ReactNode;
   maxLength?: number;
@@ -109,6 +111,7 @@ function Combobox({ inputRef, ...props }: ComboboxProps) {
           recent={recent}
           emptyHint={props.emptyHint}
           activeIndex={highlighted}
+          renderAction={props.renderAction}
           footer={props.footer}
           onSelect={select}
           onRecent={change}

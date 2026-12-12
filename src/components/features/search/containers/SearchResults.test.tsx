@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { searchStocks } from '@/lib/api/stocks';
+import { removeFromWatchlist } from '@/lib/api/watchlist';
 import { renderWithQuery } from '@/test/renderWithQuery';
 import { makeSearchPage, makeStock } from '@/test/stocks';
 import { StockSearchField } from '../components/StockSearchField';
@@ -12,6 +13,7 @@ jest.mock('@/lib/api/stocks', () => ({
   ...jest.requireActual('@/lib/api/stocks'),
   searchStocks: jest.fn(),
 }));
+jest.mock('@/lib/api/watchlist', () => ({ removeFromWatchlist: jest.fn() }));
 const search = jest.mocked(searchStocks);
 
 function Harness({ onOpen }: { onOpen?: () => void }) {
@@ -61,4 +63,14 @@ it('offers to try again when the search fails', async () => {
   await userEvent.type(box(), 'nv');
   await userEvent.click(await screen.findByRole('button', { name: 'ลองใหม่' }));
   expect(await screen.findByRole('link', { name: /^NVDA/ })).toBeInTheDocument();
+});
+
+it('takes a stock off the Watchlist from its star', async () => {
+  search.mockResolvedValue(makeSearchPage([makeStock('NVDA', { inWatchlist: true })]));
+  renderWithQuery(<Harness />);
+  await userEvent.type(box(), 'nv');
+  const star = await screen.findByRole('button', { name: 'นำ NVDA ออกจาก Watchlist' });
+  expect(star).toHaveAttribute('aria-pressed', 'true');
+  await userEvent.click(star);
+  expect(removeFromWatchlist).toHaveBeenCalledWith('NVDA');
 });

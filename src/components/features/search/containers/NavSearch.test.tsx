@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { searchStocks } from '@/lib/api/stocks';
+import { addToWatchlist } from '@/lib/api/watchlist';
 import { renderWithQuery } from '@/test/renderWithQuery';
 import { makeSearchPage, makeStock } from '@/test/stocks';
 import { NavSearch } from './NavSearch';
@@ -11,6 +12,7 @@ jest.mock('@/lib/api/stocks', () => ({
   ...jest.requireActual('@/lib/api/stocks'),
   searchStocks: jest.fn(),
 }));
+jest.mock('@/lib/api/watchlist', () => ({ addToWatchlist: jest.fn() }));
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -69,4 +71,16 @@ it('leaves "/" alone while the user types somewhere else', async () => {
   await user.type(note, '1/2');
   expect(note).toHaveValue('1/2');
   expect(note).toHaveFocus();
+});
+
+it('stars a stock from the list without opening it or leaving the box', async () => {
+  const user = userEvent.setup();
+  renderWithQuery(<NavSearch />);
+  const box = screen.getByRole('combobox');
+  await user.type(box, 'nv');
+  await user.click(await screen.findByRole('button', { name: 'เพิ่ม NVDA เข้า Watchlist' }));
+  expect(addToWatchlist).toHaveBeenCalledWith('NVDA');
+  expect(mockPush).not.toHaveBeenCalled();
+  expect(box).toHaveFocus();
+  expect(screen.getByRole('listbox')).toBeInTheDocument();
 });
