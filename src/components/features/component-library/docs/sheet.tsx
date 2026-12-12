@@ -64,7 +64,7 @@ export const sheetDoc: ComponentDocData = {
   a11y: [
     'ใช้ role="dialog" + aria-modal="true" + aria-labelledby (ชี้ไปที่ title)',
     'ย้ายโฟกัสเข้า และวนโฟกัสอยู่ในป๊อปอัป ปิดแล้วคืนโฟกัสที่ปุ่มเดิม',
-    'ปิดได้ด้วย Esc, ปุ่ม × และแตะ scrim (ยกเว้นฟอร์มที่กรอกค้าง)',
+    'ปิดได้ด้วย Esc, ปุ่มปิด, ปุ่มย้อนกลับของเบราว์เซอร์ และแตะ scrim (ยกเว้นฟอร์มที่กรอกค้าง)',
     'ล็อกการเลื่อนหน้าข้างหลัง · ไม่มี animation เมื่อเครื่องตั้ง reduce motion',
   ],
   props: sheetProps,

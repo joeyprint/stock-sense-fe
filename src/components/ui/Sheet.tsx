@@ -4,6 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useRef, type ReactNode } from 'react';
+import { useCloseOnBack } from '@/hooks/useCloseOnBack';
 import { cn } from '@/lib/utils';
 import { IconButton } from './IconButton';
 
@@ -49,6 +50,7 @@ export function Sheet({
   // Radix returns focus only to its own Trigger; we open from anywhere, so remember who had it.
   // shortcut: Safari doesn't focus a clicked button, so focus falls back to the page there; pass the opener in if that matters.
   const openerRef = useRef<HTMLElement | null>(null);
+  useCloseOnBack(open, onClose);
   return (
     <Dialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
       <Dialog.Portal>

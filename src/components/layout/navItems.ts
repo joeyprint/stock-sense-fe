@@ -10,6 +10,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'พอร์ต', href: '/portfolio', icon: ChartPie },
 ];
 
+export const CHAT_PAGE = '/chat';
+
 /** The top nav has a search box in place of the search page. */
 export const TOP_NAV_ITEMS = NAV_ITEMS.filter(({ href }) => href !== '/search');
 
