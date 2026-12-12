@@ -6,7 +6,7 @@ export const cn = createCn({
   extend: {
     classGroups: {
       'font-size': [{ text: ['h1', 'h2', 'h3', 'sub', 'body', 'small', 'cap'] }],
-      shadow: [{ shadow: ['card', 'raised', 'float', 'fab', 'sheet'] }],
+      shadow: [{ shadow: ['card', 'raised', 'float', 'fab', 'dropdown', 'sheet'] }],
     },
   },
 });

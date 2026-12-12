@@ -1,0 +1,109 @@
+'use client';
+
+import { cn } from '@/lib/utils';
+import {
+  DROPDOWN_DESCRIPTION,
+  DROPDOWN_OPTION,
+  DROPDOWN_OPTION_ACTIVE,
+  DROPDOWN_PANEL,
+} from './dropdownStyles';
+
+export type ComboboxOption = { value: string; label: string; description?: string };
+export type SearchStatus = 'idle' | 'loading' | 'success' | 'error';
+
+type ComboboxPanelProps = {
+  listboxId: string;
+  query: string;
+  status: SearchStatus;
+  results: ComboboxOption[];
+  /** Second line when nothing matches, e.g. how to search better. */
+  emptyHint?: string;
+  recent: string[];
+  activeIndex: number;
+  /** Optional so a static preview can render one state of the dropdown. */
+  onSelect?: (option: ComboboxOption) => void;
+  onRecent?: (query: string) => void;
+  className?: string;
+};
+
+export const optionId = (listboxId: string, index: number) => `${listboxId}-option-${index}`;
+
+/** Bold the part of the label that matches what was typed. */
+function Highlight({ label, query }: { label: string; query: string }) {
+  const matches = query && label.toLowerCase().startsWith(query.toLowerCase());
+  if (!matches) return <>{label}</>;
+  return (
+    <>
+      <b>{label.slice(0, query.length)}</b>
+      {label.slice(query.length)}
+    </>
+  );
+}
+
+/** What shows under the search box: recent searches, loading, not found, error or results. */
+export function ComboboxPanel(props: ComboboxPanelProps) {
+  const { listboxId, query, status, results, recent, activeIndex, onSelect, onRecent, className } =
+    props;
+  const emptyHint = props.emptyHint ?? 'ลองพิมพ์คำอื่น';
+  const frame = cn(DROPDOWN_PANEL, className);
+
+  if (!query) {
+    if (recent.length === 0) return null;
+    return (
+      <div className={cn(frame, 'flex flex-wrap items-center gap-2 px-3 py-2')}>
+        <span className="text-cap font-bold text-muted-foreground">ล่าสุด</span>
+        {recent.map((item) => (
+          <button
+            key={item}
+            type="button"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => onRecent?.(item)}
+            className="h-8 rounded-full bg-primary-50 px-3 text-small font-bold text-primary-800 hover:bg-primary-100"
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    );
+  }
+  if (status === 'loading') {
+    return (
+      <div className={cn(frame, 'space-y-2 p-3')} aria-busy="true" aria-label="กำลังค้นหา">
+        <div className="h-3 w-full animate-pulse rounded-full bg-gray-100 motion-reduce:animate-none" />
+        <div className="h-3 w-2/3 animate-pulse rounded-full bg-gray-100 motion-reduce:animate-none" />
+      </div>
+    );
+  }
+  if (status === 'error') {
+    return <p className={cn(frame, 'p-3 text-small text-error-700')}>ค้นหาไม่ได้ตอนนี้ ลองใหม่อีกครั้ง</p>;
+  }
+  if (results.length === 0) {
+    return (
+      <div className={cn(frame, 'p-3 text-center')}>
+        <p className="text-small font-bold">ไม่พบ &quot;{query}&quot;</p>
+        <p className="text-cap text-muted-foreground">{emptyHint}</p>
+      </div>
+    );
+  }
+  return (
+    <ul id={listboxId} role="listbox" aria-label="ผลการค้นหา" className={frame}>
+      {results.map((option, index) => (
+        <li
+          key={option.value}
+          id={optionId(listboxId, index)}
+          role="option"
+          aria-selected={index === activeIndex}
+          aria-label={option.description ? `${option.label} ${option.description}` : option.label}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => onSelect?.(option)}
+          className={cn(DROPDOWN_OPTION, index === activeIndex && DROPDOWN_OPTION_ACTIVE)}
+        >
+          <span className="min-w-14 shrink-0">
+            <Highlight label={option.label} query={query} />
+          </span>
+          {option.description && <span className={DROPDOWN_DESCRIPTION}>{option.description}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
