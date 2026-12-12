@@ -11,7 +11,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { useCloseOnBack } from '@/hooks/useCloseOnBack';
 import { cn } from '@/lib/utils';
 
-/** Bell that opens the latest notifications; the full list is the /notifications page. */
+/** Desktop bell: opens the latest notifications; the full list is the /notifications page. */
 export function NotificationsPopover() {
   // Controlled: Next's Link cancels the click event, so Popover.Close around it would not close.
   const [open, setOpen] = useState(false);

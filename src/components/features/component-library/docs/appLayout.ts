@@ -41,15 +41,15 @@ export const BREAKPOINTS = [
   },
   {
     property: 'แชท AI',
-    mobile: 'Bottom sheet · เต็มหน้าที่ /chat',
-    tablet: 'Modal · เต็มหน้าที่ /chat',
+    mobile: 'หน้า /chat เต็มจอ · ไม่มีเมนู',
+    tablet: 'หน้า /chat เต็มจอ · ไม่มีเมนู',
     desktop: 'แผงขวา 400 · เนื้อหาหดให้',
   },
   {
     property: 'แจ้งเตือน',
-    mobile: 'กล่องใต้กระดิ่ง · ทั้งหมดที่ /notifications',
-    tablet: 'กล่องใต้กระดิ่ง 360',
-    desktop: 'กล่องใต้กระดิ่ง 360',
+    mobile: 'หน้า /notifications',
+    tablet: 'หน้า /notifications',
+    desktop: 'กล่องใต้กระดิ่ง 360 · ดูทั้งหมดที่ /notifications',
   },
 ];
 

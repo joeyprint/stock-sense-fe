@@ -1,19 +1,25 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type Link from 'next/link';
+import { AppNav } from './AppNav';
 import { ChatLauncher } from './ChatLauncher';
+import { CloseChatLink } from './CloseChatLink';
 import { NotificationsPopover } from './NotificationsPopover';
 
-const setDesktop = (matches: boolean) => {
-  window.matchMedia = jest.fn().mockReturnValue({ matches });
-};
 // Keeps jsdom from trying to navigate when a link is clicked.
+const mockBack = jest.fn();
+jest.mock('next/navigation', () => ({ useRouter: () => ({ back: mockBack }) }));
+beforeEach(() => mockBack.mockClear());
+
 jest.mock('next/link', () => ({
   __esModule: true,
-  default: ({ onClick, ...props }: React.ComponentProps<'a'>) => (
+  default: ({ onClick, onNavigate, ...props }: React.ComponentProps<typeof Link>) => (
     <a
       {...props}
+      href={String(props.href)}
       onClick={(event) => {
         onClick?.(event);
+        onNavigate?.({ preventDefault: () => {} });
         event.preventDefault();
       }}
     />
@@ -33,7 +39,6 @@ it('opens the notifications under the bell and closes when going to the full lis
 });
 
 it('opens the chat as a side panel on desktop and gives focus back on close', async () => {
-  setDesktop(true);
   const user = userEvent.setup();
   render(<ChatLauncher pathname="/" />);
   await user.click(screen.getByRole('button', { name: 'ถาม AI' }));
@@ -46,7 +51,6 @@ it('opens the chat as a side panel on desktop and gives focus back on close', as
 });
 
 it('keeps the panel open on other pages but not on the chat page itself', async () => {
-  setDesktop(true);
   const user = userEvent.setup();
   const { rerender } = render(<ChatLauncher pathname="/" />);
   await user.click(screen.getByRole('button', { name: 'ถาม AI' }));
@@ -56,15 +60,24 @@ it('keeps the panel open on other pages but not on the chat page itself', async 
   expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
 });
 
-it('opens the chat as a sheet on smaller screens, with a link to the full page', async () => {
-  setDesktop(false);
-  const user = userEvent.setup();
-  render(<ChatLauncher pathname="/" />);
-  await user.click(screen.getByRole('button', { name: 'ถาม AI' }));
-  expect(screen.getByRole('dialog', { name: 'ผู้ช่วย AI' })).toBeInTheDocument();
+it('sends phones and tablets to the chat page, which has no menu or "ถาม AI" button there', () => {
+  const { rerender } = render(<AppNav pathname="/stocks/NVDA" />);
+  expect(screen.getByRole('link', { name: 'ถาม AI' })).toHaveAttribute('href', '/chat');
 
-  const pageLink = screen.getByRole('link', { name: 'เปิดเต็มหน้า' });
-  expect(pageLink).toHaveAttribute('href', '/chat');
-  await user.click(pageLink);
-  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  rerender(<AppNav pathname="/chat" />);
+  expect(screen.queryByRole('link', { name: 'ถาม AI' })).not.toBeInTheDocument();
+  expect(screen.getAllByRole('navigation', { name: 'เมนูหลัก' })).toHaveLength(1);
+});
+
+it.each([
+  { name: 'goes back to the page it was opened from', canGoBack: true, backCalls: 1 },
+  { name: 'goes to Overview when the chat was opened directly', canGoBack: false, backCalls: 0 },
+])('closing the chat page $name', async ({ canGoBack, backCalls }) => {
+  Object.defineProperty(window, 'navigation', { value: { canGoBack }, configurable: true });
+  const user = userEvent.setup();
+  render(<CloseChatLink />);
+  const closeLink = screen.getByRole('link', { name: 'ปิดแชท' });
+  expect(closeLink).toHaveAttribute('href', '/');
+  await user.click(closeLink);
+  expect(mockBack).toHaveBeenCalledTimes(backCalls);
 });
