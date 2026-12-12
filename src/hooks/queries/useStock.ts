@@ -1,5 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { getStock } from '@/lib/api/stocks';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { getStock, type StockSearchPage } from '@/lib/api/stocks';
+import { STOCKS_SEARCH_KEY } from './useStocksSearch';
 
 export const STOCK_DETAILS_KEY = ['stocks', 'details'];
 
@@ -9,4 +10,12 @@ export function useStock(symbol: string) {
     queryKey: [...STOCK_DETAILS_KEY, symbol],
     queryFn: ({ signal }) => getStock(symbol, signal),
   });
+}
+
+/** The stock as search already showed it, to name it while its page loads. */
+export function useSearchedStock(symbol: string) {
+  return useQueryClient()
+    .getQueriesData<StockSearchPage>({ queryKey: STOCKS_SEARCH_KEY })
+    .flatMap(([, page]) => page?.items ?? [])
+    .find((stock) => stock.symbol === symbol);
 }
