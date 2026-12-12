@@ -6,7 +6,7 @@ import {
   LibraryNav,
 } from '@/components/features/component-library/components/LibraryNav';
 
-export const metadata: Metadata = { title: 'Component library · StockSense' };
+export const metadata: Metadata = { title: 'Component library' };
 
 // Local-only reference of the design system: every page under here answers 404 in production.
 export default function ComponentLibraryLayout({ children }: LayoutProps<'/components-library'>) {

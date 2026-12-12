@@ -13,7 +13,7 @@ const chakra = Chakra_Petch({
 });
 
 export const metadata: Metadata = {
-  title: 'StockSense',
+  title: { default: 'StockSense', template: '%s · StockSense' },
   description: 'ติดตามหุ้นสหรัฐฯ และ Watchlist',
 };
 

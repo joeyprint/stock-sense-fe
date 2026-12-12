@@ -12,3 +12,9 @@ export const NAV_ITEMS: NavItem[] = [
 
 /** The top nav has a search box in place of the search page. */
 export const TOP_NAV_ITEMS = NAV_ITEMS.filter(({ href }) => href !== '/search');
+
+/** Menu item a page belongs to: itself, the page it sits under, or Overview for a stock. */
+export function activeHref(pathname: string) {
+  if (pathname.startsWith('/stocks/')) return '/';
+  return NAV_ITEMS.find(({ href }) => pathname === href || pathname.startsWith(`${href}/`))?.href;
+}

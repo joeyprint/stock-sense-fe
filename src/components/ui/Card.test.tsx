@@ -11,7 +11,7 @@ it('is a plain box by default, not something to click', () => {
 it('turns its one link into the card with asChild', () => {
   render(
     <Card interactive asChild>
-      <a href="/stocks/AAPL">AAPL</a>
+      <a href="#aapl">AAPL</a>
     </Card>,
   );
   expect(screen.getByRole('link', { name: 'AAPL' })).toHaveClass(
