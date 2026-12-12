@@ -14,7 +14,7 @@ import { CHART_RANGES, RANGE_LABELS } from '../chartRanges';
 import { ChartCard } from '../components/ChartCard';
 import { CompanyCard } from '../components/CompanyCard';
 import { FactsSkeleton } from '../components/FactsCard';
-import { PerformanceCard } from '../components/PerformanceCard';
+import { PERFORMANCE_TITLE, PerformanceCard } from '../components/PerformanceCard';
 import { StockError } from '../components/StockError';
 import { StockHeader } from '../components/StockHeader';
 import { StockHeaderSkeleton } from '../components/StockHeaderSkeleton';
@@ -92,7 +92,7 @@ export function StockDetails({ symbol }: { symbol: string }) {
           </>
         ) : (
           <>
-            <FactsSkeleton />
+            <FactsSkeleton title={PERFORMANCE_TITLE} />
             <FactsSkeleton />
           </>
         )}

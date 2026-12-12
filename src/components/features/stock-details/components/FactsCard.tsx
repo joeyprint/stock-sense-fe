@@ -26,10 +26,15 @@ export function FactsCard({ title, facts }: { title: string; facts: Fact[] }) {
   );
 }
 
-export function FactsSkeleton() {
+/** Leave out `title` when it depends on the answer. */
+export function FactsSkeleton({ title }: { title?: string }) {
   return (
     <Card aria-hidden className="flex flex-col gap-6">
-      <Skeleton width={144} height={16} />
+      {title ? (
+        <h2 className="-my-1 text-body font-bold">{title}</h2>
+      ) : (
+        <Skeleton width={144} height={16} />
+      )}
       {['1', '2', '3', '4', '5'].map((row) => (
         <div key={row} className="flex justify-between">
           <Skeleton width={96} />
