@@ -31,7 +31,8 @@ function Checkbox({ label, checked, onChange, disabled, className, ...props }: C
           'group grid size-5 shrink-0 place-items-center rounded-sm border-2 border-primary-600 text-primary-900',
           'data-[state=checked]:border-primary-500 data-[state=checked]:bg-primary-500',
           'data-[state=indeterminate]:border-primary-500 data-[state=indeterminate]:bg-primary-500',
-          'disabled:border-gray-300 disabled:data-[state=checked]:bg-gray-300',
+          // Not just disabled: on its own it loses to the two state classes above.
+          'disabled:border-gray-300 disabled:not-data-[state=unchecked]:border-gray-300 disabled:not-data-[state=unchecked]:bg-gray-300',
           FOCUS_OUTLINE,
         )}
         {...props}

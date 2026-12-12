@@ -38,12 +38,12 @@ function RadioGroup({
               value={option.value}
               disabled={option.disabled}
               className={cn(
-                'grid size-5 shrink-0 place-items-center rounded-full border-2 border-primary-600',
-                'data-[state=checked]:border-primary-500 disabled:border-gray-300',
+                'group grid size-5 shrink-0 place-items-center rounded-full border-2 border-primary-600',
+                'data-[state=checked]:border-primary-500 disabled:border-gray-300 disabled:data-[state=checked]:border-gray-300',
                 FOCUS_OUTLINE,
               )}
             >
-              <RadioGroupPrimitive.Indicator className="block size-2.5 rounded-full bg-primary-500" />
+              <RadioGroupPrimitive.Indicator className="block size-2.5 rounded-full bg-primary-500 group-disabled:bg-gray-300" />
             </RadioGroupPrimitive.Item>
             {option.label}
           </label>
