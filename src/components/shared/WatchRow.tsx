@@ -1,0 +1,130 @@
+import { CirclePause, Trash2 } from 'lucide-react';
+import Link from 'next/link';
+import { Chip, Signal } from '@/components/ui/Chip';
+import { PriceChange } from '@/components/ui/PriceChange';
+import { Sparkline } from '@/components/ui/Sparkline';
+import { formatPrice } from '@/lib/format';
+import { cn } from '@/lib/utils';
+
+const SIGNAL_LABELS = { up: 'เข้าเพิ่ม', hold: 'ถือ', dn: 'ระวัง' };
+
+type WatchRowProps = {
+  ticker: string;
+  name: string;
+  /** null when the backend has no quote yet: shows "—". */
+  price: number | null;
+  /** Percent change today. */
+  change: number | null;
+  /** About a month of closes for the mini chart. */
+  spark?: readonly number[];
+  signal?: keyof typeof SIGNAL_LABELS;
+  /** From the backend: inactive stocks stopped trading. */
+  status?: 'active' | 'inactive';
+  /** Active rows link here (Stock Details). */
+  href?: string;
+  /** Inactive rows open details (e.g. a sheet) instead of linking. */
+  onOpen?: () => void;
+  /** Trash button, shown on inactive rows. */
+  onRemove?: () => void;
+  className?: string;
+};
+
+/** Watchlist row on mobile (Hi-fi List row): one link for the whole row, extra buttons sit above it. */
+export function WatchRow(props: WatchRowProps) {
+  const {
+    ticker,
+    name,
+    price,
+    change,
+    spark = [],
+    signal,
+    status = 'active',
+    href,
+    onOpen,
+    onRemove,
+  } = props;
+  const inactive = status === 'inactive';
+  const priceText = price === null ? '—' : formatPrice(price);
+  const spoken = inactive
+    ? `${name} หยุดซื้อขาย`
+    : [
+        name,
+        price === null ? 'ไม่มีราคา' : `${price.toFixed(2)} ดอลลาร์`,
+        change !== null &&
+          `${change > 0 ? 'ขึ้น' : change < 0 ? 'ลง' : 'ไม่เปลี่ยน'} ${Math.abs(change).toFixed(2)}%`,
+        signal && `สัญญาณ ${SIGNAL_LABELS[signal]}`,
+      ]
+        .filter(Boolean)
+        .join(' ');
+  // after:absolute inset-0 stretches the link (or button) over the whole row.
+  const cover =
+    'outline-none after:absolute after:inset-0 after:content-[""] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary-700';
+
+  return (
+    <div
+      className={cn(
+        '@container relative flex min-h-16 items-center gap-3 border-b border-primary-100 px-4 py-3 last:border-b-0 active:bg-primary-50',
+        inactive ? 'bg-gray-50' : 'hover:bg-primary-50',
+        props.className,
+      )}
+    >
+      <div className="min-w-0 flex-1">
+        {inactive || !href ? (
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={spoken}
+            className={cn('cursor-pointer text-left', cover)}
+          >
+            <Names ticker={ticker} name={name} muted={inactive} />
+          </button>
+        ) : (
+          <Link href={href} aria-label={spoken} className={cover}>
+            <Names ticker={ticker} name={name} />
+          </Link>
+        )}
+      </div>
+      {inactive ? (
+        <>
+          <Chip color="gray" icon={<CirclePause />}>
+            หยุดซื้อขาย
+          </Chip>
+          {onRemove && (
+            <button
+              type="button"
+              onClick={onRemove}
+              aria-label={`ลบ ${ticker} ออกจาก Watchlist`}
+              className="relative z-10 -mr-2 grid size-10 cursor-pointer place-items-center rounded-md text-gray-600 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-primary-700"
+            >
+              <Trash2 className="size-4.5" aria-hidden />
+            </button>
+          )}
+        </>
+      ) : (
+        <>
+          {/* Under 304px inside the padding (phones below 375px) the chart goes, so the ticker has room. */}
+          <Sparkline points={spark} className="@max-[19rem]:hidden" />
+          {/* Fixed widths, so chart, price and signal line up from row to row. */}
+          <div className="w-18 shrink-0 text-right">
+            <p className="text-small font-bold tabular-nums">{priceText}</p>
+            {change !== null && <PriceChange value={change} size="sm" />}
+          </div>
+          {signal && (
+            <div className="flex w-19 shrink-0 justify-end">
+              <Signal kind={signal}>{SIGNAL_LABELS[signal]}</Signal>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function Names({ ticker, name, muted }: { ticker: string; name: string; muted?: boolean }) {
+  return (
+    <span className={cn('block', muted && 'text-gray-600')}>
+      <span className="block text-small font-bold">{ticker}</span>
+      <span className="block truncate text-cap text-muted-foreground">{name}</span>
+    </span>
+  );
+}

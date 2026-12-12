@@ -31,7 +31,15 @@ export function ComponentDoc({ doc }: { doc: ComponentDocData }) {
           title="States"
           note="Hover และ Focus ในตัวอย่างถูกตรึงไว้ให้เห็น ของจริงลองชี้เมาส์หรือกด Tab ได้"
         >
-          <Tiles tiles={doc.states} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
+          <Tiles
+            tiles={doc.states}
+            // Wide content (e.g. a list row) has only 2 states: give each half the width.
+            className={
+              doc.states.length <= 2
+                ? 'md:grid-cols-2'
+                : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'
+            }
+          />
         </DocSection>
       )}
       <DocSection id="spec" title="สเปก & Token" note="ค่าจาก Hi-fi และ class Tailwind ที่ใช้จริงในโค้ด">

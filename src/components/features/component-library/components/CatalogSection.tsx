@@ -12,6 +12,7 @@ import { CATALOG } from '../catalog';
 import { ComboboxDemo } from './demos/ComboboxDemo';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { signals } from '../docs/chip';
+import { watchList } from '../docs/listRow';
 import { PriceChange } from '@/components/ui/PriceChange';
 import { watchlistRow } from '../docs/skeleton';
 import { ToastPicture } from '../docs/toast';
@@ -45,6 +46,7 @@ const PREVIEWS: Record<string, ReactNode> = {
       <PriceChange value={-0.69} />
     </div>
   ),
+  'List row': watchList,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>

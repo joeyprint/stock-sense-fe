@@ -8,12 +8,28 @@ import { Pill } from './Doc';
 export function ComponentCard({ item, preview }: { item: CatalogItem; preview?: ReactNode }) {
   const body = (
     <>
-      <div className="flex h-37 items-center justify-center gap-2 overflow-hidden border-b border-border bg-gray-50 p-4">
+      {/* inert: the preview is a picture, so its buttons and links are not extra tab stops inside the card. */}
+      <div
+        inert
+        className="flex h-37 items-center justify-center gap-2 overflow-hidden border-b border-border bg-gray-50 p-4"
+      >
         {preview ?? <span className="text-small text-gray-500">ยังไม่ได้ทำ · ดูแบบใน Hi-fi</span>}
       </div>
       <div className="flex flex-col gap-2 p-4">
         <div className="flex items-center justify-between gap-2">
-          <strong className="text-body">{item.name}</strong>
+          <strong className="text-body">
+            {item.href ? (
+              // after:inset-0 stretches this link over the whole card; no <a> wraps the preview.
+              <Link
+                href={item.href}
+                className="outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-primary-700"
+              >
+                {item.name}
+              </Link>
+            ) : (
+              item.name
+            )}
+          </strong>
           {item.href ? (
             <Pill className="bg-success-50 text-success-800">พร้อมใช้</Pill>
           ) : (
@@ -32,12 +48,15 @@ export function ComponentCard({ item, preview }: { item: CatalogItem; preview?: 
       </div>
     </>
   );
-  const card = 'flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-card';
-  return item.href ? (
-    <Link href={item.href} className={`${card} transition-colors hover:border-primary-300`}>
+  const card =
+    'relative flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-card';
+  return (
+    <div
+      className={
+        item.href ? `${card} transition-colors hover:border-primary-300` : `${card} opacity-80`
+      }
+    >
       {body}
-    </Link>
-  ) : (
-    <div className={`${card} opacity-80`}>{body}</div>
+    </div>
   );
 }
