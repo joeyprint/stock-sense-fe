@@ -21,3 +21,18 @@ export function formatSignedCurrency(value: number) {
 export function formatSignedPercent(value: number) {
   return `${sign(value)}${twoDecimals.format(Math.abs(value))}%`;
 }
+
+// Gregorian on purpose: plain th-TH gives Buddhist years, which do not match the chart or the exchange.
+const thaiDateTime = new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
+  timeZone: 'Asia/Bangkok',
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
+/** "2026-12-12T00:59:00Z" → "12 ธ.ค. 07:59 น." in Thai time, wherever the browser is. */
+export function formatThaiDateTime(isoTime: string) {
+  return `${thaiDateTime.format(new Date(isoTime))} น.`;
+}

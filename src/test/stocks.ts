@@ -1,4 +1,4 @@
-import type { StockSearchItem, StockSearchPage } from '@/lib/api/stocks';
+import type { StockDetails, StockSearchItem, StockSearchPage } from '@/lib/api/stocks';
 
 export function makeStock(symbol: string, overrides: Partial<StockSearchItem> = {}) {
   const stock: StockSearchItem = {
@@ -14,4 +14,39 @@ export function makeStock(symbol: string, overrides: Partial<StockSearchItem> = 
 
 export function makeSearchPage(items: StockSearchItem[]): StockSearchPage {
   return { items, page: 1, pageSize: 10, total: items.length, totalPages: 1 };
+}
+
+/** NVDA-like details: up 0.59% today, down over a month, market closed. */
+export function makeStockDetails(symbol: string, overrides: Partial<StockDetails> = {}) {
+  const stock: StockDetails = {
+    symbol,
+    name: `${symbol} Corporation`,
+    exchange: 'NASDAQ',
+    type: 'stock',
+    inWatchlist: false,
+    profile: {
+      industry: 'Semiconductors',
+      logoUrl: null,
+      website: 'https://www.example.com/',
+      marketCap: 3129625883232,
+      ipoDate: '1999-01-22',
+      asOfTime: '2026-12-09T07:17:01Z',
+    },
+    price: { last: 128.29, time: '2026-12-12T00:59:00Z', previousClose: 127.53 },
+    changes: [
+      { range: '1D', amount: 0.76, percent: 0.59 },
+      { range: '1M', amount: -45.44, percent: -26.16 },
+      { range: '6M', amount: -76.58, percent: -37.38 },
+      { range: '1Y', amount: -52.64, percent: -29.09 },
+      { range: 'YTD', amount: null, percent: null },
+    ],
+    market: {
+      isOpen: false,
+      nextOpen: '2026-12-14T14:30:00Z',
+      nextClose: '2026-12-14T21:00:00Z',
+    },
+    source: { provider: 'alpaca', asOfTime: '2026-12-12T00:59:00Z', delayed: false },
+    ...overrides,
+  };
+  return stock;
 }

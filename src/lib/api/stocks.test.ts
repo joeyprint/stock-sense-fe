@@ -1,5 +1,6 @@
+import { makeStockDetails } from '@/test/stocks';
 import { apiFetch } from './client';
-import { searchStocks } from './stocks';
+import { getStock, searchStocks } from './stocks';
 
 jest.mock('./client', () => ({ apiFetch: jest.fn() }));
 
@@ -12,4 +13,12 @@ it.each([
   const { signal } = new AbortController();
   await expect(searchStocks(query, signal)).resolves.toBe(page);
   expect(apiFetch).toHaveBeenCalledWith(path, { signal });
+});
+
+it('getStock asks for one ticker', async () => {
+  const stock = makeStockDetails('BRK.B');
+  jest.mocked(apiFetch).mockResolvedValue(stock);
+  const { signal } = new AbortController();
+  await expect(getStock('BRK.B', signal)).resolves.toBe(stock);
+  expect(apiFetch).toHaveBeenCalledWith('/stocks/BRK.B', { signal });
 });

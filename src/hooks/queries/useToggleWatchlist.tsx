@@ -2,12 +2,15 @@ import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-q
 import { CheckIcon } from 'lucide-react';
 import { toast } from '@/components/ui/Toast';
 import { ApiError } from '@/lib/api/client';
-import type { StockSearchPage } from '@/lib/api/stocks';
+import type { StockDetails, StockSearchPage } from '@/lib/api/stocks';
 import { addToWatchlist, removeFromWatchlist } from '@/lib/api/watchlist';
+import { STOCK_DETAILS_KEY } from './useStock';
 import { STOCKS_SEARCH_KEY } from './useStocksSearch';
 
 export const WATCHLIST_KEY = ['watchlist'];
 const TOGGLE_KEY = ['toggle-watchlist'];
+/** Cached answers that carry a star. */
+const STAR_KEYS = [STOCKS_SEARCH_KEY, STOCK_DETAILS_KEY];
 
 type Toggle = {
   symbol: string;
@@ -23,6 +26,10 @@ function setStar(queryClient: QueryClient, { symbol, inWatchlist }: Toggle) {
         ...page,
         items: page.items.map((item) => (item.symbol === symbol ? { ...item, inWatchlist } : item)),
       },
+  );
+  queryClient.setQueryData<StockDetails>(
+    [...STOCK_DETAILS_KEY, symbol],
+    (stock) => stock && { ...stock, inWatchlist },
   );
 }
 
@@ -45,8 +52,8 @@ export function useToggleWatchlist() {
       else await removeFromWatchlist(symbol);
     },
     onMutate: async (toggle) => {
-      // A search still on its way would bring the old star back.
-      await queryClient.cancelQueries({ queryKey: STOCKS_SEARCH_KEY });
+      // An answer still on its way would bring the old star back.
+      await Promise.all(STAR_KEYS.map((queryKey) => queryClient.cancelQueries({ queryKey })));
       setStar(queryClient, toggle);
     },
     onSuccess: (_, { symbol, inWatchlist }) =>
@@ -60,8 +67,9 @@ export function useToggleWatchlist() {
     onSettled: () => {
       // Only after the last tap: an earlier refresh would undo stars still being saved.
       if (queryClient.isMutating({ mutationKey: TOGGLE_KEY }) > 1) return;
-      void queryClient.invalidateQueries({ queryKey: STOCKS_SEARCH_KEY });
-      void queryClient.invalidateQueries({ queryKey: WATCHLIST_KEY });
+      for (const queryKey of [...STAR_KEYS, WATCHLIST_KEY]) {
+        void queryClient.invalidateQueries({ queryKey });
+      }
     },
   });
   return mutate;

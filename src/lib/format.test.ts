@@ -1,4 +1,9 @@
-import { formatPrice, formatSignedCurrency, formatSignedPercent } from './format';
+import {
+  formatPrice,
+  formatSignedCurrency,
+  formatSignedPercent,
+  formatThaiDateTime,
+} from './format';
 
 const MINUS = '−';
 
@@ -23,4 +28,9 @@ it.each([
   { value: 0, expected: '0.00%' },
 ])('formatSignedPercent($value) gives $expected', ({ value, expected }) => {
   expect(formatSignedPercent(value)).toBe(expected);
+});
+
+it('formatThaiDateTime moves UTC to Thai time, across midnight too', () => {
+  expect(formatThaiDateTime('2026-12-12T00:59:00Z')).toBe('12 ธ.ค. 07:59 น.');
+  expect(formatThaiDateTime('2026-12-11T17:05:00Z')).toBe('12 ธ.ค. 00:05 น.');
 });

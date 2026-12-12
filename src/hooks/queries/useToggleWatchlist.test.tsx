@@ -1,10 +1,11 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { Toaster } from '@/components/ui/Toast';
 import { ApiError } from '@/lib/api/client';
-import type { StockSearchPage } from '@/lib/api/stocks';
+import type { StockDetails, StockSearchPage } from '@/lib/api/stocks';
 import { addToWatchlist, removeFromWatchlist } from '@/lib/api/watchlist';
 import { makeTestQueryClient, renderHookWithQuery } from '@/test/renderWithQuery';
-import { makeSearchPage, makeStock } from '@/test/stocks';
+import { makeSearchPage, makeStock, makeStockDetails } from '@/test/stocks';
+import { STOCK_DETAILS_KEY } from './useStock';
 import { STOCKS_SEARCH_KEY } from './useStocksSearch';
 import { useToggleWatchlist, WATCHLIST_KEY } from './useToggleWatchlist';
 
@@ -21,6 +22,7 @@ function setup() {
   const stocks = [makeStock('NVDA'), makeStock('AMD')];
   queryClient.setQueryData([...STOCKS_SEARCH_KEY, 'nv'], makeSearchPage(stocks));
   queryClient.setQueryData([...STOCKS_SEARCH_KEY, 'nvidia'], makeSearchPage(stocks));
+  queryClient.setQueryData([...STOCK_DETAILS_KEY, 'NVDA'], makeStockDetails('NVDA'));
   const invalidate = jest.spyOn(queryClient, 'invalidateQueries');
   const { result } = renderHookWithQuery(() => useToggleWatchlist(), queryClient);
   render(<Toaster />);
@@ -30,7 +32,9 @@ function setup() {
       .map(([, page]) => page?.items.find((item) => item.symbol === symbol)?.inWatchlist);
   const toggle = (symbol: string, inWatchlist: boolean) =>
     act(async () => result.current({ symbol, inWatchlist }));
-  return { toggle, stars, invalidate };
+  const detailsStar = () =>
+    queryClient.getQueryData<StockDetails>([...STOCK_DETAILS_KEY, 'NVDA'])?.inWatchlist;
+  return { toggle, stars, detailsStar, invalidate };
 }
 
 /** A request the test finishes by hand. */
@@ -98,5 +102,23 @@ it('sends quick taps one at a time in order, and refreshes once at the end', asy
   expect(invalidate).not.toHaveBeenCalled();
 
   await removing.finish();
-  await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(2));
+  await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(3));
+});
+
+it('keeps the star on the stock page in step, and puts it back if the server refuses', async () => {
+  const request = pending();
+  add.mockReturnValue(request.promise);
+  const { toggle, detailsStar, invalidate } = setup();
+  await toggle('AMD', true);
+  expect(detailsStar()).toBe(false);
+  await request.finish();
+  expect(invalidate).toHaveBeenCalledWith({ queryKey: STOCK_DETAILS_KEY });
+
+  add.mockResolvedValue({} as never);
+  await toggle('NVDA', true);
+  expect(detailsStar()).toBe(true);
+
+  remove.mockRejectedValue(new ApiError(500, 'INTERNAL_ERROR', 'x'));
+  await toggle('NVDA', false);
+  await waitFor(() => expect(detailsStar()).toBe(true));
 });
