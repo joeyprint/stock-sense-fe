@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { Sheet } from './Sheet';
@@ -43,11 +43,12 @@ it.each([
       user.click(screen.getByRole('button', { name: 'ปิด' })),
   },
   { name: 'a tap on the scrim', close: clickScrim },
+  { name: 'browser back', close: async () => void fireEvent.popState(window) },
 ])('closes with $name and gives focus back to the button that opened it', async ({ close }) => {
   const user = await setup();
   await close(user);
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'บันทึกการซื้อขาย' })).toHaveFocus();
+  await waitFor(() => expect(screen.getByRole('button', { name: 'บันทึกการซื้อขาย' })).toHaveFocus());
 });
 
 it('stays open on a scrim tap when not dismissible, but Esc still closes it', async () => {

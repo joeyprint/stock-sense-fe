@@ -7,7 +7,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     // data-app-layout sets --tab-bar-height (globals.css), which the toast outside this tree needs too.
     <div
       data-app-layout
-      className="min-h-dvh pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] md:flex xl:block"
+      className="group/app min-h-dvh pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] md:flex xl:block"
     >
       <a
         href="#main"
@@ -18,7 +18,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <Suspense fallback={<AppNav />}>
         <ActiveAppNav />
       </Suspense>
-      <div className="min-w-0 flex-1">{children}</div>
+      {/* Desktop: content shrinks beside the open chat panel. */}
+      <div className="min-w-0 flex-1 xl:group-has-data-chat-panel/app:pr-100">{children}</div>
     </div>
   );
 }

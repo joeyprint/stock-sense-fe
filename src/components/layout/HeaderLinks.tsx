@@ -1,7 +1,8 @@
-import { Bell, Search, User } from 'lucide-react';
+import { Search, User } from 'lucide-react';
 import Link from 'next/link';
 import { iconButtonVariants } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
+import { NotificationsPopover } from './NotificationsPopover';
 
 /** Looks like the search field and opens the search page. */
 // shortcut: plain link until F2, which puts StockSearch in the top nav and a modal on tablets.
@@ -24,9 +25,7 @@ export function SearchLink({ className }: { className?: string }) {
 export function HeaderActions() {
   return (
     <div className="flex shrink-0 items-center">
-      <Link href="/notifications" aria-label="แจ้งเตือน" className={iconButtonVariants()}>
-        <Bell aria-hidden />
-      </Link>
+      <NotificationsPopover />
       <Link
         href="/portfolio"
         aria-label="Portfolio ของฉัน"

@@ -37,7 +37,19 @@ export const BREAKPOINTS = [
     property: 'FAB ถาม AI',
     mobile: 'ขวาล่าง เหนือ tab bar 16',
     tablet: 'ขวาล่าง 24',
-    desktop: 'ขวาล่าง 32',
+    desktop: 'ขวาล่าง 32 · ซ่อนเมื่อเปิดแชท',
+  },
+  {
+    property: 'แชท AI',
+    mobile: 'Bottom sheet · เต็มหน้าที่ /chat',
+    tablet: 'Modal · เต็มหน้าที่ /chat',
+    desktop: 'แผงขวา 400 · เนื้อหาหดให้',
+  },
+  {
+    property: 'แจ้งเตือน',
+    mobile: 'กล่องใต้กระดิ่ง · ทั้งหมดที่ /notifications',
+    tablet: 'กล่องใต้กระดิ่ง 360',
+    desktop: 'กล่องใต้กระดิ่ง 360',
   },
 ];
 
@@ -71,9 +83,9 @@ export const PAGE_COLUMNS: { page: string; note?: string; sections: Section[] }[
 
 export const LAYERS = [
   { zIndex: 0, name: 'เนื้อหา', note: 'เลื่อนได้เฉพาะส่วนนี้' },
-  { zIndex: 10, name: 'Header / Tab bar / Rail / Top nav', note: 'ติดขอบ' },
+  { zIndex: 10, name: 'Header / Tab bar / Rail / Top nav / แผงแชท', note: 'ติดขอบ' },
   { zIndex: 20, name: 'FAB ถาม AI', note: 'ลอยเหนือเนื้อหา' },
-  { zIndex: 30, name: 'Dropdown', note: 'ปิดเมื่อแตะข้างนอกหรือกด Esc' },
+  { zIndex: 30, name: 'Dropdown · กล่องแจ้งเตือน', note: 'ปิดเมื่อแตะข้างนอกหรือกด Esc' },
   { zIndex: 40, name: 'Scrim + Bottom sheet / Modal', note: 'ล็อกการเลื่อนข้างหลัง' },
   { zIndex: 50, name: 'Toast', note: 'ล่างกลาง เหนือ tab bar' },
 ];

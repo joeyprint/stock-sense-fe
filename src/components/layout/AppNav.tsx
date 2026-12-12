@@ -1,16 +1,12 @@
 'use client';
 
-import { Sparkles } from 'lucide-react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Fab } from '@/components/ui/Fab';
+import { ChatLauncher } from './ChatLauncher';
 import { HeaderActions, SearchLink } from './HeaderLinks';
 import { activeHref, NAV_ITEMS, TOP_NAV_ITEMS } from './navItems';
 import { NavRail } from './NavRail';
 import { TabBar } from './TabBar';
 import { TopNav } from './TopNav';
-
-const PAGES_WITHOUT_FAB = ['/chat', '/search'];
 
 /**
  * Menus and the "ถาม AI" button for every screen size; CSS shows one menu: tab bar below 768px,
@@ -37,18 +33,7 @@ export function AppNav({ pathname = '' }: { pathname?: string }) {
         active={active}
         className="fixed inset-x-0 bottom-0 z-10 md:hidden"
       />
-      {!PAGES_WITHOUT_FAB.includes(pathname) && (
-        <Fab
-          asChild
-          icon={null}
-          className="fixed right-4 bottom-[calc(var(--tab-bar-height)+1rem)] z-20 md:right-6 md:bottom-6 xl:right-8 xl:bottom-8"
-        >
-          <Link href="/chat">
-            <Sparkles aria-hidden />
-            ถาม AI
-          </Link>
-        </Fab>
-      )}
+      <ChatLauncher pathname={pathname} />
     </>
   );
 }

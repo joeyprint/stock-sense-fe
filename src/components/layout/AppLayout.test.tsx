@@ -30,7 +30,7 @@ it.each([
   { path: '/search', shown: 0 },
 ])('shows $shown "ถาม AI" button on $path', ({ path, shown }) => {
   render(<AppNav pathname={path} />);
-  expect(screen.queryAllByRole('link', { name: 'ถาม AI' })).toHaveLength(shown);
+  expect(screen.queryAllByRole('button', { name: 'ถาม AI' })).toHaveLength(shown);
 });
 
 it('shows the logo on menu pages and a back button on pages below them', () => {
