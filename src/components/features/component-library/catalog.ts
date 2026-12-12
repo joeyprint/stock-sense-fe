@@ -35,7 +35,7 @@ export const CATALOG: CatalogGroup[] = [
       },
       {
         name: 'Search & Select',
-        description: 'Combobox ค้นหา เลือกวันที่ และ dropdown',
+        description: 'Autocomplete ค้นหา เลือกวันที่ และ dropdown',
         meta: '3 แบบ',
         href: `${LIBRARY_ROOT}/search`,
       },

@@ -2,15 +2,15 @@
 
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
-import { Combobox } from '@/components/ui/Combobox';
-import type { SearchStatus } from '@/components/ui/ComboboxPanel';
+import { Autocomplete } from '@/components/ui/Autocomplete';
+import type { SearchStatus } from '@/components/ui/AutocompletePanel';
 import { MAX_QUERY_LENGTH, type StockSearchItem } from '@/lib/api/stocks';
 import { WatchStar } from './WatchStar';
 
 export type StockOption = Pick<StockSearchItem, 'symbol' | 'name' | 'exchange'> &
   Partial<Pick<StockSearchItem, 'inWatchlist'>>;
 
-type StockSearchProps = {
+type StockAutocompleteProps = {
   value: string;
   onValueChange: (value: string) => void;
   /** From useStocksSearch in the container (debounce and fetching live there). */
@@ -25,8 +25,13 @@ type StockSearchProps = {
   className?: string;
 };
 
-/** Stock search in the desktop nav: Combobox with stock rows and wording. */
-export function StockSearch({ results, onSelect, onToggleStar, ...props }: StockSearchProps) {
+/** Stock search in the desktop nav: Autocomplete with stock rows and wording. */
+export function StockAutocomplete({
+  results,
+  onSelect,
+  onToggleStar,
+  ...props
+}: StockAutocompleteProps) {
   const findStock = (symbol: string) => results.find((stock) => stock.symbol === symbol);
   const options = results.map((stock) => ({
     value: stock.symbol,
@@ -34,7 +39,7 @@ export function StockSearch({ results, onSelect, onToggleStar, ...props }: Stock
     description: `${stock.name} · ${stock.exchange}`,
   }));
   return (
-    <Combobox
+    <Autocomplete
       {...props}
       label="ค้นหาหุ้น"
       placeholder="ค้นหาหุ้นหรือ ETF"

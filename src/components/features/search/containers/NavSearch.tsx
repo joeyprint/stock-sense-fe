@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
-import { StockSearch } from '@/components/shared/StockSearch';
+import { StockAutocomplete } from '@/components/shared/StockAutocomplete';
 import { useStocksSearch } from '@/hooks/queries/useStocksSearch';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
@@ -19,7 +19,7 @@ export function NavSearch() {
   useSlashShortcut(inputRef);
 
   return (
-    <StockSearch
+    <StockAutocomplete
       inputRef={inputRef}
       value={query}
       onValueChange={setQuery}

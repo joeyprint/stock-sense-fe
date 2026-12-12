@@ -1,7 +1,7 @@
-import type { ComboboxOption } from '@/components/ui/ComboboxPanel';
+import type { AutocompleteOption } from '@/components/ui/AutocompletePanel';
 
-// Sample options for the library: any list works (StockSearch in components/shared uses stocks).
-export const SAMPLE_INDICATORS: ComboboxOption[] = [
+// Sample options for the library: any list works (StockAutocomplete in components/shared uses stocks).
+export const SAMPLE_INDICATORS: AutocompleteOption[] = [
   { value: 'rsi', label: 'RSI', description: 'Relative Strength Index' },
   { value: 'roc', label: 'ROC', description: 'Rate of Change' },
   { value: 'rvol', label: 'RVOL', description: 'Relative Volume' },

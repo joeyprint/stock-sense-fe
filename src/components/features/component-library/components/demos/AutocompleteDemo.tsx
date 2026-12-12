@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { Combobox } from '@/components/ui/Combobox';
+import { Autocomplete } from '@/components/ui/Autocomplete';
 import { SAMPLE_INDICATORS } from './sampleOptions';
 
-/** Live Combobox with local filtering; real searches filter in a query hook instead. */
-export function ComboboxDemo() {
+/** Live Autocomplete with local filtering; real searches filter in a query hook instead. */
+export function AutocompleteDemo() {
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState<string>();
   const typed = query.trim().toLowerCase();
@@ -14,7 +14,7 @@ export function ComboboxDemo() {
   );
   return (
     <div className="w-full max-w-80">
-      <Combobox
+      <Autocomplete
         label="ค้นหา Indicator"
         placeholder="ค้นหา Indicator"
         value={query}

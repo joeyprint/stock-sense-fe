@@ -3,18 +3,23 @@
 import { useId, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { useDisclosure } from '@/hooks/useDisclosure';
 import { cn } from '@/lib/utils';
-import { ComboboxPanel, optionId, type ComboboxOption, type SearchStatus } from './ComboboxPanel';
+import {
+  AutocompletePanel,
+  optionId,
+  type AutocompleteOption,
+  type SearchStatus,
+} from './AutocompletePanel';
 import { SearchField } from './SearchField';
 
-type ComboboxProps = {
+type AutocompleteProps = {
   /** What is being searched, read by screen readers, e.g. "ค้นหาหุ้น". */
   label: string;
   value: string;
   onValueChange: (value: string) => void;
   /** Results for the current value; debounce and fetching live in the container's query hook. */
-  results: ComboboxOption[];
+  results: AutocompleteOption[];
   status: SearchStatus;
-  onSelect: (option: ComboboxOption) => void;
+  onSelect: (option: AutocompleteOption) => void;
   /** Shown as chips while the box is empty. */
   recent?: string[];
   placeholder?: string;
@@ -24,7 +29,7 @@ type ComboboxProps = {
   /** On the right of the empty box, e.g. its shortcut key. */
   hint?: ReactNode;
   /** Button at the end of each result, e.g. a star. */
-  renderAction?: (option: ComboboxOption) => ReactNode;
+  renderAction?: (option: AutocompleteOption) => ReactNode;
   /** Under the results, e.g. how to use the keys. */
   footer?: ReactNode;
   maxLength?: number;
@@ -34,7 +39,7 @@ type ComboboxProps = {
 };
 
 /** Search with suggestions under the box (Hi-fi "Search & Select"), no popup. Any kind of option. */
-function Combobox({ inputRef, ...props }: ComboboxProps) {
+function Autocomplete({ inputRef, ...props }: AutocompleteProps) {
   const {
     value,
     onValueChange,
@@ -55,7 +60,7 @@ function Combobox({ inputRef, ...props }: ComboboxProps) {
     setActiveIndex(-1);
     open();
   };
-  const select = (option: ComboboxOption) => {
+  const select = (option: AutocompleteOption) => {
     onSelect(option);
     close();
   };
@@ -104,7 +109,7 @@ function Combobox({ inputRef, ...props }: ComboboxProps) {
         {value && status === 'success' ? `พบ ${results.length} รายการ` : ''}
       </p>
       {isOpen && (
-        <ComboboxPanel
+        <AutocompletePanel
           listboxId={listboxId}
           query={value}
           status={status}
@@ -123,4 +128,4 @@ function Combobox({ inputRef, ...props }: ComboboxProps) {
   );
 }
 
-export { Combobox, type ComboboxProps };
+export { Autocomplete, type AutocompleteProps };

@@ -12,7 +12,7 @@ type SearchFieldProps = Omit<ComponentProps<'input'>, 'type' | 'value' | 'onChan
   hint?: ReactNode;
 };
 
-/** Search box with a clear button. Combobox adds suggestions under it. */
+/** Search box with a clear button. Autocomplete adds suggestions under it. */
 export function SearchField({
   label,
   value,
