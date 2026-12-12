@@ -133,6 +133,7 @@ export const CATALOG: CatalogGroup[] = [
         name: 'Nav rail & Top nav',
         description: 'เมนูซ้ายของ tablet และเมนูบนของ desktop',
         meta: 'Tablet · Desktop',
+        href: `${LIBRARY_ROOT}/nav`,
       },
     ],
   },

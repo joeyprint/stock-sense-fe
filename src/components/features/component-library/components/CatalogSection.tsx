@@ -16,6 +16,7 @@ import { signals } from '../docs/chip';
 import { PriceChart } from '@/components/ui/PriceChart';
 import { sampleBars } from './demos/sampleBars';
 import { watchList } from '../docs/listRow';
+import { topNavPicture } from '../docs/nav';
 import { PriceChange } from '@/components/ui/PriceChange';
 import { watchlistRow } from '../docs/skeleton';
 import { ToastPicture } from '../docs/toast';
@@ -54,6 +55,7 @@ const PREVIEWS: Record<string, ReactNode> = {
     <PriceChart bars={sampleBars('1M')} summary="ตัวอย่างกราฟราคา" className="h-full lg:h-full" />
   ),
   'Tab bar': <NavDemo />,
+  'Nav rail & Top nav': topNavPicture,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
