@@ -189,6 +189,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  /* Price up / down (Hi-fi color.up / color.dn): green and red, always paired with ▲▼ or an icon. */
+  --color-up: var(--color-success-700);
+  --color-up-bg: var(--color-success-50);
+  --color-dn: var(--color-error-700);
+  --color-dn-bg: var(--color-error-50);
   --font-sans: var(--font-lato), var(--font-chakra), system-ui, sans-serif;
   --font-heading: var(--font-sans);
 }

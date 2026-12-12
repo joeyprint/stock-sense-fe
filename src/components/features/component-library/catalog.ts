@@ -91,6 +91,7 @@ export const CATALOG: CatalogGroup[] = [
         name: 'Chip & Signal',
         description: 'ป้ายสถานะและสัญญาณซื้อ ถือ ขาย',
         meta: '3 variant · 6 สี · 5 สัญญาณ',
+        href: `${LIBRARY_ROOT}/chip`,
       },
       { name: 'Price change', description: 'ราคาขึ้นลง สีคู่ ▲▼ เสมอ', meta: 'ขึ้น · ลง · ไม่เปลี่ยน' },
       { name: 'Chart', description: 'กราฟราคาพร้อมช่วงเวลา', meta: 'เส้น · แท่งเทียน · Indicator' },
