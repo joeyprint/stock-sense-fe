@@ -12,7 +12,7 @@ import type { ComponentDocData } from './types';
 export const searchDoc: ComponentDocData = {
   name: 'Search & Select',
   summary:
-    'Autocomplete: ช่องค้นหาที่มีรายการแนะนำ ใช้กับรายการอะไรก็ได้ รายการขึ้นใต้ช่องทันทีที่พิมพ์ ไม่มีป๊อปอัป รวมถึง select และช่องเลือกวันที่ใช้ในฟอร์ม · ค้นหาหุ้นใช้ StockAutocomplete (components/shared) ที่สร้างบนตัวนี้',
+    'Autocomplete: ช่องค้นหาที่มีรายการแนะนำ ใช้กับรายการอะไรก็ได้ รายการขึ้นใต้ช่องทันทีที่พิมพ์ ไม่มีป๊อปอัป รวมถึง select และช่องเลือกวันที่ใช้ในฟอร์ม · ค้นหาหุ้นใช้ StockSearch (components/shared) ที่สร้างบนตัวนี้',
   hero: <AutocompleteDemo />,
   anatomy: {
     preview: (
@@ -72,7 +72,7 @@ export const searchDoc: ComponentDocData = {
     '<Autocomplete label="ค้นหา Indicator" value={query} onValueChange={setQuery}\n' +
     '  results={options} status={status} recent={recent} onSelect={pick} />\n\n' +
     '// ค้นหาหุ้น (components/shared) สร้างบน Autocomplete\n' +
-    '<StockAutocomplete value={query} onValueChange={setQuery} results={data ?? []}\n' +
+    '<StockSearch value={query} onValueChange={setQuery} results={data ?? []}\n' +
     '  status={status} onSelect={(stock) => router.push(`/stocks/${stock.symbol}`)} />',
   related: ['Text field', 'Nav rail & Top nav'],
   prev: 'Text field',

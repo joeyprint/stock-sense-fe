@@ -10,7 +10,7 @@ import { WatchStar } from './WatchStar';
 export type StockOption = Pick<StockSearchItem, 'symbol' | 'name' | 'exchange'> &
   Partial<Pick<StockSearchItem, 'inWatchlist'>>;
 
-type StockAutocompleteProps = {
+type StockSearchProps = {
   value: string;
   onValueChange: (value: string) => void;
   /** From useStocksSearch in the container (debounce and fetching live there). */
@@ -26,12 +26,7 @@ type StockAutocompleteProps = {
 };
 
 /** Stock search in the desktop nav: Autocomplete with stock rows and wording. */
-export function StockAutocomplete({
-  results,
-  onSelect,
-  onToggleStar,
-  ...props
-}: StockAutocompleteProps) {
+export function StockSearch({ results, onSelect, onToggleStar, ...props }: StockSearchProps) {
   const findStock = (symbol: string) => results.find((stock) => stock.symbol === symbol);
   const options = results.map((stock) => ({
     value: stock.symbol,

@@ -6,7 +6,7 @@ import { NAV_ITEMS, TOP_NAV_ITEMS } from '@/components/layout/navItems';
 import { NavRail } from '@/components/layout/NavRail';
 import { TabBar } from '@/components/layout/TabBar';
 import { TopNav } from '@/components/layout/TopNav';
-import { StockAutocomplete, type StockOption } from '@/components/shared/StockAutocomplete';
+import { StockSearch, type StockOption } from '@/components/shared/StockSearch';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
 
@@ -59,7 +59,7 @@ function SampleSearch() {
   const [value, setValue] = useState('');
   const results = SAMPLE_STOCKS.filter(({ symbol }) => symbol.startsWith(value.toUpperCase()));
   return (
-    <StockAutocomplete
+    <StockSearch
       value={value}
       onValueChange={setValue}
       results={results}

@@ -1,13 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { StockAutocomplete, type StockOption } from './StockAutocomplete';
+import { StockSearch, type StockOption } from './StockSearch';
 
 const NVDA: StockOption = { symbol: 'NVDA', name: 'NVIDIA Corp.', exchange: 'NASDAQ' };
 
 it('shows stocks as rows and hands back the picked stock', async () => {
   const onSelect = jest.fn();
   render(
-    <StockAutocomplete
+    <StockSearch
       value="NV"
       onValueChange={jest.fn()}
       results={[NVDA]}
@@ -22,7 +22,7 @@ it('shows stocks as rows and hands back the picked stock', async () => {
 
 it('uses stock wording when nothing matches', async () => {
   render(
-    <StockAutocomplete
+    <StockSearch
       value="NVX"
       onValueChange={jest.fn()}
       results={[]}

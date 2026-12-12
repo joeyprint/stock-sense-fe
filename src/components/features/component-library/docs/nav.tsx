@@ -35,7 +35,7 @@ export const navDoc: ComponentDocData = {
     parts: [
       { title: 'โลโก้', detail: 'ลิงก์กลับ Overview' },
       { title: 'เมนู', detail: 'แท็บพร้อมเส้นใต้ 3px primary-500' },
-      { title: 'ช่องค้นหา', detail: '360px · ช่อง search รับ StockAutocomplete' },
+      { title: 'ช่องค้นหา', detail: '360px · ช่อง search รับ StockSearch' },
       { title: 'แจ้งเตือน + โปรไฟล์', detail: 'ปุ่มไอคอน 48 · ช่อง actions' },
     ],
   },
@@ -82,7 +82,7 @@ export const navDoc: ComponentDocData = {
     'skip link "ข้ามไปเนื้อหา" อยู่ใน App Layout · คีย์ลัด / มากับหน้าค้นหา (F2)',
   ],
   props: navProps,
-  code: '<NavRail items={NAV_ITEMS} active="/" />\n<TopNav items={TOP_NAV_ITEMS} active="/" search={<StockAutocomplete … />} actions={…} />',
+  code: '<NavRail items={NAV_ITEMS} active="/" />\n<TopNav items={TOP_NAV_ITEMS} active="/" search={<StockSearch … />} actions={…} />',
   related: ['Tab bar', 'Search & Select'],
   prev: 'Tab bar',
   next: 'Card',
