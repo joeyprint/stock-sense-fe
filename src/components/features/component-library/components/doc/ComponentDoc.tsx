@@ -14,7 +14,7 @@ export function ComponentDoc({ doc }: { doc: ComponentDocData }) {
           <Pill className="bg-success-50 text-success-800">พร้อมใช้</Pill>
         </div>
         <p className="max-w-2xl text-small text-muted-foreground lg:text-body">{doc.summary}</p>
-        <DocTabs />
+        <DocTabs hasStates={!!doc.states} />
       </header>
       <section id="example" aria-label="ตัวอย่าง" className="scroll-mt-32 lg:scroll-mt-12">
         <Stage className="min-h-56">{doc.hero}</Stage>
@@ -25,13 +25,15 @@ export function ComponentDoc({ doc }: { doc: ComponentDocData }) {
       <DocSection id="variants" title="Variants">
         <Tiles tiles={doc.variants} className="sm:grid-cols-2 lg:grid-cols-3" />
       </DocSection>
-      <DocSection
-        id="states"
-        title="States"
-        note="Hover และ Focus ในตัวอย่างถูกตรึงไว้ให้เห็น ของจริงลองชี้เมาส์หรือกด Tab ได้"
-      >
-        <Tiles tiles={doc.states} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
-      </DocSection>
+      {doc.states && (
+        <DocSection
+          id="states"
+          title="States"
+          note="Hover และ Focus ในตัวอย่างถูกตรึงไว้ให้เห็น ของจริงลองชี้เมาส์หรือกด Tab ได้"
+        >
+          <Tiles tiles={doc.states} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
+        </DocSection>
+      )}
       <DocSection id="spec" title="สเปก & Token" note="ค่าจาก Hi-fi และ class Tailwind ที่ใช้จริงในโค้ด">
         <DocTable
           rows={doc.spec}

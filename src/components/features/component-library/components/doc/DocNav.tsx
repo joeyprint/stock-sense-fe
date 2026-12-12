@@ -29,11 +29,11 @@ export function Breadcrumb({ name }: { name: string }) {
 }
 
 /** Jump links to the sections; scrolls sideways on small screens. */
-export function DocTabs() {
+export function DocTabs({ hasStates = true }: { hasStates?: boolean }) {
   return (
     <nav aria-label="หัวข้อในหน้า" className="-mx-4 overflow-x-auto border-b border-border px-4">
       <ul className="flex gap-1">
-        {DOC_TABS.map(({ id, label }) => (
+        {DOC_TABS.filter(({ id }) => hasStates || id !== 'states').map(({ id, label }) => (
           <li key={id}>
             <a
               href={`#${id}`}

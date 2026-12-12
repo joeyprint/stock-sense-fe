@@ -1,5 +1,6 @@
 import { Bell, Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Segmented } from '@/components/ui/Segmented';
@@ -26,6 +27,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   'Segmented control': (
     <Segmented label="ช่วงเวลา" options={['1D', '1W', '1M', '1Y']} defaultValue="1M" />
   ),
+  Alert: <Alert severity="warning" title="RSI ใกล้โซนร้อน" className="w-full max-w-64" />,
   Button: (
     <>
       <Button size="sm">บันทึก</Button>
