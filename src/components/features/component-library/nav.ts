@@ -1,0 +1,37 @@
+import { CATALOG, LIBRARY_ROOT } from './catalog';
+
+// Sidebar of the local /components-library, grouped like the Hi-fi Docs boards.
+/** No href = designed in the Hi-fi but not built yet. heading = small sub-group label. */
+export type NavItem = { label: string; href?: string; heading?: boolean };
+
+export const NAV: { group: string; items: NavItem[] }[] = [
+  { group: 'ภาพรวม', items: [{ label: 'Overview', href: LIBRARY_ROOT }] },
+  {
+    group: 'Foundations',
+    items: [
+      { label: 'Color', href: `${LIBRARY_ROOT}/color` },
+      { label: 'Typography & Spacing', href: `${LIBRARY_ROOT}/typography` },
+      { label: 'App Layout' },
+    ],
+  },
+  {
+    group: 'Components',
+    items: CATALOG.flatMap(({ group, items }) => [
+      { label: group, heading: true },
+      ...items.map(({ name, href }) => ({ label: name, href })),
+    ]),
+  },
+  {
+    group: 'Patterns',
+    items: [{ label: 'Empty & Loading' }, { label: 'หุ้น Inactive' }, { label: 'Responsive' }],
+  },
+  {
+    group: 'Artboards',
+    items: [
+      { label: 'Buttons', href: `${LIBRARY_ROOT}/buttons` },
+      { label: 'Inputs & Selection' },
+      { label: 'Feedback & Data' },
+      { label: 'Navigation & Surfaces' },
+    ],
+  },
+];
