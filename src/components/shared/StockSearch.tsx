@@ -5,8 +5,10 @@ import type { ReactNode, Ref } from 'react';
 import { Combobox } from '@/components/ui/Combobox';
 import type { SearchStatus } from '@/components/ui/ComboboxPanel';
 import { MAX_QUERY_LENGTH, type StockSearchItem } from '@/lib/api/stocks';
+import { WatchStar } from './WatchStar';
 
-export type StockOption = Pick<StockSearchItem, 'symbol' | 'name' | 'exchange'>;
+export type StockOption = Pick<StockSearchItem, 'symbol' | 'name' | 'exchange'> &
+  Partial<Pick<StockSearchItem, 'inWatchlist'>>;
 
 type StockSearchProps = {
   value: string;
@@ -15,6 +17,8 @@ type StockSearchProps = {
   results: StockOption[];
   status: SearchStatus;
   onSelect: (stock: StockOption) => void;
+  /** Shows the Watchlist star on every row. */
+  onToggleStar?: (stock: StockOption) => void;
   recent?: string[];
   hint?: ReactNode;
   inputRef?: Ref<HTMLInputElement>;
@@ -22,7 +26,8 @@ type StockSearchProps = {
 };
 
 /** Stock search in the desktop nav: Combobox with stock rows and wording. */
-export function StockSearch({ results, onSelect, ...props }: StockSearchProps) {
+export function StockSearch({ results, onSelect, onToggleStar, ...props }: StockSearchProps) {
+  const findStock = (symbol: string) => results.find((stock) => stock.symbol === symbol);
   const options = results.map((stock) => ({
     value: stock.symbol,
     label: stock.symbol,
@@ -45,9 +50,25 @@ export function StockSearch({ results, onSelect, ...props }: StockSearchProps) {
       emptyHint="ลองพิมพ์ชื่อบริษัทหรือสัญลักษณ์ใหม่"
       results={options}
       onSelect={(option) => {
-        const stock = results.find((item) => item.symbol === option.value);
+        const stock = findStock(option.value);
         if (stock) onSelect(stock);
       }}
+      renderAction={
+        onToggleStar &&
+        ((option) => {
+          const stock = findStock(option.value);
+          if (!stock) return null;
+          return (
+            <WatchStar
+              symbol={stock.symbol}
+              inWatchlist={!!stock.inWatchlist}
+              onToggle={() => onToggleStar(stock)}
+              tabIndex={-1}
+              className="size-10"
+            />
+          );
+        })
+      }
     />
   );
 }

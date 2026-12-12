@@ -55,6 +55,12 @@ export const searchProps: ComponentDocData['props'] = [
     description: 'กด Enter แล้วเลือกผลแรกได้เลย',
   },
   {
+    name: 'renderAction',
+    type: '(option) => ReactNode',
+    defaultValue: '–',
+    description: 'ปุ่มท้ายแถว เช่น ดาว Watchlist',
+  },
+  {
     name: 'hint / footer',
     type: 'ReactNode',
     defaultValue: '–',

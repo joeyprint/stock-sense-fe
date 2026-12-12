@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useStocksSearch } from '@/hooks/queries/useStocksSearch';
+import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { RecentSearches } from '../components/RecentSearches';
 import { StockResultList } from '../components/StockResultList';
@@ -21,6 +22,7 @@ type SearchResultsProps = {
 export function SearchResults({ query, onQueryChange, onOpen, listClassName }: SearchResultsProps) {
   const { results, status, retry } = useStocksSearch(query);
   const { recent, addRecent } = useRecentSearches();
+  const toggleWatchlist = useToggleWatchlist();
   const found = status === 'success' && results.length > 0;
 
   return (
@@ -42,14 +44,22 @@ export function SearchResults({ query, onQueryChange, onOpen, listClassName }: S
             ผลการค้นหา
           </h2>
           {found ? (
-            <StockResultList
-              stocks={results}
-              className={listClassName}
-              onOpen={(symbol) => {
-                addRecent(symbol);
-                onOpen?.();
-              }}
-            />
+            <>
+              <StockResultList
+                stocks={results}
+                className={listClassName}
+                onToggleStar={({ symbol, inWatchlist }) =>
+                  toggleWatchlist({ symbol, inWatchlist: !inWatchlist })
+                }
+                onOpen={(symbol) => {
+                  addRecent(symbol);
+                  onOpen?.();
+                }}
+              />
+              <p className="mt-4 text-cap text-muted-foreground">
+                แตะดาวเพื่อเพิ่มเข้า Watchlist · แตะชื่อเพื่อดูกราฟ
+              </p>
+            </>
           ) : (
             <div role="status" aria-label="กำลังค้นหา" className={listClassName}>
               {['w-1/2', 'w-2/3', 'w-2/5'].map((width) => (
