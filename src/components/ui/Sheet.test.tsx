@@ -1,14 +1,14 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useState } from 'react';
+import { useDisclosure } from '@/hooks/useDisclosure';
 import { Sheet } from './Sheet';
 
 function TradeSheet({ dismissible }: { dismissible?: boolean }) {
-  const [open, setOpen] = useState(false);
+  const { isOpen, open, close } = useDisclosure();
   return (
     <>
-      <button onClick={() => setOpen(true)}>บันทึกการซื้อขาย</button>
-      <Sheet open={open} title="บันทึกการซื้อ" onClose={() => setOpen(false)} dismissible={dismissible}>
+      <button onClick={open}>บันทึกการซื้อขาย</button>
+      <Sheet open={isOpen} title="บันทึกการซื้อ" onClose={close} dismissible={dismissible}>
         <input aria-label="จำนวนหุ้น" />
       </Sheet>
     </>

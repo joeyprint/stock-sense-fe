@@ -38,7 +38,7 @@ export function AppNav({ pathname = '', search }: AppNavProps) {
         <>
           <NavRail
             items={NAV_ITEMS}
-            active={searchModal.open ? SEARCH_PAGE : active}
+            active={searchModal.isOpen ? SEARCH_PAGE : active}
             onSearch={pathname === SEARCH_PAGE ? undefined : searchModal.openSearch}
             className="sticky top-0 z-10 hidden h-dvh overflow-y-auto md:flex xl:hidden"
           />

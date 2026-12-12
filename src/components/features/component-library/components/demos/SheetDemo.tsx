@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
 import { TextField } from '@/components/ui/TextField';
+import { useDisclosure } from '@/hooks/useDisclosure';
 
 type SheetDemoProps = {
   label: string;
@@ -13,15 +13,14 @@ type SheetDemoProps = {
 
 /** Button that opens a real sheet with a short form. Saving does nothing here. */
 export function SheetDemo({ label, variant, dismissible }: SheetDemoProps) {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const { isOpen, open, close } = useDisclosure();
   return (
     <>
-      <Button variant="outlined" onClick={() => setOpen(true)}>
+      <Button variant="outlined" onClick={open}>
         {label}
       </Button>
       <Sheet
-        open={open}
+        open={isOpen}
         title="บันทึกการซื้อขาย"
         onClose={close}
         variant={variant}
