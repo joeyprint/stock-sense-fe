@@ -2,7 +2,6 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
   useMemo,
   useRef,
@@ -11,27 +10,26 @@ import {
   type RefObject,
 } from 'react';
 import { Sheet } from '@/components/ui/Sheet';
+import { useDisclosure } from '@/hooks/useDisclosure';
 import { StockSearchField } from '../components/StockSearchField';
 import { SearchResults } from './SearchResults';
 
-type SearchModalState = { open: boolean; openSearch?: () => void };
-const SearchModalContext = createContext<SearchModalState>({ open: false });
+type SearchModalState = { isOpen: boolean; openSearch?: () => void };
+const SearchModalContext = createContext<SearchModalState>({ isOpen: false });
 
 /** Opens the search modal from any link to /search. Without the provider the link just works. */
 export const useSearchModal = () => useContext(SearchModalContext);
 
 /** Tablet search (Hi-fi TSearch): a modal over the current page. */
 export function SearchModalProvider({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
+  const { isOpen, open: openSearch, close } = useDisclosure();
   const inputRef = useRef<HTMLInputElement>(null);
-  const openSearch = useCallback(() => setOpen(true), []);
-  const close = useCallback(() => setOpen(false), []);
-  const state = useMemo(() => ({ open, openSearch }), [open, openSearch]);
+  const state = useMemo(() => ({ isOpen, openSearch }), [isOpen, openSearch]);
   return (
     <SearchModalContext value={state}>
       {children}
       <Sheet
-        open={open}
+        open={isOpen}
         title="ค้นหาหุ้นหรือ ETF"
         variant="modal"
         onClose={close}

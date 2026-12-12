@@ -2,12 +2,13 @@
 
 import { Sparkles, X } from 'lucide-react';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
+import { useDisclosure } from '@/hooks/useDisclosure';
 import { cn } from '@/lib/utils';
 import { ChatHeader } from './ChatHeader';
 import { CHAT_PAGE, SEARCH_PAGE } from './navItems';
@@ -19,10 +20,9 @@ const PAGES_WITHOUT_FAB = [CHAT_PAGE, SEARCH_PAGE];
  * opens a 400px side panel on desktop that stays open while browsing.
  */
 export function ChatLauncher({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false);
+  const { isOpen, open, close } = useDisclosure();
   const panelButtonRef = useRef<HTMLButtonElement>(null);
-  const close = () => setOpen(false);
-  const panelOpen = open && pathname !== CHAT_PAGE;
+  const panelOpen = isOpen && pathname !== CHAT_PAGE;
   return (
     <>
       {!PAGES_WITHOUT_FAB.includes(pathname) && (
@@ -40,7 +40,7 @@ export function ChatLauncher({ pathname }: { pathname: string }) {
           <Fab
             ref={panelButtonRef}
             icon={<Sparkles aria-hidden />}
-            onClick={() => setOpen(true)}
+            onClick={open}
             className={cn('fixed right-8 bottom-8 z-20 hidden', !panelOpen && 'xl:inline-flex')}
           >
             ถาม AI

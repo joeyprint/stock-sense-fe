@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { useDisclosure } from '@/hooks/useDisclosure';
 import { cn } from '@/lib/utils';
 import { ComboboxPanel, optionId, type ComboboxOption, type SearchStatus } from './ComboboxPanel';
 import { SearchField } from './SearchField';
@@ -44,25 +45,25 @@ function Combobox({ inputRef, ...props }: ComboboxProps) {
     placeholder = 'ค้นหา',
   } = props;
   const listboxId = useId();
-  const [open, setOpen] = useState(false);
+  const { isOpen, open, close } = useDisclosure();
   const [activeIndex, setActiveIndex] = useState(-1);
-  const showsResults = open && !!value && status === 'success' && results.length > 0;
+  const showsResults = isOpen && !!value && status === 'success' && results.length > 0;
   const highlighted = activeIndex < 0 && props.highlightFirst ? 0 : activeIndex;
 
   const change = (next: string) => {
     onValueChange(next);
     setActiveIndex(-1);
-    setOpen(true);
+    open();
   };
   const select = (option: ComboboxOption) => {
     onSelect(option);
-    setOpen(false);
+    close();
   };
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Escape') {
       // First Esc closes the list and keeps the text; browsers clear a search box on the next one.
-      if (open) event.preventDefault();
-      return setOpen(false);
+      if (isOpen) event.preventDefault();
+      return close();
     }
     if (!showsResults) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -95,14 +96,14 @@ function Combobox({ inputRef, ...props }: ComboboxProps) {
         hint={props.hint}
         value={value}
         onValueChange={change}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
+        onFocus={open}
+        onBlur={close}
         onKeyDown={onKeyDown}
       />
       <p aria-live="polite" className="sr-only">
         {value && status === 'success' ? `พบ ${results.length} รายการ` : ''}
       </p>
-      {open && (
+      {isOpen && (
         <ComboboxPanel
           listboxId={listboxId}
           query={value}
