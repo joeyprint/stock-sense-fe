@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ApiError } from '@/lib/api/client';
 import { getCandles, getStock } from '@/lib/api/stocks';
@@ -57,7 +57,8 @@ it('still works when the provider has no price, change or market clock', async (
   get.mockResolvedValue(makeStockDetails('NEW', { price: null, market: null, changes }));
   renderWithQuery(<StockDetails symbol="NEW" />);
   expect(await screen.findByText('ยังไม่มีราคา')).toBeInTheDocument();
-  expect(screen.getByText('—')).toBeInTheDocument();
+  const header = screen.getByRole('region', { name: 'ราคา NEW' });
+  expect(within(header).getByText('—')).toBeInTheDocument();
   expect(screen.queryByText(/เปอร์เซ็นต์/)).not.toBeInTheDocument();
 });
 
@@ -125,4 +126,33 @@ it('keeps the price and the other ranges when one chart fails', async () => {
   expect(await screen.findByText('$128.29')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'ลองใหม่' }));
   expect(await screen.findByRole('figure')).toBeInTheDocument();
+});
+
+it('lists every period, and the facts about the company', async () => {
+  get.mockResolvedValue(makeStockDetails('NVDA'));
+  renderWithQuery(<StockDetails symbol="NVDA" />);
+  const performance = await screen.findByRole('region', { name: 'ผลตอบแทนตามช่วงเวลา' });
+  expect(
+    within(performance)
+      .getAllByRole('term')
+      .map((term) => term.textContent),
+  ).toEqual(['1 วัน', '1 เดือน', '6 เดือน', '1 ปี', 'ตั้งแต่ต้นปี']);
+  // YTD has no reference price.
+  expect(within(performance).getAllByRole('definition')[4]).toHaveTextContent('—');
+
+  const company = screen.getByRole('region', { name: 'ข้อมูลบริษัท' });
+  expect(within(company).getByText('Semiconductors')).toBeInTheDocument();
+  expect(within(company).getByText('$3.13T')).toBeInTheDocument();
+  expect(within(company).getByText('22 ม.ค. 1999')).toBeInTheDocument();
+  const website = within(company).getByRole('link', { name: /example\.com/ });
+  expect(website).toHaveAttribute('href', 'https://www.example.com/');
+});
+
+it('shows what is known about an ETF, which has no company profile', async () => {
+  get.mockResolvedValue(makeStockDetails('SPY', { type: 'etf', profile: null }));
+  renderWithQuery(<StockDetails symbol="SPY" />);
+  const fund = await screen.findByRole('region', { name: 'ข้อมูลกองทุน' });
+  expect(within(fund).getByText('ETF')).toBeInTheDocument();
+  expect(within(fund).getByText('$127.53')).toBeInTheDocument();
+  expect(within(fund).queryByText('อุตสาหกรรม')).not.toBeInTheDocument();
 });

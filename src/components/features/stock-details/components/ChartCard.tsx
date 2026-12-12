@@ -16,12 +16,20 @@ type ChartCardProps = {
   /** What the chart shows, for screen readers. */
   summary: string;
   onRetry: () => void;
+  className?: string;
 };
 
 /** Candles + volume in a card, with its loading and error states. Always the same height. */
-export function ChartCard({ range, candles, loading, summary, onRetry }: ChartCardProps) {
+export function ChartCard({
+  range,
+  candles,
+  loading,
+  summary,
+  onRetry,
+  className,
+}: ChartCardProps) {
   return (
-    <Card aria-busy={loading} className="p-3 pb-2">
+    <Card aria-busy={loading} className={cn('p-3 pb-2', className)}>
       <div className="flex min-h-5 flex-wrap justify-between gap-x-4 px-1 text-cap text-muted-foreground">
         {candles?.range === '1D' && (
           <span className="inline-flex items-center gap-1.5">

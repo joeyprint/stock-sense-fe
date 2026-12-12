@@ -1,7 +1,9 @@
 import {
+  formatCompactCurrency,
   formatPrice,
   formatSignedCurrency,
   formatSignedPercent,
+  formatThaiDate,
   formatThaiDateTime,
 } from './format';
 
@@ -33,4 +35,15 @@ it.each([
 it('formatThaiDateTime moves UTC to Thai time, across midnight too', () => {
   expect(formatThaiDateTime('2026-12-12T00:59:00Z')).toBe('12 ธ.ค. 07:59 น.');
   expect(formatThaiDateTime('2026-12-11T17:05:00Z')).toBe('12 ธ.ค. 00:05 น.');
+});
+
+it.each([
+  { value: 3129625883232, expected: '$3.13T' },
+  { value: 950000000, expected: '$950M' },
+])('formatCompactCurrency($value) gives $expected', ({ value, expected }) => {
+  expect(formatCompactCurrency(value)).toBe(expected);
+});
+
+it('formatThaiDate keeps the calendar day and the Gregorian year', () => {
+  expect(formatThaiDate('1999-01-22')).toBe('22 ม.ค. 1999');
 });

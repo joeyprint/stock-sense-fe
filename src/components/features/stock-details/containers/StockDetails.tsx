@@ -1,7 +1,10 @@
 'use client';
 
+import { SlidersHorizontalIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '@/components/ui/Button';
 import { Segmented } from '@/components/ui/Segmented';
+import { toast } from '@/components/ui/Toast';
 import { useCandles } from '@/hooks/queries/useCandles';
 import { useStock } from '@/hooks/queries/useStock';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
@@ -9,6 +12,9 @@ import { ApiError } from '@/lib/api/client';
 import type { ChartRange } from '@/lib/api/stocks';
 import { CHART_RANGES, RANGE_LABELS } from '../chartRanges';
 import { ChartCard } from '../components/ChartCard';
+import { CompanyCard } from '../components/CompanyCard';
+import { FactsSkeleton } from '../components/FactsCard';
+import { PerformanceCard } from '../components/PerformanceCard';
 import { StockError } from '../components/StockError';
 import { StockHeader } from '../components/StockHeader';
 import { StockHeaderSkeleton } from '../components/StockHeaderSkeleton';
@@ -48,21 +54,48 @@ export function StockDetails({ symbol }: { symbol: string }) {
           <StockHeaderSkeleton />
         </div>
       )}
-      <Segmented
-        label="ช่วงเวลากราฟ"
-        options={CHART_RANGES}
-        value={range}
-        onChange={(value) => setRange(value as ChartRange)}
-        // Six options only fit a 320px phone without their side padding.
-        className="max-xl:[&>button]:px-1 xl:w-105"
-      />
-      <ChartCard
-        range={range}
-        candles={candles.data}
-        loading={candles.isPending || candles.isPlaceholderData}
-        summary={`${symbol} ${RANGE_LABELS[range]}${change ? ` ${direction} ${Math.abs(change.percent).toFixed(2)}%` : ''}`}
-        onRetry={() => void candles.refetch()}
-      />
+      {/* Phones and tablets: button under the chart. Desktop: beside the ranges. */}
+      <div className="grid gap-4 xl:grid-cols-[1fr_auto] xl:gap-6">
+        <Segmented
+          label="ช่วงเวลากราฟ"
+          options={CHART_RANGES}
+          value={range}
+          onChange={(value) => setRange(value as ChartRange)}
+          // Six options only fit a 320px phone without their side padding.
+          className="max-xl:[&>button]:px-1 xl:w-105"
+        />
+        <ChartCard
+          range={range}
+          candles={candles.data}
+          loading={candles.isPending || candles.isPlaceholderData}
+          summary={`${symbol} ${RANGE_LABELS[range]}${change ? ` ${direction} ${Math.abs(change.percent).toFixed(2)}%` : ''}`}
+          className="xl:order-last xl:col-span-2"
+          onRetry={() => void candles.refetch()}
+        />
+        {/* Phase 2: works out EMA, RSI and MACD. */}
+        <Button
+          variant="outlined"
+          size="lg"
+          icon={<SlidersHorizontalIcon />}
+          onClick={() => toast('Indicator จะมาเร็วๆ นี้')}
+          className="justify-self-end"
+        >
+          Indicator
+        </Button>
+      </div>
+      <div className="grid items-start gap-4 md:grid-cols-2 md:gap-6">
+        {stock ? (
+          <>
+            <PerformanceCard changes={stock.changes} />
+            <CompanyCard stock={stock} />
+          </>
+        ) : (
+          <>
+            <FactsSkeleton />
+            <FactsSkeleton />
+          </>
+        )}
+      </div>
     </div>
   );
 }

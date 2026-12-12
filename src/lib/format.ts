@@ -36,3 +36,32 @@ const thaiDateTime = new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
 export function formatThaiDateTime(isoTime: string) {
   return `${thaiDateTime.format(new Date(isoTime))} น.`;
 }
+
+const compactDollars = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 2,
+});
+
+/** 3129625883232 → "$3.13T", for market value. */
+export function formatCompactCurrency(value: number) {
+  return compactDollars.format(value);
+}
+
+const thaiDate = new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
+  timeZone: 'UTC',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+/** A calendar day, not a moment: "1999-01-22" → "22 ม.ค. 1999" in every time zone. */
+export function formatThaiDate(isoDate: string) {
+  // Intl adds "ค.ศ." before the year; the four digits are clear without it.
+  return thaiDate
+    .formatToParts(new Date(isoDate))
+    .filter(({ type }) => ['day', 'month', 'year'].includes(type))
+    .map(({ value }) => value)
+    .join(' ');
+}

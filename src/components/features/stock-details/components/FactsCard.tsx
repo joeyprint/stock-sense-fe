@@ -1,0 +1,41 @@
+import type { ReactNode } from 'react';
+import { Card } from '@/components/ui/Card';
+import { Skeleton } from '@/components/ui/Skeleton';
+
+export type Fact = { label: string; value: ReactNode };
+
+/** Card with a heading and label–value rows. */
+export function FactsCard({ title, facts }: { title: string; facts: Fact[] }) {
+  return (
+    <Card asChild>
+      <section aria-label={title}>
+        <h2 className="text-body font-bold">{title}</h2>
+        <dl className="mt-1">
+          {facts.map(({ label, value }) => (
+            <div
+              key={label}
+              className="flex items-baseline justify-between gap-4 border-b border-primary-100 py-2.5 text-small last:border-b-0 last:pb-0"
+            >
+              <dt className="shrink-0 text-muted-foreground">{label}</dt>
+              <dd className="min-w-0 text-right font-bold wrap-anywhere tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </Card>
+  );
+}
+
+export function FactsSkeleton() {
+  return (
+    <Card aria-hidden className="flex flex-col gap-6">
+      <Skeleton width={144} height={16} />
+      {['1', '2', '3', '4', '5'].map((row) => (
+        <div key={row} className="flex justify-between">
+          <Skeleton width={96} />
+          <Skeleton width={64} />
+        </div>
+      ))}
+    </Card>
+  );
+}
