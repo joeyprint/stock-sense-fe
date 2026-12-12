@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Card } from '@/components/ui/Card';
+import { Lottie } from '@/components/ui/Lottie';
 import { Segmented } from '@/components/ui/Segmented';
 import { Skeleton } from '@/components/ui/Skeleton';
 
@@ -27,7 +28,7 @@ function Screen({
   );
 }
 
-/** Hi-fi S2 and S4: known text stays real, everything from the API is a skeleton. */
+/** Hi-fi S2 and S4: known text stays real, everything from the API is a skeleton, and the chart draws itself. */
 export function LoadingScreens() {
   return (
     <div className="grid items-start gap-6 md:grid-cols-2">
@@ -58,7 +59,10 @@ export function LoadingScreens() {
           defaultValue="1M"
         />
         <Card>
-          <Skeleton variant="rect" height={160} />
+          <Lottie src="/lottie/chart-loading.json" className="mx-auto h-45 max-w-75" />
+          <p className="mt-2 text-center text-cap text-muted-foreground motion-safe:animate-pulse">
+            กำลังโหลดกราฟ 1 เดือน…
+          </p>
         </Card>
       </Screen>
     </div>

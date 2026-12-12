@@ -13,3 +13,12 @@ if (typeof Element !== 'undefined') {
   Element.prototype.releasePointerCapture ??= () => {};
   Element.prototype.scrollIntoView ??= () => {};
 }
+
+// Lottie draws with canvas and SVG APIs jsdom does not have.
+jest.mock('lottie-web/build/player/lottie_light', () => ({
+  __esModule: true,
+  default: { loadAnimation: jest.fn(() => ({ destroy: jest.fn() })) },
+}));
+if (typeof window !== 'undefined') {
+  window.matchMedia ??= (query) => ({ matches: false, media: query }) as MediaQueryList;
+}
