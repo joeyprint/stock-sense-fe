@@ -6,7 +6,7 @@ export type ChartRange = (typeof CHART_RANGES)[number];
 // Bar count and spacing per range, as the API sends them (intervalMinutes 1 / 5 / 1440).
 const RANGE_SHAPE: Record<ChartRange, { count: number; stepSeconds: number }> = {
   '1H': { count: 60, stepSeconds: 60 },
-  '1D': { count: 78, stepSeconds: 300 },
+  '1D': { count: 180, stepSeconds: 300 },
   '1M': { count: 21, stepSeconds: 86400 },
   '6M': { count: 126, stepSeconds: 86400 },
   '1Y': { count: 252, stepSeconds: 86400 },
@@ -36,6 +36,7 @@ export function sampleBars(range: ChartRange, trend = 1, seed = 7): ChartBar[] {
       high: round(Math.max(open, close) + spread),
       low: round(Math.min(open, close) - spread),
       close: round(close),
+      volume: Math.round(1000 + random() * 9000),
     };
   });
 }
