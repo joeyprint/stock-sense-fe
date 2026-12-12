@@ -1,5 +1,6 @@
 import { LoaderCircleIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Lottie } from '@/components/ui/Lottie';
 import { Skeleton } from '@/components/ui/Skeleton';
 import type { ComponentDocData } from './types';
 
@@ -56,10 +57,10 @@ export const skeletonDoc: ComponentDocData = {
     { title: 'แถว Watchlist', preview: watchlistRow },
     {
       title: 'กราฟ',
-      caption: 'บล็อกเต็มพื้นที่กราฟ',
+      caption: 'ใช้เส้นวาดตัวเอง (Lottie)',
       preview: (
         <Loading className="w-full">
-          <Skeleton variant="rect" height={80} />
+          <Lottie src="/lottie/chart-loading.json" className="mx-auto h-20" />
         </Loading>
       ),
     },

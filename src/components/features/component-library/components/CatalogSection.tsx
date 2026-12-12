@@ -43,7 +43,12 @@ const PREVIEWS: Record<string, ReactNode> = {
   Toast: <ToastPicture message="ลบ WBA ออกแล้ว" action="เลิกทำ" />,
   Skeleton: watchlistRow,
   'Empty state': (
-    <EmptyState illustration="watchlist" title="ยังไม่มีหุ้น" headingLevel={3} className="py-0" />
+    <EmptyState
+      illustration="watchlist"
+      title="ยังไม่มีหุ้น"
+      headingLevel={3}
+      className="py-0 [zoom:0.65]"
+    />
   ),
   'Chip & Signal': signals,
   'Price change': (
