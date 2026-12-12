@@ -83,7 +83,8 @@ export const PAGE_COLUMNS: { page: string; note?: string; sections: Section[] }[
 
 export const LAYERS = [
   { zIndex: 0, name: 'เนื้อหา', note: 'เลื่อนได้เฉพาะส่วนนี้' },
-  { zIndex: 10, name: 'Header / Tab bar / Rail / Top nav / แผงแชท', note: 'ติดขอบ' },
+  { zIndex: 9, name: 'แผงแชท', note: 'อยู่ใต้รายการค้นหาของ Top nav' },
+  { zIndex: 10, name: 'Header / Tab bar / Rail / Top nav', note: 'ติดขอบ' },
   { zIndex: 20, name: 'FAB ถาม AI', note: 'ลอยเหนือเนื้อหา' },
   { zIndex: 30, name: 'Dropdown · กล่องแจ้งเตือน', note: 'ปิดเมื่อแตะข้างนอกหรือกด Esc' },
   { zIndex: 40, name: 'Scrim + Bottom sheet / Modal', note: 'ล็อกการเลื่อนข้างหลัง' },

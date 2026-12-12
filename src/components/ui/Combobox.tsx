@@ -1,10 +1,9 @@
 'use client';
 
-import { Search, X } from 'lucide-react';
-import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useId, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { cn } from '@/lib/utils';
-import { FIELD_CONTROL, FIELD_FRAME } from './Field';
 import { ComboboxPanel, optionId, type ComboboxOption, type SearchStatus } from './ComboboxPanel';
+import { SearchField } from './SearchField';
 
 type ComboboxProps = {
   /** What is being searched, read by screen readers, e.g. "ค้นหาหุ้น". */
@@ -19,12 +18,20 @@ type ComboboxProps = {
   recent?: string[];
   placeholder?: string;
   emptyHint?: string;
+  /** Enter picks the first result unless the arrow keys chose another. */
+  highlightFirst?: boolean;
+  /** On the right of the empty box, e.g. its shortcut key. */
+  hint?: ReactNode;
+  /** Under the results, e.g. how to use the keys. */
+  footer?: ReactNode;
+  maxLength?: number;
   autoFocus?: boolean;
+  inputRef?: Ref<HTMLInputElement>;
   className?: string;
 };
 
 /** Search with suggestions under the box (Hi-fi "Search & Select"), no popup. Any kind of option. */
-function Combobox(props: ComboboxProps) {
+function Combobox({ inputRef, ...props }: ComboboxProps) {
   const {
     value,
     onValueChange,
@@ -35,10 +42,10 @@ function Combobox(props: ComboboxProps) {
     placeholder = 'ค้นหา',
   } = props;
   const listboxId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const showsResults = open && !!value && status === 'success' && results.length > 0;
+  const highlighted = activeIndex < 0 && props.highlightFirst ? 0 : activeIndex;
 
   const change = (next: string) => {
     onValueChange(next);
@@ -50,58 +57,46 @@ function Combobox(props: ComboboxProps) {
     setOpen(false);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape') return setOpen(false);
+    if (event.key === 'Escape') {
+      // First Esc closes the list and keeps the text; browsers clear a search box on the next one.
+      if (open) event.preventDefault();
+      return setOpen(false);
+    }
     if (!showsResults) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       const step = event.key === 'ArrowDown' ? 1 : -1;
-      setActiveIndex((current) => (current + step + results.length) % results.length);
-    } else if (event.key === 'Enter' && activeIndex >= 0) {
+      // Nothing highlighted yet: down starts at the first row, up at the last.
+      const from = highlighted < 0 && step < 0 ? 0 : highlighted;
+      setActiveIndex((from + step + results.length) % results.length);
+    } else if (event.key === 'Enter' && highlighted >= 0) {
       event.preventDefault();
-      select(results[activeIndex]);
+      select(results[highlighted]);
     }
   };
 
   return (
     <div className={cn('relative', props.className)}>
-      <div className={FIELD_FRAME}>
-        <Search aria-hidden />
-        <input
-          ref={inputRef}
-          type="search"
-          role="combobox"
-          aria-label={props.label}
-          aria-expanded={showsResults}
-          aria-controls={listboxId}
-          aria-autocomplete="list"
-          aria-activedescendant={
-            showsResults && activeIndex >= 0 ? optionId(listboxId, activeIndex) : undefined
-          }
-          autoComplete="off"
-          autoFocus={props.autoFocus}
-          placeholder={placeholder}
-          value={value}
-          onChange={(event) => change(event.target.value)}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setOpen(false)}
-          onKeyDown={onKeyDown}
-          className={cn(FIELD_CONTROL, '[&::-webkit-search-cancel-button]:hidden')}
-        />
-        {value && (
-          <button
-            type="button"
-            aria-label="ล้างคำค้น"
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={() => {
-              change('');
-              inputRef.current?.focus();
-            }}
-            className="grid size-8 place-items-center rounded-md hover:bg-primary-50 [&_svg]:size-4"
-          >
-            <X />
-          </button>
-        )}
-      </div>
+      <SearchField
+        ref={inputRef}
+        role="combobox"
+        label={props.label}
+        aria-expanded={showsResults}
+        aria-controls={listboxId}
+        aria-autocomplete="list"
+        aria-activedescendant={
+          showsResults && highlighted >= 0 ? optionId(listboxId, highlighted) : undefined
+        }
+        autoFocus={props.autoFocus}
+        maxLength={props.maxLength}
+        placeholder={placeholder}
+        hint={props.hint}
+        value={value}
+        onValueChange={change}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={onKeyDown}
+      />
       <p aria-live="polite" className="sr-only">
         {value && status === 'success' ? `พบ ${results.length} รายการ` : ''}
       </p>
@@ -113,7 +108,8 @@ function Combobox(props: ComboboxProps) {
           results={results}
           recent={recent}
           emptyHint={props.emptyHint}
-          activeIndex={activeIndex}
+          activeIndex={highlighted}
+          footer={props.footer}
           onSelect={select}
           onRecent={change}
           className="absolute inset-x-0 top-full z-30 mt-1"

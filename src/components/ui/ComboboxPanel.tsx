@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import {
   DROPDOWN_DESCRIPTION,
@@ -23,6 +24,7 @@ type ComboboxPanelProps = {
   /** Optional so a static preview can render one state of the dropdown. */
   onSelect?: (option: ComboboxOption) => void;
   onRecent?: (query: string) => void;
+  footer?: ReactNode;
   className?: string;
 };
 
@@ -47,7 +49,13 @@ export function ComboboxPanel(props: ComboboxPanelProps) {
   const emptyHint = props.emptyHint ?? 'ลองพิมพ์คำอื่น';
   const frame = cn(DROPDOWN_PANEL, className);
 
-  if (!query) {
+  // Keep the row picked with the arrow keys in view when the list scrolls.
+  const activeId = activeIndex >= 0 ? optionId(listboxId, activeIndex) : undefined;
+  useEffect(() => {
+    if (activeId) document.getElementById(activeId)?.scrollIntoView?.({ block: 'nearest' });
+  }, [activeId]);
+
+  if (!query.trim()) {
     if (recent.length === 0) return null;
     return (
       <div className={cn(frame, 'flex flex-wrap items-center gap-2 px-3 py-2')}>
@@ -86,24 +94,38 @@ export function ComboboxPanel(props: ComboboxPanelProps) {
     );
   }
   return (
-    <ul id={listboxId} role="listbox" aria-label="ผลการค้นหา" className={frame}>
-      {results.map((option, index) => (
-        <li
-          key={option.value}
-          id={optionId(listboxId, index)}
-          role="option"
-          aria-selected={index === activeIndex}
-          aria-label={option.description ? `${option.label} ${option.description}` : option.label}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => onSelect?.(option)}
-          className={cn(DROPDOWN_OPTION, index === activeIndex && DROPDOWN_OPTION_ACTIVE)}
-        >
-          <span className="min-w-14 shrink-0">
-            <Highlight label={option.label} query={query} />
-          </span>
-          {option.description && <span className={DROPDOWN_DESCRIPTION}>{option.description}</span>}
-        </li>
-      ))}
-    </ul>
+    <div className={frame}>
+      <ul
+        id={listboxId}
+        role="listbox"
+        aria-label="ผลการค้นหา"
+        className="max-h-[calc(100dvh-12rem)] overflow-y-auto"
+      >
+        {results.map((option, index) => (
+          <li
+            key={option.value}
+            id={optionId(listboxId, index)}
+            role="option"
+            aria-selected={index === activeIndex}
+            aria-label={option.description ? `${option.label} ${option.description}` : option.label}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => onSelect?.(option)}
+            className={cn(DROPDOWN_OPTION, index === activeIndex && DROPDOWN_OPTION_ACTIVE)}
+          >
+            <span className="min-w-14 shrink-0">
+              <Highlight label={option.label} query={query} />
+            </span>
+            {option.description && (
+              <span className={DROPDOWN_DESCRIPTION}>{option.description}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {props.footer && (
+        <div className="mt-1 border-t border-primary-100 px-3 pt-2 pb-1 text-cap text-muted-foreground">
+          {props.footer}
+        </div>
+      )}
+    </div>
   );
 }

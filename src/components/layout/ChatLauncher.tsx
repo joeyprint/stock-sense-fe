@@ -49,10 +49,11 @@ export function ChatLauncher({ pathname }: { pathname: string }) {
       )}
       {panelOpen && (
         // AppLayout makes room for data-chat-panel. 73px: the top nav with its border.
+        // z-9: under the top nav, whose search suggestions hang over this panel.
         <aside
           data-chat-panel
           aria-label="ผู้ช่วย AI"
-          className="fixed top-[73px] right-0 bottom-0 z-10 hidden w-100 flex-col border-l border-border bg-white xl:flex"
+          className="fixed top-[73px] right-0 bottom-0 z-9 hidden w-100 flex-col border-l border-border bg-white xl:flex"
         >
           <ChatHeader
             heading="h2"
