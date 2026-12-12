@@ -91,7 +91,7 @@ function FilterChip({ selected, children, className, ...props }: FilterChipProps
       aria-pressed={selected}
       className={cn(
         chipVariants(),
-        'cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700',
+        'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700',
         selected
           ? 'border-primary-500 bg-primary-500 text-primary-900'
           : 'border-primary-100 bg-primary-100 text-primary-800 hover:bg-primary-200',

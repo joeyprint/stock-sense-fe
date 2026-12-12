@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 // Hi-fi "Docs · Icon button & FAB": 48×48, icon 22px, radius 12, icon primary-800.
 const iconButtonVariants = cva(
-  "inline-flex size-12 shrink-0 items-center justify-center rounded-lg transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:pointer-events-none disabled:bg-transparent disabled:text-gray-400 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5.5",
+  "inline-flex size-12 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:pointer-events-none disabled:bg-transparent disabled:text-gray-400 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5.5",
   {
     variants: {
       variant: {

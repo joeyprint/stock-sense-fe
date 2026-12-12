@@ -16,7 +16,7 @@ function Fab({ className, icon, extended = true, asChild = false, children, ...p
     <Component
       data-slot="fab"
       className={cn(
-        "inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-secondary-500 text-body font-bold whitespace-nowrap text-secondary-900 shadow-fab transition-colors outline-none hover:bg-secondary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5",
+        "inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-secondary-500 text-body font-bold whitespace-nowrap text-secondary-900 shadow-fab transition-colors hover:bg-secondary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5",
         extended ? 'pr-6 pl-4' : 'w-14',
         className,
       )}

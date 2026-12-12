@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 // Shared by Checkbox, RadioGroup and Switch: 48px tall row, 12px between control and label.
 export const SELECTION_ROW = 'flex min-h-12 items-center gap-3 text-body';
 export const FOCUS_OUTLINE =
-  'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700';
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700';
 
 type CheckboxProps = Omit<
   ComponentProps<typeof CheckboxPrimitive.Root>,

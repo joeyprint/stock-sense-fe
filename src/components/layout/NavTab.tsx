@@ -12,7 +12,7 @@ export function NavTab({ item, active, className, pillClassName }: NavTabProps) 
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'group flex flex-col items-center justify-center gap-0.5 rounded-lg text-cap outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-700',
+        'group flex flex-col items-center justify-center gap-0.5 rounded-lg text-cap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-700',
         active ? 'font-bold text-primary-900' : 'text-primary-700',
         className,
       )}
