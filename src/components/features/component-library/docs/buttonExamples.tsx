@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Trash2Icon } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import type { ComponentDocData } from './types';
 
@@ -45,7 +45,7 @@ export const buttonUsage: ComponentDocData['usage'] = [
     good: true,
     text: 'ใช้สี Error กับการกระทำที่ลบข้อมูล และเขียนคำกริยาให้ชัดเจน',
     preview: (
-      <Button variant="outlined" color="error" icon={<Trash2 />}>
+      <Button variant="outlined" color="error" icon={<Trash2Icon />}>
         ลบออกจาก Watchlist
       </Button>
     ),

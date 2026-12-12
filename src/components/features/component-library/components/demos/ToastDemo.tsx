@@ -1,6 +1,6 @@
 'use client';
 
-import { Check } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { toast } from '@/components/ui/Toast';
 
@@ -25,7 +25,7 @@ export function ToastDemo() {
       <Button
         variant="outlined"
         size="sm"
-        onClick={() => toast('เพิ่ม NVDA เข้า Watchlist', { icon: <Check aria-hidden /> })}
+        onClick={() => toast('เพิ่ม NVDA เข้า Watchlist', { icon: <CheckIcon aria-hidden /> })}
       >
         มีไอคอน
       </Button>

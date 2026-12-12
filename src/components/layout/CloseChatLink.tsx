@@ -1,6 +1,6 @@
 'use client';
 
-import { X } from 'lucide-react';
+import { XIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { iconButtonVariants } from '@/components/ui/IconButton';
@@ -27,7 +27,7 @@ export function CloseChatLink() {
         router.back();
       }}
     >
-      <X aria-hidden />
+      <XIcon aria-hidden />
     </Link>
   );
 }

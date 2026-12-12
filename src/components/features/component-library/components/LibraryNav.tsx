@@ -1,6 +1,6 @@
 'use client';
 
-import { TrendingUp } from 'lucide-react';
+import { TrendingUpIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -12,7 +12,7 @@ export function LibraryNav({ pathname }: { pathname?: string }) {
     <aside className="sticky top-0 z-10 border-b border-border bg-card lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0">
       <div className="flex items-center gap-3 px-4 pt-3 lg:px-6 lg:pt-8">
         <span className="grid size-9 place-items-center rounded-lg bg-primary-500 text-primary-900">
-          <TrendingUp className="size-5" aria-hidden />
+          <TrendingUpIcon className="size-5" aria-hidden />
         </span>
         <div>
           <p className="text-small font-bold">StockSense</p>

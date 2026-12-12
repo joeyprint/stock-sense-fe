@@ -1,4 +1,12 @@
-import { Bell, BookOpen, ChartPie, House, Search, SlidersHorizontal, User } from 'lucide-react';
+import {
+  BellIcon,
+  BookOpenIcon,
+  ChartPieIcon,
+  HouseIcon,
+  SearchIcon,
+  SlidersHorizontalIcon,
+  UserIcon,
+} from 'lucide-react';
 import { NavDemo } from '../components/demos/NavDemo';
 import type { ComponentDocData } from './types';
 
@@ -40,13 +48,13 @@ export const tabBarDoc: ComponentDocData = {
       text: 'ใส่เกิน 5 แท็บ หรือมีแต่ไอคอน',
       preview: (
         <div className="flex gap-4 rounded-lg border border-border bg-white px-4 py-2 [&_svg]:size-5">
-          <House aria-hidden />
-          <Search aria-hidden />
-          <BookOpen aria-hidden />
-          <ChartPie aria-hidden />
-          <Bell aria-hidden />
-          <User aria-hidden />
-          <SlidersHorizontal aria-hidden />
+          <HouseIcon aria-hidden />
+          <SearchIcon aria-hidden />
+          <BookOpenIcon aria-hidden />
+          <ChartPieIcon aria-hidden />
+          <BellIcon aria-hidden />
+          <UserIcon aria-hidden />
+          <SlidersHorizontalIcon aria-hidden />
         </div>
       ),
     },

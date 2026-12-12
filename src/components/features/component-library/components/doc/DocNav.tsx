@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import { findComponent } from '../../catalog';
 
@@ -18,9 +18,9 @@ export function Breadcrumb({ name }: { name: string }) {
   return (
     <nav aria-label="breadcrumb" className="flex items-center gap-1 text-small text-primary-700">
       <span>Components</span>
-      <ChevronRight className="size-4" aria-hidden />
+      <ChevronRightIcon className="size-4" aria-hidden />
       <span>{findComponent(name)?.group}</span>
-      <ChevronRight className="size-4" aria-hidden />
+      <ChevronRightIcon className="size-4" aria-hidden />
       <span aria-current="page" className="font-bold text-foreground">
         {name}
       </span>
@@ -83,9 +83,9 @@ export function PrevNext({ prev, next }: { prev?: string; next?: string }) {
         <span
           className={`flex items-center gap-1 text-cap text-muted-foreground ${direction === 'next' ? 'justify-end' : ''}`}
         >
-          {direction === 'prev' && <ArrowLeft className="size-3.5" aria-hidden />}
+          {direction === 'prev' && <ArrowLeftIcon className="size-3.5" aria-hidden />}
           {direction === 'prev' ? 'ก่อนหน้า' : 'ถัดไป'}
-          {direction === 'next' && <ArrowRight className="size-3.5" aria-hidden />}
+          {direction === 'next' && <ArrowRightIcon className="size-3.5" aria-hidden />}
         </span>
         <span className="text-body font-bold">{name}</span>
         {!href && <span className="block text-cap text-gray-500">ยังไม่ทำ</span>}

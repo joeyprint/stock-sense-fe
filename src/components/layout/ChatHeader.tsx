@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react';
+import { SparklesIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +19,7 @@ export function ChatHeader({ heading: Heading, closeButton, className }: ChatHea
     >
       <Heading className="flex items-center gap-3 text-body font-bold">
         <span className="grid size-10 place-items-center rounded-lg bg-secondary-50 text-secondary-500">
-          <Sparkles className="size-5" aria-hidden />
+          <SparklesIcon className="size-5" aria-hidden />
         </span>
         ผู้ช่วย AI
       </Heading>

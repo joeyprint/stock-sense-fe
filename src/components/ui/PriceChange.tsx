@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { Minus, Triangle } from 'lucide-react';
+import { MinusIcon, TriangleIcon } from 'lucide-react';
 import { formatSignedCurrency, formatSignedPercent } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -17,9 +17,9 @@ const priceChangeVariants = cva(
 
 // Solid triangle up / down, dash when flat. Icons scale with the text size.
 const ARROWS = {
-  up: <Triangle className="fill-current" />,
-  down: <Triangle className="rotate-180 fill-current" />,
-  flat: <Minus />,
+  up: <TriangleIcon className="fill-current" />,
+  down: <TriangleIcon className="rotate-180 fill-current" />,
+  flat: <MinusIcon />,
 };
 const SPOKEN = { up: 'ขึ้น', down: 'ลง', flat: 'ไม่เปลี่ยน' };
 

@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { TOAST_ACTION, TOAST_FRAME } from '@/components/ui/Toast';
 import { ToastDemo } from '../components/demos/ToastDemo';
@@ -49,7 +49,7 @@ export const toastDoc: ComponentDocData = {
     {
       title: 'มีไอคอน',
       caption: 'ผลสำเร็จ',
-      preview: <ToastPicture message="เพิ่ม NVDA เข้า Watchlist" icon={<Check aria-hidden />} />,
+      preview: <ToastPicture message="เพิ่ม NVDA เข้า Watchlist" icon={<CheckIcon aria-hidden />} />,
     },
   ],
   spec: [

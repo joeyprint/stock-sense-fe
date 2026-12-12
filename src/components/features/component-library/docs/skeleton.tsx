@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircleIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Skeleton } from '@/components/ui/Skeleton';
 import type { ComponentDocData } from './types';
@@ -85,7 +85,7 @@ export const skeletonDoc: ComponentDocData = {
     {
       good: false,
       text: 'ใช้ spinner กลางจอทั้งหน้า ผู้ใช้ไม่รู้ว่าจะเห็นอะไร',
-      preview: <LoaderCircle className="size-8 animate-spin text-primary-400" aria-hidden />,
+      preview: <LoaderCircleIcon className="size-8 animate-spin text-primary-400" aria-hidden />,
     },
   ],
   a11y: [

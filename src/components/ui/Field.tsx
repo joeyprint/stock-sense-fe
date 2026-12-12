@@ -1,4 +1,4 @@
-import { TriangleAlert } from 'lucide-react';
+import { TriangleAlertIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -44,7 +44,7 @@ export function Field({
       </div>
       {error ? (
         <p id={messageId} className="flex items-center gap-1 text-cap text-error-700">
-          <TriangleAlert className="size-3.5 shrink-0" aria-hidden />
+          <TriangleAlertIcon className="size-3.5 shrink-0" aria-hidden />
           {error}
         </p>
       ) : (

@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell } from 'lucide-react';
+import { BellIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Popover } from 'radix-ui';
 import { Button } from '@/components/ui/Button';
@@ -19,7 +19,7 @@ export function NotificationsPopover() {
   return (
     <Popover.Root open={isOpen} onOpenChange={onOpenChange}>
       <Popover.Trigger asChild>
-        <IconButton icon={<Bell />} label="แจ้งเตือน" />
+        <IconButton icon={<BellIcon />} label="แจ้งเตือน" />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content

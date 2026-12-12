@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react';
+import { CheckIcon, XIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import type { ComponentDocData, DocTile } from '../../docs/types';
@@ -112,9 +112,9 @@ export function Usage({ items }: { items: ComponentDocData['usage'] }) {
           </Stage>
           <p className="mt-2 flex gap-2 text-small">
             {good ? (
-              <Check className="mt-0.5 size-4 shrink-0 text-success-700" aria-hidden />
+              <CheckIcon className="mt-0.5 size-4 shrink-0 text-success-700" aria-hidden />
             ) : (
-              <X className="mt-0.5 size-4 shrink-0 text-error-700" aria-hidden />
+              <XIcon className="mt-0.5 size-4 shrink-0 text-error-700" aria-hidden />
             )}
             <span>
               <b className={good ? 'text-success-700' : 'text-error-700'}>

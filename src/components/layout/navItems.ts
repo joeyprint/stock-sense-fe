@@ -1,13 +1,13 @@
-import { BookOpen, ChartPie, House, Search, type LucideIcon } from 'lucide-react';
+import { BookOpenIcon, ChartPieIcon, HouseIcon, SearchIcon, type LucideIcon } from 'lucide-react';
 
 export type NavItem = { label: string; href: string; icon: LucideIcon };
 
 /** One menu for every screen size: only its place changes (Hi-fi rule), never names or order. */
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Overview', href: '/', icon: House },
-  { label: 'ค้นหา', href: '/search', icon: Search },
-  { label: 'เรียนรู้', href: '/learn', icon: BookOpen },
-  { label: 'พอร์ต', href: '/portfolio', icon: ChartPie },
+  { label: 'Overview', href: '/', icon: HouseIcon },
+  { label: 'ค้นหา', href: '/search', icon: SearchIcon },
+  { label: 'เรียนรู้', href: '/learn', icon: BookOpenIcon },
+  { label: 'พอร์ต', href: '/portfolio', icon: ChartPieIcon },
 ];
 
 export const SEARCH_PAGE = '/search';

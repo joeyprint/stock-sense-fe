@@ -1,4 +1,12 @@
-import { Bell, Plus, SlidersHorizontal, Sparkles, Star, Trash2, X } from 'lucide-react';
+import {
+  BellIcon,
+  PlusIcon,
+  SlidersHorizontalIcon,
+  SparklesIcon,
+  StarIcon,
+  Trash2Icon,
+  XIcon,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Fab } from '@/components/ui/Fab';
@@ -24,23 +32,27 @@ export function ButtonTypes() {
         <Button size="lg">บันทึก</Button>
       </Column>
       <Column title="With icon">
-        <Button icon={<Plus />}>เพิ่มหุ้น</Button>
-        <Button variant="outlined" icon={<SlidersHorizontal />}>
+        <Button icon={<PlusIcon />}>เพิ่มหุ้น</Button>
+        <Button variant="outlined" icon={<SlidersHorizontalIcon />}>
           Indicator
         </Button>
-        <Button color="secondary" icon={<Sparkles />}>
+        <Button color="secondary" icon={<SparklesIcon />}>
           ถาม AI
         </Button>
       </Column>
       <Column title="Icon button · 48×48" note="variant: ghost · tonal · toggle (pressed) · danger">
-        <IconButton icon={<Bell />} label="แจ้งเตือน" />
-        <IconButton icon={<X />} label="ปิด" variant="tonal" />
-        <IconButton icon={<Star className="fill-current" />} label="นำออกจาก Watchlist" pressed />
-        <IconButton icon={<Trash2 />} label="ลบ" variant="danger" />
-        <IconButton icon={<Bell />} label="ปิดใช้งาน" disabled />
+        <IconButton icon={<BellIcon />} label="แจ้งเตือน" />
+        <IconButton icon={<XIcon />} label="ปิด" variant="tonal" />
+        <IconButton
+          icon={<StarIcon className="fill-current" />}
+          label="นำออกจาก Watchlist"
+          pressed
+        />
+        <IconButton icon={<Trash2Icon />} label="ลบ" variant="danger" />
+        <IconButton icon={<BellIcon />} label="ปิดใช้งาน" disabled />
       </Column>
       <Column title="FAB · Loading · Full width">
-        <Fab icon={<Sparkles />}>ถาม AI</Fab>
+        <Fab icon={<SparklesIcon />}>ถาม AI</Fab>
         <Button loading>กำลังบันทึก</Button>
         <Button fullWidth>บันทึก</Button>
       </Column>

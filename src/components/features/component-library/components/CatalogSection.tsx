@@ -1,4 +1,4 @@
-import { Bell, Sparkles } from 'lucide-react';
+import { BellIcon, SparklesIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
@@ -73,8 +73,8 @@ const PREVIEWS: Record<string, ReactNode> = {
   ),
   'Icon button & FAB': (
     <>
-      <IconButton icon={<Bell />} label="แจ้งเตือน" className="border border-border bg-white" />
-      <Fab icon={<Sparkles />}>ถาม AI</Fab>
+      <IconButton icon={<BellIcon />} label="แจ้งเตือน" className="border border-border bg-white" />
+      <Fab icon={<SparklesIcon />}>ถาม AI</Fab>
     </>
   ),
 };

@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { LIBRARY_ROOT } from '../catalog';
@@ -21,7 +21,7 @@ function FoundationCard({
     >
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-small font-bold">{title}</h3>
-        <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+        <ChevronRightIcon className="size-4 text-muted-foreground" aria-hidden />
       </div>
       {children}
     </Link>

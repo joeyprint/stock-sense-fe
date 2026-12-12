@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Minus } from 'lucide-react';
+import { CheckIcon, MinusIcon } from 'lucide-react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
@@ -37,8 +37,8 @@ function Checkbox({ label, checked, onChange, disabled, className, ...props }: C
         {...props}
       >
         <CheckboxPrimitive.Indicator>
-          <Check className="size-3.5 group-data-[state=indeterminate]:hidden" strokeWidth={3} />
-          <Minus
+          <CheckIcon className="size-3.5 group-data-[state=indeterminate]:hidden" strokeWidth={3} />
+          <MinusIcon
             className="hidden size-3.5 group-data-[state=indeterminate]:block"
             strokeWidth={3}
           />

@@ -1,14 +1,18 @@
-import { Bell, Plus, Sparkles, Star, Trash2, X } from 'lucide-react';
+import { BellIcon, PlusIcon, SparklesIcon, StarIcon, Trash2Icon, XIcon } from 'lucide-react';
 import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
 import { iconButtonProps, iconButtonSpec } from './iconButtonSpec';
 import type { ComponentDocData } from './types';
 
-const bell = <IconButton icon={<Bell />} label="แจ้งเตือน" />;
+const bell = <IconButton icon={<BellIcon />} label="แจ้งเตือน" />;
 const starOn = (
-  <IconButton icon={<Star className="fill-current" />} label="นำ NVDA ออกจาก Watchlist" pressed />
+  <IconButton
+    icon={<StarIcon className="fill-current" />}
+    label="นำ NVDA ออกจาก Watchlist"
+    pressed
+  />
 );
-const askAi = <Fab icon={<Sparkles />}>ถาม AI</Fab>;
+const askAi = <Fab icon={<SparklesIcon />}>ถาม AI</Fab>;
 
 // Content of Hi-fi "Docs · Icon button & FAB".
 export const iconButtonDoc: ComponentDocData = {
@@ -18,7 +22,7 @@ export const iconButtonDoc: ComponentDocData = {
     <>
       {bell}
       {starOn}
-      <IconButton icon={<Trash2 />} label="ลบ" variant="danger" />
+      <IconButton icon={<Trash2Icon />} label="ลบ" variant="danger" />
       {askAi}
     </>
   ),
@@ -36,7 +40,7 @@ export const iconButtonDoc: ComponentDocData = {
     {
       title: 'Tonal',
       caption: 'ปุ่มปิด ปุ่มรอง',
-      preview: <IconButton icon={<X />} label="ปิด" variant="tonal" />,
+      preview: <IconButton icon={<XIcon />} label="ปิด" variant="tonal" />,
     },
     {
       title: 'Toggle',
@@ -44,21 +48,21 @@ export const iconButtonDoc: ComponentDocData = {
       preview: (
         <>
           {starOn}
-          <IconButton icon={<Star />} label="เพิ่ม NVDA เข้า Watchlist" pressed={false} />
+          <IconButton icon={<StarIcon />} label="เพิ่ม NVDA เข้า Watchlist" pressed={false} />
         </>
       ),
     },
     {
       title: 'Danger',
       caption: 'ลบ',
-      preview: <IconButton icon={<Trash2 />} label="ลบ" variant="danger" />,
+      preview: <IconButton icon={<Trash2Icon />} label="ลบ" variant="danger" />,
     },
     { title: 'FAB · Extended', caption: 'มือถือ / tablet / desktop', preview: askAi },
     {
       title: 'FAB · ย่อ',
       caption: 'ตอนเลื่อนหน้าลง',
       preview: (
-        <Fab icon={<Sparkles />} extended={false}>
+        <Fab icon={<SparklesIcon />} extended={false}>
           ถาม AI
         </Fab>
       ),
@@ -69,14 +73,14 @@ export const iconButtonDoc: ComponentDocData = {
     {
       title: 'Hover',
       caption: 'bg primary-50',
-      preview: <IconButton icon={<Bell />} label="แจ้งเตือน" className="bg-primary-50" />,
+      preview: <IconButton icon={<BellIcon />} label="แจ้งเตือน" className="bg-primary-50" />,
     },
     {
       title: 'Focus',
       caption: 'วง 2px primary-700',
       preview: (
         <IconButton
-          icon={<Bell />}
+          icon={<BellIcon />}
           label="แจ้งเตือน"
           className="outline-2 outline-offset-2 outline-primary-700"
         />
@@ -85,7 +89,7 @@ export const iconButtonDoc: ComponentDocData = {
     {
       title: 'Disabled',
       caption: 'gray-400',
-      preview: <IconButton icon={<Bell />} label="แจ้งเตือน" disabled />,
+      preview: <IconButton icon={<BellIcon />} label="แจ้งเตือน" disabled />,
     },
   ],
   spec: iconButtonSpec,
@@ -96,11 +100,11 @@ export const iconButtonDoc: ComponentDocData = {
       text: 'ใช้ FAB กับการกระทำอื่น หรือวาง FAB หลายปุ่ม',
       preview: (
         <>
-          <Fab icon={<Sparkles />} extended={false}>
+          <Fab icon={<SparklesIcon />} extended={false}>
             ถาม AI
           </Fab>
           <span className="grid size-14 place-items-center rounded-full bg-primary-500 text-primary-900 shadow-fab">
-            <Plus className="size-5" aria-hidden />
+            <PlusIcon className="size-5" aria-hidden />
           </span>
         </>
       ),
@@ -113,7 +117,7 @@ export const iconButtonDoc: ComponentDocData = {
     'FAB ซ่อนเมื่อแผงแชทเปิดอยู่บน desktop',
   ],
   props: iconButtonProps,
-  code: '<IconButton icon={<Star />} label="เพิ่ม NVDA เข้า Watchlist" pressed={false} />\n<Fab icon={<Sparkles />} extended>ถาม AI</Fab>',
+  code: '<IconButton icon={<StarIcon />} label="เพิ่ม NVDA เข้า Watchlist" pressed={false} />\n<Fab icon={<SparklesIcon />} extended>ถาม AI</Fab>',
   related: ['Button', 'Tab bar'],
   prev: 'Button',
   next: 'Text field',

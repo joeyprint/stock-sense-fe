@@ -1,5 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Activity, Check, Sparkles, Star, TrendingDown, TrendingUp } from 'lucide-react';
+import {
+  ActivityIcon,
+  CheckIcon,
+  SparklesIcon,
+  StarIcon,
+  TrendingDownIcon,
+  TrendingUpIcon,
+} from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -99,7 +106,7 @@ function FilterChip({ selected, children, className, ...props }: FilterChipProps
       )}
       {...props}
     >
-      {selected && <Check aria-hidden />}
+      {selected && <CheckIcon aria-hidden />}
       {children}
     </button>
   );
@@ -107,11 +114,11 @@ function FilterChip({ selected, children, className, ...props }: FilterChipProps
 
 // Every signal has its own icon, so it reads without colour (Hi-fi rule).
 const SIGNALS = {
-  up: { icon: TrendingUp, className: 'border-up-bg bg-up-bg text-up' },
-  hold: { icon: Activity, className: 'border-warning-50 bg-warning-50 text-warning-800' },
-  dn: { icon: TrendingDown, className: 'border-dn-bg bg-dn-bg text-dn' },
-  ai: { icon: Sparkles, className: 'border-secondary-50 bg-secondary-50 text-secondary-700' },
-  info: { icon: Star, className: 'border-info-50 bg-info-50 text-info-700' },
+  up: { icon: TrendingUpIcon, className: 'border-up-bg bg-up-bg text-up' },
+  hold: { icon: ActivityIcon, className: 'border-warning-50 bg-warning-50 text-warning-800' },
+  dn: { icon: TrendingDownIcon, className: 'border-dn-bg bg-dn-bg text-dn' },
+  ai: { icon: SparklesIcon, className: 'border-secondary-50 bg-secondary-50 text-secondary-700' },
+  info: { icon: StarIcon, className: 'border-info-50 bg-info-50 text-info-700' },
 };
 
 /** Buy / hold / sell or AI signal: icon + colour + text, e.g. <Signal kind="up">เข้าเพิ่ม</Signal>. */

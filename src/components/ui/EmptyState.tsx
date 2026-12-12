@@ -1,15 +1,22 @@
-import { Bell, ChartPie, Clock, Search, Star, type LucideIcon } from 'lucide-react';
+import {
+  BellIcon,
+  ChartPieIcon,
+  ClockIcon,
+  SearchIcon,
+  StarIcon,
+  type LucideIcon,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 // shortcut: lucide icon in a circle, as the Hi-fi board draws it; swap for Lottie JSON when the files exist.
 const ILLUSTRATIONS: Record<'watchlist' | 'search' | 'portfolio' | 'notif' | 'soon', LucideIcon> = {
-  watchlist: Star,
-  search: Search,
-  portfolio: ChartPie,
-  notif: Bell,
+  watchlist: StarIcon,
+  search: SearchIcon,
+  portfolio: ChartPieIcon,
+  notif: BellIcon,
   // Page that exists in the menu but has no content yet.
-  soon: Clock,
+  soon: ClockIcon,
 };
 
 type EmptyStateProps = {

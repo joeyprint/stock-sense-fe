@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, User } from 'lucide-react';
+import { BellIcon, UserIcon } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 import { NAV_ITEMS, TOP_NAV_ITEMS } from '@/components/layout/navItems';
 import { NavRail } from '@/components/layout/NavRail';
@@ -45,8 +45,8 @@ export function NavDemo({ kind = 'tab', initial = '/', className }: NavDemoProps
           search={<SampleSearch />}
           actions={
             <>
-              <IconButton icon={<Bell />} label="แจ้งเตือน" />
-              <IconButton icon={<User />} label="โปรไฟล์" />
+              <IconButton icon={<BellIcon />} label="แจ้งเตือน" />
+              <IconButton icon={<UserIcon />} label="โปรไฟล์" />
             </>
           }
         />
