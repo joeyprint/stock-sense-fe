@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PriceChange } from '@/components/ui/PriceChange';
 import { Pill } from './Doc';
 
 type DomainColor = { label: string; classes: string; sample: ReactNode };
@@ -8,12 +9,12 @@ const DOMAIN_COLORS: DomainColor[] = [
   {
     label: 'ราคาขึ้น (คู่กับ ▲ เสมอ)',
     classes: 'text-success-700',
-    sample: <b className="text-success-700">▲ +1.82%</b>,
+    sample: <PriceChange value={1.82} />,
   },
   {
     label: 'ราคาลง (คู่กับ ▼ เสมอ)',
     classes: 'text-error-700',
-    sample: <b className="text-error-700">▼ −0.69%</b>,
+    sample: <PriceChange value={-0.69} />,
   },
   {
     label: 'แท่งเทียน / sparkline',
