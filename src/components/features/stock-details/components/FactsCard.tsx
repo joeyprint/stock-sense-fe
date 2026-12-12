@@ -35,8 +35,8 @@ export function FactsSkeleton({ title }: { title?: string }) {
       ) : (
         <Skeleton width={144} height={16} />
       )}
-      {['1', '2', '3', '4', '5'].map((row) => (
-        <div key={row} className="flex justify-between">
+      {Array.from({ length: 5 }, (_, index) => (
+        <div key={index} className="flex justify-between">
           <Skeleton width={96} />
           <Skeleton width={64} />
         </div>
