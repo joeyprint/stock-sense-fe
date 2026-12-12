@@ -2,9 +2,10 @@
 
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { useSearchModal } from '@/components/features/search/containers/SearchModal';
 import { ChatLauncher } from './ChatLauncher';
 import { HeaderActions } from './HeaderLinks';
-import { activeHref, CHAT_PAGE, NAV_ITEMS, TOP_NAV_ITEMS } from './navItems';
+import { activeHref, CHAT_PAGE, NAV_ITEMS, SEARCH_PAGE, TOP_NAV_ITEMS } from './navItems';
 import { NavRail } from './NavRail';
 import { NotificationsPopover } from './NotificationsPopover';
 import { TabBar } from './TabBar';
@@ -23,6 +24,7 @@ type AppNavProps = {
  */
 export function AppNav({ pathname = '', search }: AppNavProps) {
   const active = activeHref(pathname);
+  const searchModal = useSearchModal();
   return (
     <>
       <TopNav
@@ -36,7 +38,8 @@ export function AppNav({ pathname = '', search }: AppNavProps) {
         <>
           <NavRail
             items={NAV_ITEMS}
-            active={active}
+            active={searchModal.open ? SEARCH_PAGE : active}
+            onSearch={pathname === SEARCH_PAGE ? undefined : searchModal.openSearch}
             className="sticky top-0 z-10 hidden h-dvh overflow-y-auto md:flex xl:hidden"
           />
           <TabBar

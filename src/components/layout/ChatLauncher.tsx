@@ -10,9 +10,9 @@ import { Fab } from '@/components/ui/Fab';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
 import { ChatHeader } from './ChatHeader';
-import { CHAT_PAGE } from './navItems';
+import { CHAT_PAGE, SEARCH_PAGE } from './navItems';
 
-const PAGES_WITHOUT_FAB = [CHAT_PAGE, '/search'];
+const PAGES_WITHOUT_FAB = [CHAT_PAGE, SEARCH_PAGE];
 
 /**
  * "ถาม AI" button (Hi-fi "App Layout"): goes to the full-screen chat page on phones and tablets,

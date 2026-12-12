@@ -22,7 +22,7 @@ export const BREAKPOINTS = [
     desktop: 'อยู่ใน top nav',
   },
   {
-    property: 'ค้นหา (F2)',
+    property: 'ค้นหา',
     mobile: 'เต็มหน้าจอ',
     tablet: 'Modal กลางจอ',
     desktop: 'Autocomplete ใต้ช่องค้นหา',

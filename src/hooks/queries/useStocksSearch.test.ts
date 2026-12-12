@@ -3,19 +3,13 @@ import { createElement, type ReactNode } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { searchStocks } from '@/lib/api/stocks';
 import { makeTestQueryClient } from '@/test/renderWithQuery';
+import { makeSearchPage, makeStock } from '@/test/stocks';
 import { useStocksSearch } from './useStocksSearch';
 
 jest.mock('@/lib/api/stocks', () => ({ searchStocks: jest.fn() }));
 const search = jest.mocked(searchStocks);
 
-const NVDA = {
-  symbol: 'NVDA',
-  name: 'NVIDIA Corporation Common Stock',
-  exchange: 'NASDAQ',
-  type: 'unknown' as const,
-  inWatchlist: false,
-};
-const page = { items: [NVDA], page: 1, pageSize: 10, total: 1, totalPages: 1 };
+const NVDA = makeStock('NVDA');
 
 function renderSearch(typed = '') {
   const client = makeTestQueryClient();
@@ -26,7 +20,7 @@ function renderSearch(typed = '') {
 
 beforeEach(() => {
   jest.useFakeTimers();
-  search.mockReset().mockResolvedValue(page);
+  search.mockReset().mockResolvedValue(makeSearchPage([NVDA]));
 });
 afterEach(() => jest.useRealTimers());
 

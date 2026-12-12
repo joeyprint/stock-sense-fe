@@ -3,7 +3,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode, type RefObject } from 'react';
 import { useCloseOnBack } from '@/hooks/useCloseOnBack';
 import { cn } from '@/lib/utils';
 import { IconButton } from './IconButton';
@@ -33,6 +33,8 @@ type SheetProps = VariantProps<typeof sheetVariants> & {
   onClose: () => void;
   /** false: a tap on the scrim does nothing (half-filled forms). Esc and the close button still work. */
   dismissible?: boolean;
+  /** Focused on open instead of the close button, e.g. a search box. Don't use autoFocus: focus would not return on close. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
   className?: string;
   children: ReactNode;
 };
@@ -44,6 +46,7 @@ export function Sheet({
   onClose,
   variant = 'auto',
   dismissible = true,
+  initialFocusRef,
   className,
   children,
 }: SheetProps) {
@@ -59,8 +62,11 @@ export function Sheet({
           aria-describedby={undefined}
           aria-modal
           className={cn(sheetVariants({ variant }), className)}
-          onOpenAutoFocus={() => {
+          onOpenAutoFocus={(event) => {
             openerRef.current = document.activeElement as HTMLElement | null;
+            if (!initialFocusRef?.current) return;
+            event.preventDefault();
+            initialFocusRef.current.focus();
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();

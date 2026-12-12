@@ -10,10 +10,11 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'พอร์ต', href: '/portfolio', icon: ChartPie },
 ];
 
+export const SEARCH_PAGE = '/search';
 export const CHAT_PAGE = '/chat';
 
 /** The top nav has a search box in place of the search page. */
-export const TOP_NAV_ITEMS = NAV_ITEMS.filter(({ href }) => href !== '/search');
+export const TOP_NAV_ITEMS = NAV_ITEMS.filter(({ href }) => href !== SEARCH_PAGE);
 
 /** Menu item a page belongs to: itself, the page it sits under, or Overview for a stock. */
 export function activeHref(pathname: string) {

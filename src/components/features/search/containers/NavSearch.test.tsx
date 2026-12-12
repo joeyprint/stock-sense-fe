@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { searchStocks } from '@/lib/api/stocks';
 import { renderWithQuery } from '@/test/renderWithQuery';
+import { makeSearchPage, makeStock } from '@/test/stocks';
 import { NavSearch } from './NavSearch';
 
 const mockPush = jest.fn();
@@ -11,26 +12,14 @@ jest.mock('@/lib/api/stocks', () => ({
   searchStocks: jest.fn(),
 }));
 
-const stock = (symbol: string) => ({
-  symbol,
-  name: `${symbol} Inc.`,
-  exchange: 'NASDAQ',
-  type: 'stock' as const,
-  inWatchlist: false,
-});
-
 beforeEach(() => {
   window.localStorage.clear();
   mockPush.mockClear();
   // jsdom has no layout, so it lacks checkVisibility.
   HTMLElement.prototype.checkVisibility = () => true;
-  jest.mocked(searchStocks).mockResolvedValue({
-    items: [stock('NVDA'), stock('NVO')],
-    page: 1,
-    pageSize: 10,
-    total: 2,
-    totalPages: 1,
-  });
+  jest
+    .mocked(searchStocks)
+    .mockResolvedValue(makeSearchPage([makeStock('NVDA'), makeStock('NVO')]));
 });
 
 it('opens the first result with Enter, then remembers it for next time', async () => {
