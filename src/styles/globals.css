@@ -194,6 +194,9 @@
   --color-up-bg: var(--color-success-50);
   --color-dn: var(--color-error-700);
   --color-dn-bg: var(--color-error-50);
+  /* Chart lines (Hi-fi color.chart-up / chart-dn): one step lighter than text so thin lines still read. */
+  --color-chart-up: var(--color-success-600);
+  --color-chart-dn: var(--color-error-600);
   --font-sans: var(--font-lato), var(--font-chakra), system-ui, sans-serif;
   --font-heading: var(--font-sans);
 }

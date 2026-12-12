@@ -105,6 +105,7 @@ export const CATALOG: CatalogGroup[] = [
         name: 'List row',
         description: 'แถวหุ้นใน Watchlist รวมแบบ inactive',
         meta: 'default · inactive · loading',
+        href: `${LIBRARY_ROOT}/list-row`,
       },
       {
         name: 'Insight card',
