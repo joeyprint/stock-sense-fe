@@ -1,4 +1,10 @@
-import type { StockDetails, StockSearchItem, StockSearchPage } from '@/lib/api/stocks';
+import type {
+  Candles,
+  ChartRange,
+  StockDetails,
+  StockSearchItem,
+  StockSearchPage,
+} from '@/lib/api/stocks';
 
 export function makeStock(symbol: string, overrides: Partial<StockSearchItem> = {}) {
   const stock: StockSearchItem = {
@@ -49,4 +55,29 @@ export function makeStockDetails(symbol: string, overrides: Partial<StockDetails
     ...overrides,
   };
   return stock;
+}
+
+/** Two bars, 100 → 110. */
+export function makeCandles(range: ChartRange, overrides: Partial<Candles> = {}) {
+  const intervalMinutes = range === '1H' ? 1 : range === '1D' ? 5 : 1440;
+  const start = Date.UTC(2026, 11, 10) / 1000;
+  const candles: Candles = {
+    symbol: 'NVDA',
+    range,
+    intervalMinutes,
+    bars: [
+      { time: start, open: 100, high: 106, low: 99, close: 105, volume: 5000 },
+      {
+        time: start + intervalMinutes * 60,
+        open: 105,
+        high: 111,
+        low: 104,
+        close: 110,
+        volume: 7000,
+      },
+    ],
+    source: { provider: 'alpaca', asOfTime: '2026-12-12T00:59:00Z', delayed: false },
+    ...overrides,
+  };
+  return candles;
 }

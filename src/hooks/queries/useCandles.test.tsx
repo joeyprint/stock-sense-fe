@@ -1,0 +1,44 @@
+import { QueryClientProvider } from '@tanstack/react-query';
+import { renderHook, waitFor } from '@testing-library/react';
+import { ApiError } from '@/lib/api/client';
+import { getCandles, type ChartRange } from '@/lib/api/stocks';
+import { makeTestQueryClient } from '@/test/renderWithQuery';
+import { makeCandles } from '@/test/stocks';
+import { useCandles } from './useCandles';
+
+jest.mock('@/lib/api/stocks', () => ({ getCandles: jest.fn() }));
+const get = jest.mocked(getCandles);
+
+function setup() {
+  const queryClient = makeTestQueryClient();
+  return renderHook(({ range }: { range: ChartRange }) => useCandles('NVDA', range), {
+    initialProps: { range: '1M' },
+    wrapper: ({ children }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    ),
+  });
+}
+
+it('keeps the last chart until the next range arrives', async () => {
+  get.mockImplementation(async (_, range) => makeCandles(range));
+  const { result, rerender } = setup();
+  await waitFor(() => expect(result.current.data?.range).toBe('1M'));
+
+  rerender({ range: '1D' });
+  expect(result.current.data?.range).toBe('1M');
+  expect(result.current.isPlaceholderData).toBe(true);
+  await waitFor(() => expect(result.current.data?.range).toBe('1D'));
+  expect(get).toHaveBeenLastCalledWith('NVDA', '1D', expect.any(AbortSignal));
+});
+
+it('does not pass the last chart off as the range that failed', async () => {
+  get.mockImplementation(async (_, range) => {
+    if (range === '1H') throw new ApiError(503, 'SERVICE_UNAVAILABLE', 'x');
+    return makeCandles(range);
+  });
+  const { result, rerender } = setup();
+  await waitFor(() => expect(result.current.data?.range).toBe('1M'));
+  rerender({ range: '1H' });
+  await waitFor(() => expect(result.current.isError).toBe(true));
+  expect(result.current.data).toBeUndefined();
+});
