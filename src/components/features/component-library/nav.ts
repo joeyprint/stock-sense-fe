@@ -26,9 +26,9 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: 'Patterns',
     items: [
       { label: 'Form (react-hook-form)', href: `${LIBRARY_ROOT}/form` },
-      { label: 'Empty & Loading' },
-      { label: 'หุ้น Inactive' },
-      { label: 'Responsive' },
+      { label: 'Empty & Loading', href: `${LIBRARY_ROOT}/empty-loading` },
+      { label: 'หุ้น Inactive', href: `${LIBRARY_ROOT}/inactive` },
+      { label: 'Responsive', href: `${LIBRARY_ROOT}/responsive` },
     ],
   },
   {
