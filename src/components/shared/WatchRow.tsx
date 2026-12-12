@@ -63,7 +63,7 @@ export function WatchRow(props: WatchRowProps) {
   return (
     <div
       className={cn(
-        'relative flex min-h-16 items-center gap-3 border-b border-primary-100 px-4 py-3 last:border-b-0 active:bg-primary-50',
+        '@container relative flex min-h-16 items-center gap-3 border-b border-primary-100 px-4 py-3 last:border-b-0 active:bg-primary-50',
         inactive ? 'bg-gray-50' : 'hover:bg-primary-50',
         props.className,
       )}
@@ -102,12 +102,18 @@ export function WatchRow(props: WatchRowProps) {
         </>
       ) : (
         <>
-          <Sparkline points={spark} />
-          <div className="ml-auto text-right">
+          {/* Under 304px inside the padding (phones below 375px) the chart goes, so the ticker has room. */}
+          <Sparkline points={spark} className="@max-[19rem]:hidden" />
+          {/* Fixed widths, so chart, price and signal line up from row to row. */}
+          <div className="w-18 shrink-0 text-right">
             <p className="text-small font-bold tabular-nums">{priceText}</p>
             {change !== null && <PriceChange value={change} size="sm" />}
           </div>
-          {signal && <Signal kind={signal}>{SIGNAL_LABELS[signal]}</Signal>}
+          {signal && (
+            <div className="flex w-19 shrink-0 justify-end">
+              <Signal kind={signal}>{SIGNAL_LABELS[signal]}</Signal>
+            </div>
+          )}
         </>
       )}
     </div>
