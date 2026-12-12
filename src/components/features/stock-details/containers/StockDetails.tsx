@@ -1,6 +1,6 @@
 'use client';
 
-import { useStock } from '@/hooks/queries/useStock';
+import { useSearchedStock, useStock } from '@/hooks/queries/useStock';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
 import { ApiError } from '@/lib/api/client';
 import { StockError } from '../components/StockError';
@@ -10,6 +10,7 @@ import { StockHeaderSkeleton } from '../components/StockHeaderSkeleton';
 /** Everything on a stock's page below the title. */
 export function StockDetails({ symbol }: { symbol: string }) {
   const { data: stock, error, isPending, refetch } = useStock(symbol);
+  const searchedStock = useSearchedStock(symbol);
   const toggleWatchlist = useToggleWatchlist();
 
   if (isPending) {
@@ -18,7 +19,7 @@ export function StockDetails({ symbol }: { symbol: string }) {
         <p role="status" className="sr-only">
           กำลังโหลดข้อมูล {symbol}
         </p>
-        <StockHeaderSkeleton />
+        <StockHeaderSkeleton stock={searchedStock} />
       </div>
     );
   }
