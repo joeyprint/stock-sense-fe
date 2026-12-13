@@ -26,6 +26,32 @@ it('runs the action and closes', async () => {
   expect(screen.queryByText('ลบ WBA ออกแล้ว')).not.toBeInTheDocument();
 });
 
+it('calls onClose when the toast times out or is replaced, but not after its action', async () => {
+  const onClose = jest.fn();
+  const action = { label: 'เลิกทำ', onClick: jest.fn() };
+  render(<Toaster />);
+  act(() => toast('ลบ A', { action, onClose }));
+  await user().click(screen.getByRole('button', { name: 'เลิกทำ' }));
+  expect(action.onClick).toHaveBeenCalledTimes(1);
+  act(() => jest.advanceTimersByTime(7000));
+  expect(onClose).not.toHaveBeenCalled();
+
+  act(() => toast('ลบ B', { action, onClose }));
+  act(() => toast('ลบ C', { action, onClose }));
+  expect(onClose).toHaveBeenCalledTimes(1);
+  act(() => jest.advanceTimersByTime(7000));
+  expect(onClose).toHaveBeenCalledTimes(2);
+});
+
+it('still closes by itself after the action of an earlier toast was used', async () => {
+  render(<Toaster />);
+  act(() => toast('ลบ A', { action: { label: 'เลิกทำ', onClick: jest.fn() } }));
+  await user().click(screen.getByRole('button', { name: 'เลิกทำ' }));
+  act(() => toast('เพิ่ม NVDA'));
+  act(() => jest.advanceTimersByTime(4100));
+  expect(screen.queryByText('เพิ่ม NVDA')).not.toBeInTheDocument();
+});
+
 it('replaces the old toast with the new one', () => {
   render(<Toaster />);
   act(() => toast('เพิ่ม NVDA เข้า Watchlist'));
