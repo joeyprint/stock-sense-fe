@@ -96,6 +96,12 @@ export const toastDoc: ComponentDocData = {
       description: 'มิลลิวินาที',
     },
     { name: 'icon', type: 'ReactNode', defaultValue: '–', description: 'ไอคอนหน้าข้อความ' },
+    {
+      name: 'onClose',
+      type: '() => void',
+      defaultValue: '–',
+      description: 'toast หายไปโดยไม่ได้กด action (หมดเวลา ปิด หรือถูกแทนที่)',
+    },
   ],
   code: '// <Toaster /> อยู่ใน root layout แล้ว เรียกได้จากทุกที่\ntoast("ลบ WBA ออกแล้ว", { action: { label: "เลิกทำ", onClick: undo } });',
   related: ['Alert', 'List row'],

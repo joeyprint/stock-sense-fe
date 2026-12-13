@@ -9,6 +9,8 @@ type ToastOptions = {
   /** Milliseconds. Default 4000, or 6000 with an action. */
   duration?: number;
   icon?: ReactNode;
+  /** The toast is gone and its action can't be used any more: it timed out, was closed or was replaced. */
+  onClose?: () => void;
 };
 type ToastItem = ToastOptions & { id: number; message: string };
 
@@ -30,14 +32,24 @@ const subscribe = (listener: () => void) => {
 
 /** Show a short result of what the user just did. Not for errors they must fix (use Alert). */
 export function toast(message: string, options: ToastOptions = {}) {
+  const replaced = current;
   current = { ...options, message, id: ++nextId };
   emit();
+  replaced?.onClose?.();
 }
 
-function dismiss(id: number) {
+function dismiss({ id, onClose }: ToastItem) {
   if (current?.id !== id) return;
   current = null;
   emit();
+  onClose?.();
+}
+
+function runAction({ action }: ToastItem) {
+  // Cleared first, so closing afterwards does not call onClose.
+  current = null;
+  emit();
+  action?.onClick();
 }
 
 /** Mount once in the root layout. Radix pauses the timer on hover and keyboard focus. */
@@ -48,14 +60,18 @@ export function Toaster() {
     () => null,
   );
   return (
-    <ToastPrimitive.Provider label="การแจ้งเตือน" swipeDirection="down">
+    <ToastPrimitive.Provider
+      // Radix pauses every timer while its toast is touched, and stays paused when that toast
+      // disappears under the pointer: the next one would never close. A new provider starts fresh.
+      key={item?.id}
+      label="การแจ้งเตือน"
+      swipeDirection="down"
+    >
       {item && (
         <ToastPrimitive.Root
-          // New id = new Root, so the timer restarts when a toast replaces another.
-          key={item.id}
           type="background"
           duration={item.duration ?? (item.action ? 6000 : 4000)}
-          onOpenChange={(open) => !open && dismiss(item.id)}
+          onOpenChange={(open) => !open && dismiss(item)}
           className={TOAST_FRAME}
         >
           {item.icon}
@@ -63,7 +79,7 @@ export function Toaster() {
           {item.action && (
             <ToastPrimitive.Action
               altText={item.action.label}
-              onClick={item.action.onClick}
+              onClick={() => runAction(item)}
               className={TOAST_ACTION}
             >
               {item.action.label}
