@@ -1,14 +1,19 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { WatchColumns } from '@/components/shared/WatchColumns';
 import { WatchRowSkeleton } from '@/components/shared/WatchRowSkeleton';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useWatchlist } from '@/hooks/queries/useWatchlist';
+import { useDisclosure } from '@/hooks/useDisclosure';
 import { useInView } from '@/hooks/useInView';
+import type { WatchlistItem } from '@/lib/api/watchlist';
+import { InactiveNotice } from '../components/InactiveNotice';
+import { InactiveStockSheet } from '../components/InactiveStockSheet';
 import { WatchlistEmpty } from '../components/WatchlistEmpty';
 import { WatchlistRows } from '../components/WatchlistRows';
+import { useRemoveInactive } from '../useRemoveInactive';
 import { AddStockLink } from './AddStockLink';
 
 /** The Watchlist on Overview: a list on phones, a table inside a card from tablet up. */
@@ -24,7 +29,11 @@ export function Watchlist() {
     isFetchNextPageError,
   } = useWatchlist();
   const { ref: listEndRef, inView } = useInView();
-  const items = data?.pages.flatMap((page) => page.items) ?? [];
+  const { isRemoved, remove } = useRemoveInactive();
+  const inactiveSheet = useDisclosure();
+  // Stays set while the sheet slides away.
+  const [inactiveStock, setInactiveStock] = useState<WatchlistItem>();
+  const items = data?.pages.flatMap((page) => page.items).filter((item) => !isRemoved(item)) ?? [];
   const isEmpty = !!data && items.length === 0 && !hasNextPage;
 
   // Waits for a running refresh: asking for the next page would cancel it.
@@ -52,6 +61,7 @@ export function Watchlist() {
           />
         )}
       </header>
+      <InactiveNotice count={items.filter(({ active }) => !active).length} className="mb-4" />
       <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card md:rounded-none md:border-0 md:shadow-none">
         {(isPending || items.length > 0) && <WatchColumns />}
         {isPending && (
@@ -81,7 +91,16 @@ export function Watchlist() {
           />
         )}
         {isEmpty && <WatchlistEmpty addStock={<AddStockLink label="เพิ่มหุ้นตัวแรก" />} />}
-        {items.length > 0 && <WatchlistRows items={items} />}
+        {items.length > 0 && (
+          <WatchlistRows
+            items={items}
+            onOpenInactive={(item) => {
+              setInactiveStock(item);
+              inactiveSheet.open();
+            }}
+            onRemoveInactive={remove}
+          />
+        )}
         {hasNextPage && (
           <div ref={listEndRef} className="border-t border-primary-100">
             {isFetchNextPageError ? (
@@ -104,6 +123,18 @@ export function Watchlist() {
           </div>
         )}
       </div>
+      {inactiveStock && (
+        <InactiveStockSheet
+          symbol={inactiveStock.symbol}
+          name={inactiveStock.name}
+          open={inactiveSheet.isOpen}
+          onClose={inactiveSheet.close}
+          onRemove={() => {
+            inactiveSheet.close();
+            remove(inactiveStock.symbol);
+          }}
+        />
+      )}
     </section>
   );
 }

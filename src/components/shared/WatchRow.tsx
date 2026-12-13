@@ -132,7 +132,7 @@ export function WatchRow(props: WatchRowProps) {
 
 function Names({ ticker, name, muted }: { ticker: string; name: string; muted?: boolean }) {
   return (
-    <span className={cn('block', muted && 'text-gray-600')}>
+    <span className={cn('block', muted && 'text-gray-700')}>
       <span className="block text-small font-bold">{ticker}</span>
       <span className="block truncate text-cap text-muted-foreground">{name}</span>
     </span>

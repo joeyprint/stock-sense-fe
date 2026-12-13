@@ -1,10 +1,10 @@
 'use client';
 
-import { InfoIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
+import { InactiveNotice } from '@/components/features/watchlist/components/InactiveNotice';
+import { InactiveStockSheet } from '@/components/features/watchlist/components/InactiveStockSheet';
 import { WatchRow } from '@/components/shared/WatchRow';
 import { Button } from '@/components/ui/Button';
-import { Sheet } from '@/components/ui/Sheet';
 import { toast } from '@/components/ui/Toast';
 import { useDisclosure } from '@/hooks/useDisclosure';
 
@@ -21,12 +21,7 @@ export function InactiveStockDemo() {
   };
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
-      {listed && (
-        <p className="flex gap-3 rounded-lg bg-gray-100 px-4 py-3 text-small text-gray-800">
-          <InfoIcon className="mt-0.5 size-4.5 shrink-0" aria-hidden />
-          มี 1 หุ้นใน Watchlist ที่หยุดซื้อขายแล้ว
-        </p>
-      )}
+      <InactiveNotice count={listed ? 1 : 0} />
       <div className="overflow-hidden rounded-xl border border-primary-100 bg-white">
         <WatchRow
           ticker="AAPL"
@@ -53,24 +48,13 @@ export function InactiveStockDemo() {
           เริ่มตัวอย่างใหม่
         </Button>
       )}
-      <Sheet open={isOpen} title="WBA หยุดซื้อขายแล้ว" onClose={close}>
-        <p>หุ้นตัวนี้ถูกถอดออกจากตลาด จึงไม่มีราคาใหม่ กราฟ หรือสัญญาณ AI ให้ดูแล้ว</p>
-        <div className="mt-6 flex flex-col gap-3">
-          <Button
-            variant="outlined"
-            color="error"
-            size="lg"
-            fullWidth
-            icon={<Trash2Icon />}
-            onClick={remove}
-          >
-            ลบ WBA ออกจาก Watchlist
-          </Button>
-          <Button variant="outlined" size="lg" fullWidth onClick={close}>
-            เก็บไว้ก่อน
-          </Button>
-        </div>
-      </Sheet>
+      <InactiveStockSheet
+        symbol="WBA"
+        name="Walgreens"
+        open={isOpen}
+        onClose={close}
+        onRemove={remove}
+      />
     </div>
   );
 }

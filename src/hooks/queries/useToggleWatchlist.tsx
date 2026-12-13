@@ -16,6 +16,8 @@ type Toggle = {
   symbol: string;
   /** true adds the stock, false removes it. */
   inWatchlist: boolean;
+  /** No toast on success, when the user has already been told. */
+  quiet?: boolean;
 };
 
 function setStar(queryClient: QueryClient, { symbol, inWatchlist }: Toggle) {
@@ -56,10 +58,12 @@ export function useToggleWatchlist() {
       await Promise.all(STAR_KEYS.map((queryKey) => queryClient.cancelQueries({ queryKey })));
       setStar(queryClient, toggle);
     },
-    onSuccess: (_, { symbol, inWatchlist }) =>
+    onSuccess: (_, { symbol, inWatchlist, quiet }) => {
+      if (quiet) return;
       toast(inWatchlist ? `เพิ่ม ${symbol} เข้า Watchlist` : `ลบ ${symbol} ออกจาก Watchlist`, {
         icon: <CheckIcon aria-hidden />,
-      }),
+      });
+    },
     onError: (error, toggle) => {
       setStar(queryClient, { ...toggle, inWatchlist: !toggle.inWatchlist });
       toast(errorMessage(error, toggle));
