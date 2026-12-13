@@ -29,10 +29,37 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Production runs on Google Cloud Run in Singapore, next to the API, behind a Google login (IAP): only the emails you allow can open it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+make deploy   # release the current commit
+```
+
+It needs a clean git tree, and `GCP_PROJECT` and `CLOUDSDK_ACTIVE_CONFIG_NAME` in `.env.local` (same values as in `stock-sense-api/.env`). Run `gcloud` by hand after `set -a; source .env.local; set +a`, so it uses the same account.
+
+- Roll back: `gcloud run services update-traffic stocksense-web --to-revisions=<revision>=100`, and `--to-latest` to return.
+- **Never turn the login off.** The server adds the API key to every call without checking who is asking.
+
+<details>
+<summary>One-time setup</summary>
+
+The API must be deployed first. Then create an account that can read `API_KEY` and nothing else:
+
+```sh
+gcloud iam service-accounts create stocksense-web --project=$GCP_PROJECT
+gcloud secrets add-iam-policy-binding API_KEY --role=roles/secretmanager.secretAccessor --project=$GCP_PROJECT \
+  --member=serviceAccount:stocksense-web@$GCP_PROJECT.iam.gserviceaccount.com
+make deploy
+```
+
+Nobody can open the site yet. Turn the login on in the Google Cloud console (the first time cannot be done with `gcloud`):
+
+1. Cloud Run → `stocksense-web` → **Security** → **Require authentication** → **Identity-Aware Proxy (IAP)**.
+2. If asked, choose audience **External** and **Auto generate credentials**.
+3. **Edit policy** → add the Google accounts that may open the site → **Save**.
+
+</details>
 
 # stock-sense-fe
