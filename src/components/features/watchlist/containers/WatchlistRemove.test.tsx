@@ -82,3 +82,30 @@ it('shows the empty screen while the only stock waits to be removed', async () =
   await user.click(trash());
   expect(screen.getByRole('heading', { name: 'Watchlist ยังว่างอยู่' })).toBeInTheDocument();
 });
+
+it('removes a stock that still trades the same way, and tells its row apart', async () => {
+  const user = await setup();
+  await user.click(screen.getByRole('button', { name: 'ลบ NVDA ออกจาก Watchlist' }));
+  expect(screen.queryByText('NVDA')).not.toBeInTheDocument();
+  expect(screen.getByText('WBA')).toBeInTheDocument();
+  await endToast();
+  expect(remove).toHaveBeenCalledWith('NVDA');
+});
+
+it('shows every stock the server failed to remove, not only the last one', async () => {
+  const user = await setup();
+  remove.mockRejectedValue(new ApiError(500, 'INTERNAL_ERROR', 'x'));
+  await user.click(screen.getByRole('button', { name: 'ลบ NVDA ออกจาก Watchlist' }));
+  await user.click(trash());
+  await endToast();
+  expect(await screen.findByText('NVDA')).toBeInTheDocument();
+  expect(await screen.findByText('WBA')).toBeInTheDocument();
+});
+
+it('shows a removed stock again once it is added back', async () => {
+  const user = await setup();
+  await user.click(screen.getByRole('button', { name: 'ลบ NVDA ออกจาก Watchlist' }));
+  get.mockResolvedValue(makeWatchlistPage([WBA, { ...NVDA, addedAt: '2026-12-13T04:00:00Z' }]));
+  await endToast();
+  expect(await screen.findByText('NVDA')).toBeInTheDocument();
+});

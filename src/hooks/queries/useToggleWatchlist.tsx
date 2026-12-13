@@ -18,6 +18,8 @@ type Toggle = {
   inWatchlist: boolean;
   /** No toast on success, when the user has already been told. */
   quiet?: boolean;
+  /** Runs for every failed change; mutate's own onError is skipped once another tap follows. */
+  onFailed?: () => void;
 };
 
 function setStar(queryClient: QueryClient, { symbol, inWatchlist }: Toggle) {
@@ -66,6 +68,7 @@ export function useToggleWatchlist() {
     },
     onError: (error, toggle) => {
       setStar(queryClient, { ...toggle, inWatchlist: !toggle.inWatchlist });
+      toggle.onFailed?.();
       toast(errorMessage(error, toggle));
     },
     onSettled: () => {

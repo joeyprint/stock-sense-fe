@@ -13,7 +13,7 @@ import { InactiveNotice } from '../components/InactiveNotice';
 import { InactiveStockSheet } from '../components/InactiveStockSheet';
 import { WatchlistEmpty } from '../components/WatchlistEmpty';
 import { WatchlistRows } from '../components/WatchlistRows';
-import { useRemoveInactive } from '../useRemoveInactive';
+import { useRemoveStock } from '../useRemoveStock';
 import { AddStockLink } from './AddStockLink';
 
 /** The Watchlist on Overview: a list on phones, a table inside a card from tablet up. */
@@ -29,7 +29,7 @@ export function Watchlist() {
     isFetchNextPageError,
   } = useWatchlist();
   const { ref: listEndRef, inView } = useInView();
-  const { isRemoved, remove } = useRemoveInactive();
+  const { isRemoved, remove } = useRemoveStock();
   const inactiveSheet = useDisclosure();
   // Stays set while the sheet slides away.
   const [inactiveStock, setInactiveStock] = useState<WatchlistItem>();
@@ -98,7 +98,7 @@ export function Watchlist() {
               setInactiveStock(item);
               inactiveSheet.open();
             }}
-            onRemoveInactive={remove}
+            onRemove={remove}
           />
         )}
         {hasNextPage && (
@@ -131,7 +131,7 @@ export function Watchlist() {
           onClose={inactiveSheet.close}
           onRemove={() => {
             inactiveSheet.close();
-            remove(inactiveStock.symbol);
+            remove(inactiveStock);
           }}
         />
       )}
