@@ -8,23 +8,25 @@ const json = (status: number, body: unknown, headers: Record<string, string> = {
   });
 
 const fetchMock = jest.fn<Promise<Response>, Parameters<typeof fetch>>();
+const reload = jest.fn();
 
 beforeEach(() => {
-  process.env.NEXT_PUBLIC_STOCKSENSE_API_URL = 'http://api.test';
-  process.env.NEXT_PUBLIC_STOCKSENSE_API_KEY = 'test-key';
   fetchMock.mockReset();
+  reload.mockReset();
   global.fetch = fetchMock as typeof fetch;
+  global.window = { location: { reload } } as unknown as typeof window;
 });
 
 describe('apiFetch', () => {
-  it('GETs base URL + /api/v1 path with the API key and returns data', async () => {
+  it('GETs /api/v1 + path on this site, without an API key, and returns data', async () => {
     fetchMock.mockResolvedValue(json(200, { data: { status: 'ok' } }));
 
     await expect(apiFetch('/ping')).resolves.toEqual({ status: 'ok' });
 
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe('http://api.test/api/v1/ping');
-    expect(init).toMatchObject({ method: 'GET', headers: { 'X-API-Key': 'test-key' } });
+    expect(url).toBe('/api/v1/ping');
+    expect(init?.method).toBe('GET');
+    expect(init?.headers).toEqual({ 'X-Requested-With': 'XMLHttpRequest' });
     expect(init?.body).toBeUndefined();
   });
 
@@ -108,9 +110,20 @@ describe('apiFetch', () => {
     await expect(apiFetch('/ping', { signal: controller.signal })).rejects.toBe(abort);
   });
 
-  it('fails clearly when the API URL is not configured', async () => {
-    delete process.env.NEXT_PUBLIC_STOCKSENSE_API_URL;
-    await expect(apiFetch('/ping')).rejects.toThrow('NEXT_PUBLIC_STOCKSENSE_API_URL is not set');
-    expect(fetchMock).not.toHaveBeenCalled();
+  it.each([
+    {
+      name: 'reloads to sign in again when the login in front of the site expired',
+      response: () => new Response('Invalid IAP credentials', { status: 401 }),
+      reloads: 1,
+    },
+    {
+      name: 'does not reload when the API itself refuses the key',
+      response: () => json(401, { error: { code: 'UNAUTHORIZED', message: 'bad key' } }),
+      reloads: 0,
+    },
+  ])('$name', async ({ response, reloads }) => {
+    fetchMock.mockResolvedValue(response());
+    await expect(apiFetch('/ping')).rejects.toMatchObject({ status: 401 });
+    expect(reload).toHaveBeenCalledTimes(reloads);
   });
 });
