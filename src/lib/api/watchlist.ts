@@ -14,6 +14,11 @@ export function addToWatchlist(symbol: string) {
   return apiFetch<WatchlistItem>('/watchlist', { method: 'POST', body: { symbol } });
 }
 
+/** Every symbol once, in the new order. 400 MISMATCH when the list has changed since it was loaded. */
+export function saveWatchlistOrder(symbols: string[]) {
+  return apiFetch<void>('/watchlist/order', { method: 'PATCH', body: { symbols } });
+}
+
 /** Removing one that isn't there is fine. */
 export function removeFromWatchlist(symbol: string) {
   return apiFetch<void>(`/watchlist/${encodeURIComponent(symbol)}`, { method: 'DELETE' });
