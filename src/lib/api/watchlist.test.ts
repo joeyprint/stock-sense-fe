@@ -1,5 +1,5 @@
 import { apiFetch } from './client';
-import { addToWatchlist, getWatchlist, removeFromWatchlist } from './watchlist';
+import { addToWatchlist, getWatchlist, removeFromWatchlist, saveWatchlistOrder } from './watchlist';
 
 jest.mock('./client', () => ({ apiFetch: jest.fn() }));
 
@@ -18,6 +18,15 @@ it('addToWatchlist posts the symbol', async () => {
   expect(apiFetch).toHaveBeenCalledWith('/watchlist', {
     method: 'POST',
     body: { symbol: 'NVDA' },
+  });
+});
+
+it('saveWatchlistOrder sends every symbol in order', async () => {
+  jest.mocked(apiFetch).mockResolvedValue(undefined);
+  await saveWatchlistOrder(['SPY', 'NVDA']);
+  expect(apiFetch).toHaveBeenCalledWith('/watchlist/order', {
+    method: 'PATCH',
+    body: { symbols: ['SPY', 'NVDA'] },
   });
 });
 

@@ -45,6 +45,11 @@ function dismiss({ id, onClose }: ToastItem) {
   onClose?.();
 }
 
+/** Ends the toast on screen now, as if its time were up. */
+export function closeToast() {
+  if (current) dismiss(current);
+}
+
 function runAction({ action }: ToastItem) {
   // Cleared first, so closing afterwards does not call onClose.
   current = null;

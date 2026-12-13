@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { toast, Toaster } from './Toast';
+import { closeToast, toast, Toaster } from './Toast';
 
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => {
@@ -41,6 +41,15 @@ it('calls onClose when the toast times out or is replaced, but not after its act
   expect(onClose).toHaveBeenCalledTimes(1);
   act(() => jest.advanceTimersByTime(7000));
   expect(onClose).toHaveBeenCalledTimes(2);
+});
+
+it('closeToast ends it early and calls onClose', () => {
+  const onClose = jest.fn();
+  render(<Toaster />);
+  act(() => toast('ลบ A', { onClose }));
+  act(() => closeToast());
+  expect(screen.queryByText('ลบ A')).not.toBeInTheDocument();
+  expect(onClose).toHaveBeenCalledTimes(1);
 });
 
 it('still closes by itself after the action of an earlier toast was used', async () => {

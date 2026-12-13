@@ -79,11 +79,11 @@ export function WatchRow(props: WatchRowProps) {
             aria-label={spoken}
             className={cn('cursor-pointer text-left', cover)}
           >
-            <Names ticker={ticker} name={name} muted={inactive} />
+            <StockNames ticker={ticker} name={name} muted={inactive} />
           </button>
         ) : (
           <Link href={href} aria-label={spoken} className={cover}>
-            <Names ticker={ticker} name={name} />
+            <StockNames ticker={ticker} name={name} />
           </Link>
         )}
       </div>
@@ -130,7 +130,16 @@ export function WatchRow(props: WatchRowProps) {
   );
 }
 
-function Names({ ticker, name, muted }: { ticker: string; name: string; muted?: boolean }) {
+/** Ticker over company name. */
+export function StockNames({
+  ticker,
+  name,
+  muted,
+}: {
+  ticker: string;
+  name: string;
+  muted?: boolean;
+}) {
   return (
     <span className={cn('block', muted && 'text-gray-700')}>
       <span className="block text-small font-bold">{ticker}</span>
