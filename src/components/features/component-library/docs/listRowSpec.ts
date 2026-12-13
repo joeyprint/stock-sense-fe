@@ -16,6 +16,11 @@ export const listRowSpec: ComponentDocData['spec'] = [
     value: '64×22 · 2px',
     classes: 'Sparkline · text-chart-up / text-chart-dn',
   },
+  {
+    property: 'กล่องกว้าง 512px ขึ้นไป',
+    value: '4 คอลัมน์เท่ากัน · กราฟย่อ 96×33 · หัวตารางใช้ <WatchColumns>',
+    classes: '@lg:',
+  },
 ];
 
 export const listRowProps: ComponentDocData['props'] = [

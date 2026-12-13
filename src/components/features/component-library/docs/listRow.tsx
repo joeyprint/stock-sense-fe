@@ -9,7 +9,7 @@ export const watchList = <WatchRowDemo tickers={['AAPL', 'GOOGL']} />;
 export const listRowDoc: ComponentDocData = {
   name: 'List row',
   summary:
-    'แถวหุ้นใน Watchlist บนมือถือ บอกชื่อ กราฟย่อ ราคา การเปลี่ยนแปลง และสัญญาณ ตั้งแต่ tablet เปลี่ยนเป็นตาราง',
+    'แถวหุ้นใน Watchlist บอกชื่อ กราฟย่อ ราคา การเปลี่ยนแปลง และสัญญาณ เมื่อกล่องกว้างตั้งแต่ 512px (tablet, desktop) แถวเดียวกันกางเป็นคอลัมน์',
   hero: watchList,
   anatomy: {
     preview: <WatchRowDemo tickers={['AAPL']} />,

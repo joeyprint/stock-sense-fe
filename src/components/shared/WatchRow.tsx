@@ -29,7 +29,10 @@ type WatchRowProps = {
   className?: string;
 };
 
-/** Watchlist row on mobile (Hi-fi List row): one link for the whole row, extra buttons sit above it. */
+/**
+ * Watchlist row: one link for the whole row, extra buttons sit above it. A box of 512px or more
+ * (tablet, desktop) spreads it into columns that line up with <WatchColumns>.
+ */
 export function WatchRow(props: WatchRowProps) {
   const {
     ticker,
@@ -103,11 +106,18 @@ export function WatchRow(props: WatchRowProps) {
       ) : (
         <>
           {/* Under 304px inside the padding (phones below 375px) the chart goes, so the ticker has room. */}
-          <Sparkline points={spark} className="@max-[19rem]:hidden" />
+          <div className="shrink-0 @max-[19rem]:hidden @lg:flex-1">
+            {/* Wider in a table, with the line kept at 2px. */}
+            <Sparkline points={spark} className="@lg:h-8.25 @lg:w-24 @lg:*:stroke-[1.35]" />
+          </div>
           {/* Fixed widths, so chart, price and signal line up from row to row. */}
-          <div className="w-18 shrink-0 text-right">
-            <p className="text-small font-bold tabular-nums">{priceText}</p>
-            {change !== null && <PriceChange value={change} size="sm" />}
+          <div className="w-18 shrink-0 text-right @lg:flex @lg:w-1/2 @lg:items-center">
+            <p className="text-small font-bold tabular-nums @lg:flex-1">{priceText}</p>
+            <div className="flex justify-end @lg:flex-1">
+              {change !== null && (
+                <PriceChange value={change} size="sm" className="@lg:text-small" />
+              )}
+            </div>
           </div>
           {signal && (
             <div className="flex w-19 shrink-0 justify-end">
