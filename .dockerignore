@@ -1,0 +1,5 @@
+# .env files must never reach an image.
+.env*
+.git
+.next
+node_modules
