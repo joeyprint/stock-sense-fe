@@ -7,7 +7,8 @@ import { makeTestQueryClient, renderHookWithQuery } from '@/test/renderWithQuery
 import { makeSearchPage, makeStock, makeStockDetails } from '@/test/stocks';
 import { STOCK_DETAILS_KEY } from './useStock';
 import { STOCKS_SEARCH_KEY } from './useStocksSearch';
-import { useToggleWatchlist, WATCHLIST_KEY } from './useToggleWatchlist';
+import { useToggleWatchlist } from './useToggleWatchlist';
+import { WATCHLIST_KEY } from './useWatchlist';
 
 jest.mock('@/lib/api/watchlist', () => ({
   addToWatchlist: jest.fn(),

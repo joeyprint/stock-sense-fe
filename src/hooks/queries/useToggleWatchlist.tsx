@@ -6,8 +6,8 @@ import type { StockDetails, StockSearchPage } from '@/lib/api/stocks';
 import { addToWatchlist, removeFromWatchlist } from '@/lib/api/watchlist';
 import { STOCK_DETAILS_KEY } from './useStock';
 import { STOCKS_SEARCH_KEY } from './useStocksSearch';
+import { WATCHLIST_KEY } from './useWatchlist';
 
-export const WATCHLIST_KEY = ['watchlist'];
 const TOGGLE_KEY = ['toggle-watchlist'];
 /** Cached answers that carry a star. */
 const STAR_KEYS = [STOCKS_SEARCH_KEY, STOCK_DETAILS_KEY];
