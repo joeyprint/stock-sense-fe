@@ -5,6 +5,7 @@ import type {
   StockSearchItem,
   StockSearchPage,
 } from '@/lib/api/stocks';
+import type { WatchlistItem, WatchlistPage } from '@/lib/api/watchlist';
 
 export function makeStock(symbol: string, overrides: Partial<StockSearchItem> = {}) {
   const stock: StockSearchItem = {
@@ -80,4 +81,39 @@ export function makeCandles(range: ChartRange, overrides: Partial<Candles> = {})
     ...overrides,
   };
   return candles;
+}
+
+/** Up 0.59% today. */
+export function makeWatchlistItem(symbol: string, overrides: Partial<WatchlistItem> = {}) {
+  const item: WatchlistItem = {
+    symbol,
+    name: `${symbol} Corporation`,
+    exchange: 'NASDAQ',
+    type: 'stock',
+    active: true,
+    position: 0,
+    addedAt: '2026-12-10T09:12:00Z',
+    quote: {
+      last: 128.29,
+      time: '2026-12-12T00:59:00Z',
+      previousClose: 127.53,
+      changePercent: 0.59,
+      sparkline: [120, 124, 127.53],
+    },
+    ...overrides,
+  };
+  return item;
+}
+
+export function makeWatchlistPage(items: WatchlistItem[], overrides: Partial<WatchlistPage> = {}) {
+  const page: WatchlistPage = {
+    items,
+    page: 1,
+    pageSize: 10,
+    total: items.length,
+    totalPages: 1,
+    source: { provider: 'alpaca', asOfTime: '2026-12-12T00:59:00Z', delayed: false },
+    ...overrides,
+  };
+  return page;
 }
