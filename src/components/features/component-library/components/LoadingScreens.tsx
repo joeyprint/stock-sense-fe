@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { WatchRowSkeleton } from '@/components/shared/WatchRowSkeleton';
 import { Card } from '@/components/ui/Card';
 import { Lottie } from '@/components/ui/Lottie';
 import { Segmented } from '@/components/ui/Segmented';
@@ -34,16 +35,9 @@ export function LoadingScreens() {
     <div className="grid items-start gap-6 md:grid-cols-2">
       <Screen title="Overview · Watchlist" loading="กำลังโหลด Watchlist">
         <p className="text-sub">Watchlist</p>
-        <div className="overflow-hidden rounded-xl border border-border bg-white">
-          {['VOO', 'QQQM', 'AAPL', 'MSFT'].map((row) => (
-            <div
-              key={row}
-              className="flex h-16 items-center justify-between border-b border-primary-100 px-4 last:border-b-0"
-            >
-              <Skeleton lines={2} width={72} />
-              <Skeleton variant="rect" width={72} height={24} />
-              <Skeleton lines={2} width={64} />
-            </div>
+        <div className="divide-y divide-primary-100 overflow-hidden rounded-xl border border-border bg-white">
+          {Array.from({ length: 4 }, (_, index) => (
+            <WatchRowSkeleton key={index} />
           ))}
         </div>
       </Screen>

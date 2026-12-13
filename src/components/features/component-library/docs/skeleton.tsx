@@ -1,5 +1,6 @@
 import { LoaderCircleIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { WatchRowSkeleton } from '@/components/shared/WatchRowSkeleton';
 import { Lottie } from '@/components/ui/Lottie';
 import { Skeleton } from '@/components/ui/Skeleton';
 import type { ComponentDocData } from './types';
@@ -25,10 +26,8 @@ const card = (
 );
 
 export const watchlistRow = (
-  <Loading className="flex w-full items-center gap-3 rounded-xl bg-white p-3">
-    <Skeleton variant="rect" width={40} height={32} />
-    <Skeleton lines={2} width="30%" />
-    <Skeleton variant="rect" width={48} height={24} className="ml-auto" />
+  <Loading className="w-full rounded-xl bg-white">
+    <WatchRowSkeleton />
   </Loading>
 );
 
