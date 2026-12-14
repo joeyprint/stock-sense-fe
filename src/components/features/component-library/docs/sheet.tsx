@@ -38,6 +38,11 @@ export const sheetDoc: ComponentDocData = {
       preview: <SheetDemo label="เปิด modal" variant="modal" />,
     },
     {
+      title: 'เต็มจอ',
+      caption: 'variant="full" · ใช้กับกราฟในหน้า Stock',
+      preview: <SheetDemo label="เปิดเต็มจอ" variant="full" />,
+    },
+    {
       title: 'แตะ scrim แล้วไม่ปิด',
       caption: 'ฟอร์มที่กรอกค้าง · dismissible={false}',
       preview: <SheetDemo label="เปิดแบบไม่ปิดเอง" dismissible={false} />,

@@ -19,6 +19,9 @@ type ChartCardProps = {
   /** What the chart shows, for screen readers. */
   summary: string;
   onRetry: () => void;
+  onExpand?: () => void;
+  /** Fills its parent, without the card around it. For the full-screen view. */
+  isFullScreen?: boolean;
   className?: string;
 };
 
@@ -29,6 +32,8 @@ export function ChartCard({
   loading,
   summary,
   onRetry,
+  onExpand,
+  isFullScreen = false,
   className,
 }: ChartCardProps) {
   const [pointedBar, setPointedBar] = useState<ChartBar | null>(null);
@@ -36,7 +41,14 @@ export function ChartCard({
   // Nothing pointed at, or it was in a chart that is gone: the latest bar.
   const shownBar = pointedBar && bars.includes(pointedBar) ? pointedBar : bars.at(-1);
   return (
-    <Card aria-busy={loading} className={cn('p-3 pb-2', className)}>
+    <Card
+      aria-busy={loading}
+      className={cn(
+        'p-3 pb-2',
+        isFullScreen && 'flex h-full flex-col rounded-none border-0 pt-0 shadow-none',
+        className,
+      )}
+    >
       <div className="flex min-h-5 flex-wrap justify-between gap-x-4 px-1 text-cap text-muted-foreground">
         {candles && shownBar && <span>{barTime(shownBar, candles.intervalMinutes === 1440)}</span>}
         {candles?.range === '1D' && (
@@ -50,7 +62,12 @@ export function ChartCard({
       {/* Keeps its space while loading, so the chart does not jump. */}
       <div className="mt-1 min-h-10 md:min-h-5">{shownBar && <ChartReadout bar={shownBar} />}</div>
       {/* Chart 220 / 300, plus 48 for the zoom buttons. */}
-      <div className="relative mt-2 h-67 lg:h-87">
+      <div
+        className={cn(
+          'relative mt-2 h-67 lg:h-87',
+          isFullScreen && 'h-auto min-h-0 flex-1 lg:h-auto',
+        )}
+      >
         {candles && (
           <PriceChart
             key={`${candles.symbol} ${candles.range}`}
@@ -60,6 +77,7 @@ export function ChartCard({
             showLastPrice
             showControls
             onPointBar={setPointedBar}
+            onExpand={onExpand}
             isShaded={candles.range === '1D' ? isOutsideRegularHours : undefined}
             summary={summary}
             className={cn('h-full transition-opacity lg:h-full', loading && 'opacity-40')}

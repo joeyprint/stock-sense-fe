@@ -57,6 +57,12 @@ export const chartProps: ComponentDocData['props'] = [
     description: 'ปุ่มซูมออก ซูมเข้า รีเซ็ต ใต้กราฟ · กินความสูง 48 px',
   },
   {
+    name: 'onExpand',
+    type: '() => void',
+    defaultValue: '–',
+    description: 'เพิ่มปุ่มดูเต็มจอในแถวปุ่มซูม (เห็นเมื่อจอแคบกว่า 1024 px) · เปิด Sheet variant="full"',
+  },
+  {
     name: 'isShaded',
     type: '(time: number) => boolean',
     defaultValue: '–',
