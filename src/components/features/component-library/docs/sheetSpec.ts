@@ -20,9 +20,9 @@ export const sheetProps: ComponentDocData['props'] = [
   { name: 'onClose', type: '() => void', defaultValue: '–', description: 'ผู้ใช้ขอปิด' },
   {
     name: 'variant',
-    type: "'auto' | 'sheet' | 'modal'",
+    type: "'auto' | 'sheet' | 'modal' | 'full'",
     defaultValue: "'auto'",
-    description: 'auto = sheet บนมือถือ, modal ตั้งแต่ 768px',
+    description: 'auto = sheet บนมือถือ, modal ตั้งแต่ 768px · full = เต็มจอ ใช้กับกราฟ',
   },
   {
     name: 'dismissible',

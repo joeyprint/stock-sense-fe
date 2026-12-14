@@ -5,6 +5,8 @@
 /* `dark:` only applies under a .dark ancestor, which Phase 1 never sets (light theme only).
    Without this, shadcn's dark: classes would follow the OS setting. */
 @custom-variant dark (&:is(.dark *));
+/* A phone held sideways: too little height to stack things. */
+@custom-variant short (@media (max-height: 500px));
 
 /* ── 1. Primitive tokens: Hi-fi board "Design Tokens" ─────────────────────────
    Tailwind's defaults are reset so only these exist: a class like bg-zinc-500,

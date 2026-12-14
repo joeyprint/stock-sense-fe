@@ -4,10 +4,12 @@ import { SlidersHorizontalIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Segmented } from '@/components/ui/Segmented';
+import { Sheet } from '@/components/ui/Sheet';
 import { toast } from '@/components/ui/Toast';
 import { useCandles } from '@/hooks/queries/useCandles';
 import { useSearchedStock, useStock } from '@/hooks/queries/useStock';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
+import { useDisclosure } from '@/hooks/useDisclosure';
 import { ApiError } from '@/lib/api/client';
 import type { ChartRange } from '@/lib/api/stocks';
 import { CHART_RANGES, RANGE_LABELS } from '../chartRanges';
@@ -28,6 +30,7 @@ export function StockDetails({ symbol }: { symbol: string }) {
   const candles = useCandles(symbol, range);
   const searchedStock = useSearchedStock(symbol);
   const toggleWatchlist = useToggleWatchlist();
+  const fullScreen = useDisclosure();
 
   // A failed refresh keeps the stock already on screen.
   if (!stock && !isPending) {
@@ -38,6 +41,13 @@ export function StockDetails({ symbol }: { symbol: string }) {
 
   const change = rangeChange(range, stock, candles.data);
   const direction = change && (change.amount < 0 ? 'ลง' : 'ขึ้น');
+  const chart = {
+    range,
+    candles: candles.data,
+    loading: candles.isPending || candles.isPlaceholderData,
+    summary: `${symbol} ${RANGE_LABELS[range]}${change ? ` ${direction} ${Math.abs(change.percent).toFixed(2)}%` : ''}`,
+    onRetry: () => void candles.refetch(),
+  };
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       {stock ? (
@@ -65,14 +75,15 @@ export function StockDetails({ symbol }: { symbol: string }) {
           // Six options only fit a 320px phone without their side padding.
           className="max-xl:[&>button]:px-1 xl:w-105"
         />
-        <ChartCard
-          range={range}
-          candles={candles.data}
-          loading={candles.isPending || candles.isPlaceholderData}
-          summary={`${symbol} ${RANGE_LABELS[range]}${change ? ` ${direction} ${Math.abs(change.percent).toFixed(2)}%` : ''}`}
-          className="xl:order-last xl:col-span-2"
-          onRetry={() => void candles.refetch()}
-        />
+        <ChartCard {...chart} onExpand={fullScreen.open} className="xl:order-last xl:col-span-2" />
+        <Sheet
+          variant="full"
+          open={fullScreen.isOpen}
+          onClose={fullScreen.close}
+          title={`${symbol} · ${RANGE_LABELS[range]}`}
+        >
+          <ChartCard {...chart} isFullScreen />
+        </Sheet>
         {/* Phase 2: works out EMA, RSI and MACD. */}
         <Button
           variant="outlined"

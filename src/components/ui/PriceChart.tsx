@@ -11,6 +11,8 @@ type PriceChartProps = PriceChartOptions & {
   bars: readonly ChartBar[];
   /** Zoom buttons, 48px of the height. Fingers, wheel and trackpad work without them. */
   showControls?: boolean;
+  /** Opens a full-screen view. Adds its button to the controls on phones and tablets. */
+  onExpand?: () => void;
   /** What the chart shows, for screen readers, e.g. "NVDA 1 เดือน ขึ้น 2.14%". */
   summary: string;
   className?: string;
@@ -25,6 +27,7 @@ function PriceChart({
   isShaded,
   onPointBar,
   showControls = false,
+  onExpand,
   summary,
   className,
 }: PriceChartProps) {
@@ -50,14 +53,21 @@ function PriceChart({
   }, [bars, isEmpty]);
 
   return (
-    <figure className={cn('relative flex h-55 w-full flex-col lg:h-75', className)}>
+    // contain: the canvas has a fixed width, which would stop the page from getting narrower when a phone turns.
+    <figure
+      className={cn(
+        'relative flex contain-inline-size h-55 w-full flex-col lg:h-75 short:flex-row',
+        className,
+      )}
+    >
       {/* Not aria-hidden: the library puts its TradingView link in here, and Tab reaches it. */}
-      <div ref={box} className="min-h-0 w-full flex-1" />
+      <div ref={box} className="min-h-0 min-w-0 flex-1" />
       {showControls && !isEmpty && (
         <ChartControls
           onZoomIn={() => chartRef.current?.zoom(0.5)}
           onZoomOut={() => chartRef.current?.zoom(2)}
           onReset={() => chartRef.current?.reset()}
+          onExpand={onExpand}
         />
       )}
       <figcaption className="sr-only">{summary}</figcaption>

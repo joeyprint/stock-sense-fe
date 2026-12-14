@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { PriceChartProps } from '@/components/ui/PriceChart';
 import { ApiError } from '@/lib/api/client';
 import { getCandles, getStock } from '@/lib/api/stocks';
 import { addToWatchlist } from '@/lib/api/watchlist';
@@ -12,7 +13,11 @@ jest.mock('next/link', () => jest.requireActual('@/test/MockLink'));
 jest.mock('@/lib/api/stocks', () => ({ getCandles: jest.fn(), getStock: jest.fn() }));
 // The real one draws on canvas, which jsdom cannot do.
 jest.mock('@/components/ui/PriceChart', () => ({
-  PriceChart: ({ summary }: { summary: string }) => <figure aria-label={summary} />,
+  PriceChart: ({ summary, onExpand }: PriceChartProps) => (
+    <figure aria-label={summary}>
+      {onExpand && <button onClick={onExpand}>ดูกราฟเต็มจอ</button>}
+    </figure>
+  ),
 }));
 jest.mock('@/lib/api/watchlist', () => ({ addToWatchlist: jest.fn() }));
 const get = jest.mocked(getStock);
@@ -127,6 +132,18 @@ it('changes the period of the chart and of the price change together', async () 
   // Not in the API's changes: worked out from the bars, 100 → 110.
   await user.click(screen.getByRole('radio', { name: '1H' }));
   expect(await screen.findByText('ขึ้น 10.00 ดอลลาร์ (10.00 เปอร์เซ็นต์)')).toBeInTheDocument();
+});
+
+it('opens the same chart full screen, and closes it', async () => {
+  get.mockResolvedValue(makeStockDetails('NVDA'));
+  const user = userEvent.setup();
+  renderWithQuery(<StockDetails symbol="NVDA" />);
+  await user.click(await screen.findByRole('button', { name: 'ดูกราฟเต็มจอ' }));
+  const dialog = screen.getByRole('dialog', { name: 'NVDA · 1 เดือน' });
+  expect(within(dialog).getByRole('figure', { name: /^NVDA 1 เดือน/ })).toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: 'ดูกราฟเต็มจอ' })).not.toBeInTheDocument();
+  await user.click(within(dialog).getByRole('button', { name: 'ปิด' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
 it('keeps the price and the other ranges when one chart fails', async () => {

@@ -7,7 +7,7 @@ import { useDisclosure } from '@/hooks/useDisclosure';
 
 type SheetDemoProps = {
   label: string;
-  variant?: 'auto' | 'sheet' | 'modal';
+  variant?: 'auto' | 'sheet' | 'modal' | 'full';
   dismissible?: boolean;
 };
 

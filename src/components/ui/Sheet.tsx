@@ -21,6 +21,8 @@ const sheetVariants = cva(
           'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-2xl duration-250 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
         modal:
           'inset-0 m-auto h-fit max-h-[90dvh] w-140 max-w-[calc(100%-2rem)] rounded-xl duration-200 data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+        // Not the Fullscreen API: iPhones do not have it.
+        full: 'inset-0 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] duration-250 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
       },
     },
     defaultVariants: { variant: 'auto' },
@@ -74,7 +76,7 @@ export function Sheet({
           }}
           onInteractOutside={(event) => !dismissible && event.preventDefault()}
         >
-          {variant !== 'modal' && (
+          {(variant === 'auto' || variant === 'sheet') && (
             <div
               aria-hidden
               className={cn(
@@ -83,13 +85,23 @@ export function Sheet({
               )}
             />
           )}
-          <header className="flex shrink-0 items-center justify-between gap-3 p-4 pb-2">
+          <header
+            className={cn(
+              'flex shrink-0 items-center justify-between gap-3 p-4 pb-2',
+              variant === 'full' && 'py-1',
+            )}
+          >
             <Dialog.Title className="text-h3">{title}</Dialog.Title>
             <Dialog.Close asChild>
               <IconButton icon={<XIcon />} label="ปิด" variant="tonal" />
             </Dialog.Close>
           </header>
-          <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div
+            className={cn(
+              'min-h-0 overflow-y-auto overscroll-contain px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]',
+              variant === 'full' && 'flex-1 px-1 pt-0 pb-[env(safe-area-inset-bottom)]',
+            )}
+          >
             {children}
           </div>
         </Dialog.Content>
