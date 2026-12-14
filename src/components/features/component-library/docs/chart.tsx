@@ -64,6 +64,18 @@ export const chartDoc: ComponentDocData = {
       caption: 'isShaded · พื้นเทาคือก่อนเปิดและหลังปิด',
       preview: <ExtendedHoursDemo className={TILE_CHART} />,
     },
+    {
+      title: 'ปุ่มซูม',
+      caption: 'showControls · ใช้ในหน้า Stock',
+      preview: (
+        <PriceChart
+          bars={sampleBars('1Y')}
+          showControls
+          summary="ตัวอย่าง ปุ่มซูม"
+          className="h-40 lg:h-40"
+        />
+      ),
+    },
   ],
   spec: chartSpec,
   usage: [
@@ -87,6 +99,7 @@ export const chartDoc: ComponentDocData = {
   ],
   a11y: [
     'มีข้อความสรุปให้ screen reader (figcaption) เช่น "NVDA ช่วง 1M ขึ้น 2.14%"',
+    'ซูมด้วยคีย์บอร์ดได้ผ่านปุ่มใต้กราฟ (showControls)',
     'เปลี่ยนช่วงด้วย Segmented ซึ่งใช้ลูกศรซ้ายขวาได้',
     'tooltip แสดงทั้งตัวเลขและวันที่ (crosshair ของ Lightweight Charts)',
   ],

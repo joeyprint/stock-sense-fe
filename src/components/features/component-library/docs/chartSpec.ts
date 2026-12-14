@@ -51,6 +51,12 @@ export const chartProps: ComponentDocData['props'] = [
     description: 'ป้ายราคาปิดของแท่งล่าสุดที่เห็นในจอ บนแกนราคา',
   },
   {
+    name: 'showControls',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'ปุ่มซูมออก ซูมเข้า รีเซ็ต ใต้กราฟ · กินความสูง 48 px',
+  },
+  {
     name: 'isShaded',
     type: '(time: number) => boolean',
     defaultValue: '–',

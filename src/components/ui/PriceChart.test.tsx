@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { createChart } from 'lightweight-charts';
 import { PriceChart } from './PriceChart';
 
@@ -13,6 +14,9 @@ const addSeries = jest.fn((kind: string, options: object) => ({
   options,
 }));
 const remove = jest.fn();
+const fitContent = jest.fn();
+const setVisibleLogicalRange = jest.fn();
+let visibleRange: { from: number; to: number } | null;
 // virtual: the package only ships an ESM "import" entry, which Jest's CommonJS resolver cannot find.
 // shortcut: other tests that render PriceChart need this mock too; move it to moduleNameMapper if that happens.
 jest.mock(
@@ -24,10 +28,11 @@ jest.mock(
       subscribeDblClick: jest.fn(),
       applyOptions: jest.fn(),
       timeScale: () => ({
-        fitContent: jest.fn(),
+        fitContent,
+        setVisibleLogicalRange,
         applyOptions: jest.fn(),
         subscribeSizeChange: jest.fn(),
-        getVisibleLogicalRange: () => null,
+        getVisibleLogicalRange: () => visibleRange,
       }),
     })),
     AreaSeries: 'area-series',
@@ -54,6 +59,7 @@ const FALLING = [bar(DAY, 12), bar(2 * DAY, 10)];
 
 beforeEach(() => {
   jest.clearAllMocks();
+  visibleRange = null;
   document.documentElement.style.setProperty('--color-chart-up', 'green');
   document.documentElement.style.setProperty('--color-chart-dn', 'red');
 });
@@ -151,4 +157,30 @@ it('draws volume columns and shading only when asked', () => {
     expect.not.objectContaining({ topColor: 'transparent' }),
     expect.objectContaining({ topColor: 'transparent' }),
   ]);
+});
+
+it('zooms and resets with buttons, by keyboard too', async () => {
+  const user = userEvent.setup();
+  const bars = Array.from({ length: 40 }, (_, index) => bar((index + 1) * DAY, 10));
+  render(<PriceChart bars={bars} showControls summary="NVDA" />);
+  visibleRange = { from: 0, to: 39 };
+  await user.click(screen.getByRole('button', { name: 'ซูมเข้า' }));
+  expect(setVisibleLogicalRange).toHaveBeenLastCalledWith({ from: 20, to: 39 });
+  visibleRange = { from: 20, to: 39 };
+  await user.click(screen.getByRole('button', { name: 'ซูมออก' }));
+  expect(setVisibleLogicalRange).toHaveBeenLastCalledWith({ from: 0, to: 39 });
+
+  fitContent.mockClear();
+  await user.tab();
+  await user.tab();
+  expect(screen.getByRole('button', { name: 'รีเซ็ตมุมมอง' })).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(fitContent).toHaveBeenCalledTimes(1);
+});
+
+it('has no zoom buttons unless asked, or when there is nothing to zoom', () => {
+  const { rerender } = render(<PriceChart bars={RISING} summary="NVDA" />);
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  rerender(<PriceChart bars={[]} showControls summary="NVDA" />);
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
 });
