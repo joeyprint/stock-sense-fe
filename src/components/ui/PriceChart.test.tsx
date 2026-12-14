@@ -21,7 +21,14 @@ jest.mock(
     createChart: jest.fn(() => ({
       addSeries,
       remove,
-      timeScale: () => ({ fitContent: jest.fn() }),
+      subscribeDblClick: jest.fn(),
+      applyOptions: jest.fn(),
+      timeScale: () => ({
+        fitContent: jest.fn(),
+        applyOptions: jest.fn(),
+        subscribeSizeChange: jest.fn(),
+        getVisibleLogicalRange: () => null,
+      }),
     })),
     AreaSeries: 'area-series',
     HistogramSeries: 'histogram-series',

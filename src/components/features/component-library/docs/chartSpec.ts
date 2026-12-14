@@ -16,6 +16,16 @@ export const chartSpec: ComponentDocData['spec'] = [
   },
   { property: 'Volume', value: 'ล่าง 20% ของกราฟ', classes: 'success-300 / error-300' },
   { property: 'พื้นนอกเวลาตลาด', value: 'เต็มความสูง', classes: 'gray-100' },
+  {
+    property: 'ซูม',
+    value: 'นิ้ว · trackpad · Ctrl/⌘ + ล้อเมาส์ · เห็นอย่างน้อย 10 แท่ง',
+    classes: 'chartView.ts',
+  },
+  {
+    property: 'เลื่อน / กลับมาทั้งช่วง',
+    value: 'ลากซ้ายขวา · ดับเบิลคลิก',
+    classes: 'handleScroll · subscribeDblClick',
+  },
   { property: 'Library', value: 'Lightweight Charts v5', classes: 'lightweight-charts@5.4.0' },
 ];
 
@@ -24,7 +34,8 @@ export const chartProps: ComponentDocData['props'] = [
     name: 'bars',
     type: 'ChartBar[]',
     defaultValue: '–',
-    description: 'bars จาก API (time เป็นวินาที เก่าไปใหม่) · ว่างแสดง "ไม่มีการซื้อขายในช่วงนี้"',
+    description:
+      'bars จาก API (time เป็นวินาที เก่าไปใหม่) · ว่างแสดง "ไม่มีการซื้อขายในช่วงนี้" · เปลี่ยนหุ้นหรือช่วงให้ใส่ key ใหม่',
   },
   { name: 'type', type: "'line' | 'candle'", defaultValue: "'line'", description: '' },
   {
@@ -37,7 +48,7 @@ export const chartProps: ComponentDocData['props'] = [
     name: 'showLastPrice',
     type: 'boolean',
     defaultValue: 'false',
-    description: 'ป้ายราคาปิดล่าสุดบนแกนราคา',
+    description: 'ป้ายราคาปิดของแท่งล่าสุดที่เห็นในจอ บนแกนราคา',
   },
   {
     name: 'isShaded',

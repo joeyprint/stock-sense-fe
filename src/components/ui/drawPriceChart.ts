@@ -8,12 +8,13 @@ import {
   type ChartBar,
   type FillSeries,
 } from './chartSeries';
+import { keepView, MIN_VISIBLE_BARS } from './chartView';
 
 export type PriceChartOptions = {
   type?: 'line' | 'candle';
   /** Volume columns along the bottom. Needs `volume` on the bars. */
   showVolume?: boolean;
-  /** Tag with the last close on the price axis. */
+  /** Tag on the price axis with the close of the last bar on screen. */
   showLastPrice?: boolean;
   /** Gray background behind the bars this returns true for. Define it outside the component: a new function redraws the chart. */
   isShaded?: (time: number) => boolean;
@@ -57,10 +58,14 @@ export function drawPriceChart(
       secondsVisible: false,
       fixLeftEdge: true,
       fixRightEdge: true,
+      lockVisibleTimeRangeOnResize: true,
     },
-    handleScroll: false,
-    handleScale: false,
+    // A finger moving up or down scrolls the page, not the chart.
+    handleScroll: { vertTouchDrag: false },
+    // The price axis always fits the bars on screen, so it is not for dragging.
+    handleScale: { axisPressedMouseMove: false, axisDoubleClickReset: false },
   });
+  const timeScale = chart.timeScale();
 
   // Back to front: later series are drawn on top.
   const series: FillSeries[] = [];
@@ -72,10 +77,34 @@ export function drawPriceChart(
   let drawnBars: readonly ChartBar[] = [];
   const update = (newBars: readonly ChartBar[]) => {
     if (newBars === drawnBars) return;
+    const before = timeScale.getVisibleLogicalRange();
+    const view = before && keepView(before, drawnBars, newBars);
     drawnBars = newBars;
     series.forEach((fill) => fill(newBars));
-    chart.timeScale().fitContent();
+    if (view) timeScale.setVisibleLogicalRange(view);
+    else timeScale.fitContent();
   };
   update(bars);
-  return { update, remove: () => chart.remove() };
+
+  timeScale.subscribeSizeChange((width) =>
+    timeScale.applyOptions({ maxBarSpacing: width / Math.min(MIN_VISIBLE_BARS, drawnBars.length) }),
+  );
+  chart.subscribeDblClick(() => timeScale.fitContent());
+
+  // The wheel scrolls the page. It zooms only with Ctrl or ⌘ held, which is also what a trackpad pinch sends.
+  const onWheel = (event: WheelEvent) => {
+    const isZoom = event.ctrlKey || event.metaKey;
+    const isSideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (!isZoom && !isSideways) return event.stopPropagation();
+    chart.applyOptions({ handleScale: { mouseWheel: isZoom } });
+  };
+  element.addEventListener('wheel', onWheel, { capture: true, passive: true });
+
+  return {
+    update,
+    remove: () => {
+      element.removeEventListener('wheel', onWheel, { capture: true });
+      chart.remove();
+    },
+  };
 }
