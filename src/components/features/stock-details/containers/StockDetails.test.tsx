@@ -143,7 +143,7 @@ it('opens the same chart full screen, and closes it', async () => {
   expect(within(dialog).getByRole('figure', { name: /^NVDA 1 เดือน/ })).toBeInTheDocument();
   expect(within(dialog).queryByRole('button', { name: 'ดูกราฟเต็มจอ' })).not.toBeInTheDocument();
   await user.click(within(dialog).getByRole('button', { name: 'ปิด' }));
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });
 
 it('keeps the price and the other ranges when one chart fails', async () => {

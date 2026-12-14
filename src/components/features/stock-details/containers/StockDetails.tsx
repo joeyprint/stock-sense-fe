@@ -9,7 +9,7 @@ import { toast } from '@/components/ui/Toast';
 import { useCandles } from '@/hooks/queries/useCandles';
 import { useSearchedStock, useStock } from '@/hooks/queries/useStock';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
-import { useDisclosure } from '@/hooks/useDisclosure';
+import { useFullScreen } from '@/hooks/useFullScreen';
 import { ApiError } from '@/lib/api/client';
 import type { ChartRange } from '@/lib/api/stocks';
 import { CHART_RANGES, RANGE_LABELS } from '../chartRanges';
@@ -30,7 +30,7 @@ export function StockDetails({ symbol }: { symbol: string }) {
   const candles = useCandles(symbol, range);
   const searchedStock = useSearchedStock(symbol);
   const toggleWatchlist = useToggleWatchlist();
-  const fullScreen = useDisclosure();
+  const fullScreen = useFullScreen();
 
   // A failed refresh keeps the stock already on screen.
   if (!stock && !isPending) {

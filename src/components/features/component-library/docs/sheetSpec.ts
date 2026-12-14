@@ -22,7 +22,8 @@ export const sheetProps: ComponentDocData['props'] = [
     name: 'variant',
     type: "'auto' | 'sheet' | 'modal' | 'full'",
     defaultValue: "'auto'",
-    description: 'auto = sheet บนมือถือ, modal ตั้งแต่ 768px · full = เต็มจอ ใช้กับกราฟ',
+    description:
+      'auto = sheet บนมือถือ, modal ตั้งแต่ 768px · full = เต็มจอ ใช้กับกราฟ คู่กับ useFullScreen เพื่อให้ปุ่มย้อนกลับปิดแค่แผง',
   },
   {
     name: 'dismissible',
