@@ -48,5 +48,5 @@ it('turns gray with a label when the market is closed but keeps the arrow', () =
   const { container } = render(<PriceChange value={0.42} closed />);
   expect(container.firstElementChild).toHaveClass('text-gray-600');
   expect(screen.getByText('+0.42%').querySelector('svg.lucide-triangle')).toBeInTheDocument();
-  expect(screen.getByText('ปิดแล้ว')).toBeInTheDocument();
+  expect(screen.getByText('ปิดแล้ว')).toHaveClass('text-gray-700');
 });

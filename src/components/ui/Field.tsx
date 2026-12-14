@@ -10,7 +10,7 @@ export const FIELD_ERROR =
   'border-error-600 inset-ring inset-ring-error-600 focus-within:border-error-600 focus-within:inset-ring-error-600 focus-within:ring-error-50';
 export const FIELD_DISABLED = 'bg-gray-50 text-gray-500';
 export const FIELD_CONTROL =
-  'h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-gray-500 disabled:cursor-not-allowed disabled:text-gray-500';
+  'h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-gray-700 disabled:cursor-not-allowed disabled:text-gray-500';
 
 type FieldProps = {
   inputId: string;

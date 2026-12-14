@@ -75,7 +75,7 @@ function PriceChange({
       </span>
       <span className="sr-only">{spoken}</span>
       {suffix && <span>{suffix}</span>}
-      {closed && <span className="text-cap font-normal text-gray-600">ปิดแล้ว</span>}
+      {closed && <span className="text-cap font-normal text-gray-700">ปิดแล้ว</span>}
     </span>
   );
 }

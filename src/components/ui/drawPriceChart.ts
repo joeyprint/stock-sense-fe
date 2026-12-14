@@ -54,7 +54,7 @@ export function drawPriceChart(
     autoSize: true,
     layout: {
       background: { type: ColorType.Solid, color: 'transparent' },
-      textColor: token('gray-600'),
+      textColor: token('gray-700'),
       fontFamily: getComputedStyle(element).fontFamily,
     },
     // Gregorian years, like the exchange: plain th-TH would show 2569.
