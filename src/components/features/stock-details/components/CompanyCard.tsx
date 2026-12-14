@@ -36,7 +36,7 @@ function WebsiteLink({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1 rounded-sm text-primary-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+      className="tap-target inline-flex items-center gap-1 rounded-sm text-primary-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
     >
       {href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
       <ExternalLinkIcon className="size-3.5 shrink-0" aria-hidden />

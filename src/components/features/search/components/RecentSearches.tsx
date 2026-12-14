@@ -14,7 +14,7 @@ export function RecentSearches({ recent, onPick }: RecentSearchesProps) {
             <button
               type="button"
               onClick={() => onPick(symbol)}
-              className="h-10 cursor-pointer rounded-full bg-primary-100 px-4 text-small font-bold text-primary-800 hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+              className="tap-target h-10 cursor-pointer rounded-full bg-primary-100 px-4 text-small font-bold text-primary-800 hover:bg-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
             >
               {symbol}
             </button>

@@ -214,6 +214,20 @@
   --font-heading: var(--font-sans);
 }
 
+/* Grows the area a finger can hit to 48px (Hi-fi minimum) without changing how a small control looks. */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 3rem);
+    height: max(100%, 3rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

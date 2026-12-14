@@ -9,7 +9,7 @@ export function WatchlistMore({ failed, loading, onRetry }: WatchlistMoreProps) 
     return (
       <p className="flex min-h-16 items-center justify-between gap-3 px-4 text-small">
         โหลดหุ้นที่เหลือไม่ได้
-        <Button variant="text" loading={loading} onClick={onRetry}>
+        <Button variant="text" size="lg" loading={loading} onClick={onRetry}>
           ลองใหม่
         </Button>
       </p>
