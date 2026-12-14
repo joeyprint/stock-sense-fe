@@ -42,6 +42,19 @@ it('shows a skeleton, then every stock with its price', async () => {
   expect(screen.getByRole('link', { name: 'เพิ่มหุ้น' })).toHaveAttribute('href', '/search');
 });
 
+it.each([
+  { name: 'marks delayed prices while stocks trade', delayed: true, labels: 1 },
+  { name: 'has no delay label when nothing trades', delayed: false, labels: 0 },
+])('$name', async ({ delayed, labels }) => {
+  const { source } = makeWatchlistPage([]);
+  get.mockResolvedValue(
+    makeWatchlistPage([makeWatchlistItem('NVDA')], { source: { ...source, delayed } }),
+  );
+  renderWithQuery(<Watchlist />);
+  await screen.findByText('NVDA');
+  expect(screen.queryAllByText('ล่าช้า 15 นาที')).toHaveLength(labels);
+});
+
 it('leads a new user to search', async () => {
   get.mockResolvedValue(makeWatchlistPage([], { totalPages: 0 }));
   renderWithQuery(<Watchlist />);

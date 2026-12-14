@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { WatchColumns } from '@/components/shared/WatchColumns';
 import { WatchRowSkeleton } from '@/components/shared/WatchRowSkeleton';
 import { Button } from '@/components/ui/Button';
+import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { closeToast } from '@/components/ui/Toast';
 import { useReorderWatchlist } from '@/hooks/queries/useReorderWatchlist';
@@ -41,6 +42,7 @@ export function Watchlist() {
   // Stays set while the sheet slides away.
   const [inactiveStock, setInactiveStock] = useState<WatchlistItem>();
   const items = data?.pages.flatMap((page) => page.items).filter((item) => !isRemoved(item)) ?? [];
+  const isDelayed = items.length > 0 && !!data?.pages.some(({ source }) => source.delayed);
   const isEmpty = !!data && items.length === 0 && !hasNextPage;
   // Another tab can shrink the list meanwhile: one stock has nothing to order.
   const isOrdering = ordering.isOpen && items.length > 1;
@@ -67,9 +69,12 @@ export function Watchlist() {
       className="md:rounded-xl md:border md:border-border md:bg-card md:p-6 md:shadow-card"
     >
       <header className="mb-2 flex min-h-12 items-center justify-between gap-4">
-        <h2 id="watchlist" className="text-sub">
-          Watchlist
-        </h2>
+        <div className="flex flex-wrap items-center gap-x-2">
+          <h2 id="watchlist" className="text-sub">
+            Watchlist
+          </h2>
+          {isDelayed && <Chip color="warning">ล่าช้า 15 นาที</Chip>}
+        </div>
         {items.length > 0 && (
           <div className="flex items-center gap-4 md:gap-2">
             {items.length > 1 && (
