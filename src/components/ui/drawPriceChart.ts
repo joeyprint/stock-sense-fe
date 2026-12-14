@@ -8,7 +8,7 @@ import {
   type ChartBar,
   type FillSeries,
 } from './chartSeries';
-import { keepView, MIN_VISIBLE_BARS } from './chartView';
+import { keepView, MIN_VISIBLE_BARS, zoomView } from './chartView';
 
 export type PriceChartOptions = {
   type?: 'line' | 'candle';
@@ -23,6 +23,10 @@ export type PriceChartOptions = {
 export type DrawnChart = {
   /** Puts newer bars in the chart already on screen. */
   update: (bars: readonly ChartBar[]) => void;
+  /** Shows `scale` times as many bars: 0.5 is twice as close. */
+  zoom: (scale: number) => void;
+  /** Back to the whole range. */
+  reset: () => void;
   remove: () => void;
 };
 
@@ -89,7 +93,8 @@ export function drawPriceChart(
   timeScale.subscribeSizeChange((width) =>
     timeScale.applyOptions({ maxBarSpacing: width / Math.min(MIN_VISIBLE_BARS, drawnBars.length) }),
   );
-  chart.subscribeDblClick(() => timeScale.fitContent());
+  const reset = () => timeScale.fitContent();
+  chart.subscribeDblClick(reset);
 
   // The wheel scrolls the page. It zooms only with Ctrl or ⌘ held, which is also what a trackpad pinch sends.
   const onWheel = (event: WheelEvent) => {
@@ -102,6 +107,11 @@ export function drawPriceChart(
 
   return {
     update,
+    zoom: (scale) => {
+      const view = timeScale.getVisibleLogicalRange();
+      if (view) timeScale.setVisibleLogicalRange(zoomView(view, drawnBars.length, scale));
+    },
+    reset,
     remove: () => {
       element.removeEventListener('wheel', onWheel, { capture: true });
       chart.remove();

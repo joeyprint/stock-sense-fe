@@ -2,12 +2,15 @@
 
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import { ChartControls } from './ChartControls';
 import type { ChartBar } from './chartSeries';
 import { drawPriceChart, type DrawnChart, type PriceChartOptions } from './drawPriceChart';
 
 type PriceChartProps = PriceChartOptions & {
   /** New bars update the chart in place. Give it a new `key` for another stock or range. */
   bars: readonly ChartBar[];
+  /** Zoom buttons, 48px of the height. Fingers, wheel and trackpad work without them. */
+  showControls?: boolean;
   /** What the chart shows, for screen readers, e.g. "NVDA 1 เดือน ขึ้น 2.14%". */
   summary: string;
   className?: string;
@@ -20,6 +23,7 @@ function PriceChart({
   showVolume = false,
   showLastPrice = false,
   isShaded,
+  showControls = false,
   summary,
   className,
 }: PriceChartProps) {
@@ -45,9 +49,16 @@ function PriceChart({
   }, [bars, isEmpty]);
 
   return (
-    <figure className={cn('relative h-55 w-full lg:h-75', className)}>
+    <figure className={cn('relative flex h-55 w-full flex-col lg:h-75', className)}>
       {/* Not aria-hidden: the library puts its TradingView link in here, and Tab reaches it. */}
-      <div ref={box} className="size-full" />
+      <div ref={box} className="min-h-0 w-full flex-1" />
+      {showControls && !isEmpty && (
+        <ChartControls
+          onZoomIn={() => chartRef.current?.zoom(0.5)}
+          onZoomOut={() => chartRef.current?.zoom(2)}
+          onReset={() => chartRef.current?.reset()}
+        />
+      )}
       <figcaption className="sr-only">{summary}</figcaption>
       {isEmpty && (
         <p className="absolute inset-0 grid place-items-center text-small text-muted-foreground">

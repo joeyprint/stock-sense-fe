@@ -1,4 +1,4 @@
-import { isWholeRange, keepView } from './chartView';
+import { isWholeRange, keepView, zoomView } from './chartView';
 
 const bars = (first: number, count: number) =>
   Array.from({ length: count }, (_, index) => ({
@@ -50,4 +50,33 @@ it.each([
   },
 ])('$name', ({ view, newBars, expected }) => {
   expect(keepView(view, bars(100, 60), newBars)).toEqual(expected);
+});
+
+it.each([
+  {
+    name: 'zooms in on the latest bar when it is on screen',
+    view: { from: 0, to: 59 },
+    scale: 0.5,
+    expected: { from: 30, to: 59 },
+  },
+  {
+    name: 'zooms in on the middle of older bars',
+    view: { from: 10, to: 49 },
+    scale: 0.5,
+    expected: { from: 20, to: 39 },
+  },
+  {
+    name: 'stops at 10 bars',
+    view: { from: 48, to: 59 },
+    scale: 0.5,
+    expected: { from: 50, to: 59 },
+  },
+  {
+    name: 'stops at all the bars',
+    view: { from: 20, to: 59 },
+    scale: 2,
+    expected: { from: 0, to: 59 },
+  },
+])('$name', ({ view, scale, expected }) => {
+  expect(zoomView(view, 60, scale)).toEqual(expected);
 });

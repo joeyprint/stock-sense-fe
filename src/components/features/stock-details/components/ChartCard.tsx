@@ -40,7 +40,8 @@ export function ChartCard({
         )}
         {candles && <span className="ml-auto">{INTERVAL_LABELS[candles.intervalMinutes]}</span>}
       </div>
-      <div className="relative mt-2 h-55 lg:h-75">
+      {/* Chart 220 / 300, plus 48 for the zoom buttons. */}
+      <div className="relative mt-2 h-67 lg:h-87">
         {candles && (
           <PriceChart
             key={`${candles.symbol} ${candles.range}`}
@@ -48,9 +49,10 @@ export function ChartCard({
             type="candle"
             showVolume
             showLastPrice
+            showControls
             isShaded={candles.range === '1D' ? isOutsideRegularHours : undefined}
             summary={summary}
-            className={cn('transition-opacity', loading && 'opacity-40')}
+            className={cn('h-full transition-opacity lg:h-full', loading && 'opacity-40')}
           />
         )}
         {loading && candles && (
