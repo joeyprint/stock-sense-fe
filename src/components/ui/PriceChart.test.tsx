@@ -15,6 +15,7 @@ const addSeries = jest.fn((kind: string, options: object) => ({
 }));
 const remove = jest.fn();
 const fitContent = jest.fn();
+const subscribeCrosshairMove = jest.fn();
 const setVisibleLogicalRange = jest.fn();
 let visibleRange: { from: number; to: number } | null;
 // virtual: the package only ships an ESM "import" entry, which Jest's CommonJS resolver cannot find.
@@ -26,6 +27,7 @@ jest.mock(
       addSeries,
       remove,
       subscribeDblClick: jest.fn(),
+      subscribeCrosshairMove,
       applyOptions: jest.fn(),
       timeScale: () => ({
         fitContent,
@@ -40,6 +42,7 @@ jest.mock(
     LineSeries: 'line-series',
     CandlestickSeries: 'candle-series',
     ColorType: { Solid: 'solid' },
+    TrackingModeExitMode: { OnTouchEnd: 0 },
   }),
   { virtual: true },
 );
@@ -157,6 +160,16 @@ it('draws volume columns and shading only when asked', () => {
     expect.not.objectContaining({ topColor: 'transparent' }),
     expect.objectContaining({ topColor: 'transparent' }),
   ]);
+});
+
+it('tells which bar is pointed at, and when none is', () => {
+  const onPointBar = jest.fn();
+  render(<PriceChart bars={RISING} onPointBar={onPointBar} summary="NVDA" />);
+  const [moveCrosshair] = subscribeCrosshairMove.mock.calls[0];
+  moveCrosshair({ logical: 1 });
+  expect(onPointBar).toHaveBeenLastCalledWith(RISING[1]);
+  moveCrosshair({});
+  expect(onPointBar).toHaveBeenLastCalledWith(null);
 });
 
 it('zooms and resets with buttons, by keyboard too', async () => {

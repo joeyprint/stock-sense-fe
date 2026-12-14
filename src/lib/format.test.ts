@@ -5,6 +5,7 @@ import {
   formatSignedPercent,
   formatThaiDate,
   formatThaiDateTime,
+  formatVolume,
 } from './format';
 
 const MINUS = '−';
@@ -46,4 +47,11 @@ it.each([
 
 it('formatThaiDate keeps the calendar day and the Gregorian year', () => {
   expect(formatThaiDate('1999-01-22')).toBe('22 ม.ค. 1999');
+});
+
+it.each([
+  { value: 52134567, expected: '52.13M' },
+  { value: 840, expected: '840' },
+])('formatVolume($value) gives $expected', ({ value, expected }) => {
+  expect(formatVolume(value)).toBe(expected);
 });

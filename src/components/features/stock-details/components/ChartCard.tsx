@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Lottie } from '@/components/ui/Lottie';
-import { PriceChart } from '@/components/ui/PriceChart';
+import { PriceChart, type ChartBar } from '@/components/ui/PriceChart';
 import type { Candles, ChartRange } from '@/lib/api/stocks';
 import { isOutsideRegularHours } from '@/lib/marketHours';
 import { cn } from '@/lib/utils';
 import { RANGE_LABELS } from '../chartRanges';
+import { barTime, ChartReadout } from './ChartReadout';
 
 const INTERVAL_LABELS = { 1: 'แท่งละ 1 นาที', 5: 'แท่งละ 5 นาที', 1440: 'แท่งละ 1 วัน' };
 
@@ -29,9 +31,14 @@ export function ChartCard({
   onRetry,
   className,
 }: ChartCardProps) {
+  const [pointedBar, setPointedBar] = useState<ChartBar | null>(null);
+  const bars: readonly ChartBar[] = candles?.bars ?? [];
+  // Nothing pointed at, or it was in a chart that is gone: the latest bar.
+  const shownBar = pointedBar && bars.includes(pointedBar) ? pointedBar : bars.at(-1);
   return (
     <Card aria-busy={loading} className={cn('p-3 pb-2', className)}>
       <div className="flex min-h-5 flex-wrap justify-between gap-x-4 px-1 text-cap text-muted-foreground">
+        {candles && shownBar && <span>{barTime(shownBar, candles.intervalMinutes === 1440)}</span>}
         {candles?.range === '1D' && (
           <span className="inline-flex items-center gap-1.5">
             <span aria-hidden className="size-3 rounded-sm border border-border bg-gray-100" />
@@ -40,6 +47,8 @@ export function ChartCard({
         )}
         {candles && <span className="ml-auto">{INTERVAL_LABELS[candles.intervalMinutes]}</span>}
       </div>
+      {/* Keeps its space while loading, so the chart does not jump. */}
+      <div className="mt-1 min-h-10 md:min-h-5">{shownBar && <ChartReadout bar={shownBar} />}</div>
       {/* Chart 220 / 300, plus 48 for the zoom buttons. */}
       <div className="relative mt-2 h-67 lg:h-87">
         {candles && (
@@ -50,6 +59,7 @@ export function ChartCard({
             showVolume
             showLastPrice
             showControls
+            onPointBar={setPointedBar}
             isShaded={candles.range === '1D' ? isOutsideRegularHours : undefined}
             summary={summary}
             className={cn('h-full transition-opacity lg:h-full', loading && 'opacity-40')}

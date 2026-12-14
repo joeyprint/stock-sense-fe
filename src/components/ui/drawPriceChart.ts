@@ -1,4 +1,9 @@
-import { ColorType, createChart, type UTCTimestamp } from 'lightweight-charts';
+import {
+  ColorType,
+  createChart,
+  TrackingModeExitMode,
+  type UTCTimestamp,
+} from 'lightweight-charts';
 import {
   addCandles,
   addPriceLine,
@@ -18,6 +23,8 @@ export type PriceChartOptions = {
   showLastPrice?: boolean;
   /** Gray background behind the bars this returns true for. Define it outside the component: a new function redraws the chart. */
   isShaded?: (time: number) => boolean;
+  /** The bar under the mouse or a held finger, null when there is none. A new function redraws the chart: pass a state setter. */
+  onPointBar?: (bar: ChartBar | null) => void;
 };
 
 export type DrawnChart = {
@@ -38,7 +45,7 @@ const THAI_OFFSET_SECONDS = 25200;
 export function drawPriceChart(
   element: HTMLElement,
   bars: readonly ChartBar[],
-  { type, showVolume, showLastPrice, isShaded }: PriceChartOptions,
+  { type, showVolume, showLastPrice, isShaded, onPointBar }: PriceChartOptions,
 ): DrawnChart {
   // Daily bars are stamped 00:00 UTC of their trading date: moving those would be wrong.
   const intraday = bars.some((bar) => bar.time % DAY_SECONDS !== 0);
@@ -68,6 +75,8 @@ export function drawPriceChart(
     handleScroll: { vertTouchDrag: false },
     // The price axis always fits the bars on screen, so it is not for dragging.
     handleScale: { axisPressedMouseMove: false, axisDoubleClickReset: false },
+    // Otherwise the crosshair stays after a long press, and a finger cannot scroll the page until the next tap.
+    trackingMode: { exitMode: TrackingModeExitMode.OnTouchEnd },
   });
   const timeScale = chart.timeScale();
 
@@ -95,6 +104,8 @@ export function drawPriceChart(
   );
   const reset = () => timeScale.fitContent();
   chart.subscribeDblClick(reset);
+
+  chart.subscribeCrosshairMove(({ logical }) => onPointBar?.(drawnBars[logical ?? -1] ?? null));
 
   // The wheel scrolls the page. It zooms only with Ctrl or ⌘ held, which is also what a trackpad pinch sends.
   const onWheel = (event: WheelEvent) => {
