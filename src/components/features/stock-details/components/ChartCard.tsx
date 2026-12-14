@@ -43,6 +43,7 @@ export function ChartCard({
       <div className="relative mt-2 h-55 lg:h-75">
         {candles && (
           <PriceChart
+            key={`${candles.symbol} ${candles.range}`}
             bars={candles.bars}
             type="candle"
             showVolume

@@ -5,8 +5,10 @@ import { PriceChart } from './PriceChart';
 // Lightweight Charts draws on canvas, which jsdom cannot do: check what we hand it instead.
 const setData = jest.fn();
 const applyOptions = jest.fn();
+const applySeriesOptions = jest.fn();
 const addSeries = jest.fn((kind: string, options: object) => ({
   setData: (data: unknown[]) => setData(kind, data),
+  applyOptions: (options: object) => applySeriesOptions(kind, options),
   priceScale: () => ({ applyOptions }),
   options,
 }));
@@ -54,7 +56,7 @@ it.each([
   { name: 'falling', bars: FALLING, colour: 'red' },
 ])('draws a $name range as a $colour line of closes', ({ bars, colour }) => {
   render(<PriceChart bars={bars} summary="NVDA 1 เดือน" />);
-  expect(addSeries).toHaveBeenCalledWith('line-series', expect.objectContaining({ color: colour }));
+  expect(applySeriesOptions).toHaveBeenLastCalledWith('line-series', { color: colour });
   expect(setData).toHaveBeenCalledWith('line-series', [
     { time: DAY, value: bars[0].close },
     { time: 2 * DAY, value: bars[1].close },
@@ -71,6 +73,29 @@ it('draws candles with up/down colours and passes OHLC through', () => {
     { time: DAY, open: 10, high: 10, low: 10, close: 10 },
     { time: 2 * DAY, open: 12, high: 12, low: 12, close: 12 },
   ]);
+});
+
+it('puts newer bars in the same chart, and colours the line for them', () => {
+  const { rerender } = render(<PriceChart bars={RISING} summary="NVDA" />);
+  setData.mockClear();
+  rerender(<PriceChart bars={[...RISING, bar(3 * DAY, 8)]} summary="NVDA" />);
+  expect(createChart).toHaveBeenCalledTimes(1);
+  expect(remove).not.toHaveBeenCalled();
+  expect(setData).toHaveBeenCalledTimes(1);
+  expect(setData).toHaveBeenCalledWith('line-series', [
+    { time: DAY, value: 10 },
+    { time: 2 * DAY, value: 12 },
+    { time: 3 * DAY, value: 8 },
+  ]);
+  expect(applySeriesOptions).toHaveBeenCalledWith('line-series', { color: 'red' });
+});
+
+it('draws once bars arrive, and clears the chart when they go', () => {
+  const { rerender } = render(<PriceChart bars={[]} summary="NVDA" />);
+  rerender(<PriceChart bars={RISING} summary="NVDA" />);
+  expect(createChart).toHaveBeenCalledTimes(1);
+  rerender(<PriceChart bars={[]} summary="NVDA" />);
+  expect(remove).toHaveBeenCalledTimes(1);
 });
 
 it('gives screen readers the summary and cleans the chart up on unmount', () => {

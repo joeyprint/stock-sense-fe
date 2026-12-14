@@ -37,6 +37,7 @@ export function PriceChartDemo({
         <PriceChange value={percent} size="lg" />
       </div>
       <PriceChart
+        key={range}
         bars={bars}
         type={type}
         summary={`NVDA ช่วง ${range} ${direction} ${Math.abs(percent).toFixed(2)}%`}

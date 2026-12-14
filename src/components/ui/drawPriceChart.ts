@@ -1,23 +1,13 @@
+import { ColorType, createChart, type UTCTimestamp } from 'lightweight-charts';
 import {
-  AreaSeries,
-  CandlestickSeries,
-  ColorType,
-  createChart,
-  HistogramSeries,
-  LineSeries,
-  type IChartApi,
-  type UTCTimestamp,
-} from 'lightweight-charts';
-
-/** One bar as the API sends it (CandlesEnvelope.bars): time in UNIX seconds, oldest first. */
-export type ChartBar = {
-  time: number;
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  volume?: number;
-};
+  addCandles,
+  addPriceLine,
+  addShade,
+  addVolume,
+  token,
+  type ChartBar,
+  type FillSeries,
+} from './chartSeries';
 
 export type PriceChartOptions = {
   type?: 'line' | 'candle';
@@ -29,26 +19,26 @@ export type PriceChartOptions = {
   isShaded?: (time: number) => boolean;
 };
 
+export type DrawnChart = {
+  /** Puts newer bars in the chart already on screen. */
+  update: (bars: readonly ChartBar[]) => void;
+  remove: () => void;
+};
+
 const DAY_SECONDS = 86400;
 // Thailand is UTC+7 all year.
 const THAI_OFFSET_SECONDS = 25200;
 
-// The canvas cannot use Tailwind classes, so colours come from the same CSS tokens at runtime.
-const token = (name: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim();
-
+/** Draws once. Newer bars of the same stock and range go through `update`. */
 export function drawPriceChart(
   element: HTMLElement,
   bars: readonly ChartBar[],
   { type, showVolume, showLastPrice, isShaded }: PriceChartOptions,
-): IChartApi {
-  const up = token('chart-up') || token('success-600');
-  const down = token('chart-dn') || token('error-600');
+): DrawnChart {
   // Daily bars are stamped 00:00 UTC of their trading date: moving those would be wrong.
   const intraday = bars.some((bar) => bar.time % DAY_SECONDS !== 0);
   // The library only draws UTC, so intraday times are moved to read as Thai time.
   const time = (bar: ChartBar) => (bar.time + (intraday ? THAI_OFFSET_SECONDS : 0)) as UTCTimestamp;
-  const quiet = { priceLineVisible: false, lastValueVisible: false };
 
   const chart = createChart(element, {
     autoSize: true,
@@ -72,70 +62,20 @@ export function drawPriceChart(
     handleScale: false,
   });
 
-  // First, so it sits behind everything: an area filling the whole height, clear where not shaded.
-  if (isShaded) {
-    const shade = chart.addSeries(AreaSeries, {
-      ...quiet,
-      priceScaleId: 'shade',
-      lineVisible: false,
-      crosshairMarkerVisible: false,
-      autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 1 } }),
-    });
-    shade.priceScale().applyOptions({ scaleMargins: { top: 0, bottom: 0 } });
-    const gray = token('gray-100');
-    shade.setData(
-      bars.map((bar) => {
-        const color = isShaded(bar.time) ? gray : 'transparent';
-        return { time: time(bar), value: 1, topColor: color, bottomColor: color };
-      }),
-    );
-  }
+  // Back to front: later series are drawn on top.
+  const series: FillSeries[] = [];
+  if (isShaded) series.push(addShade(chart, time, isShaded));
+  if (showVolume) series.push(addVolume(chart, time));
+  const addPrice = type === 'candle' ? addCandles : addPriceLine;
+  series.push(addPrice(chart, time, { showLastPrice, aboveVolume: showVolume }));
 
-  if (showVolume) {
-    const volume = chart.addSeries(HistogramSeries, {
-      ...quiet,
-      priceScaleId: 'volume',
-      priceFormat: { type: 'volume' },
-    });
-    volume.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
-    const upVolume = token('success-300');
-    const downVolume = token('error-300');
-    volume.setData(
-      bars.map((bar) => ({
-        time: time(bar),
-        value: bar.volume ?? 0,
-        color: bar.close >= bar.open ? upVolume : downVolume,
-      })),
-    );
-  }
-
-  const price =
-    type === 'candle'
-      ? chart.addSeries(CandlestickSeries, {
-          ...quiet,
-          lastValueVisible: showLastPrice,
-          upColor: up,
-          downColor: down,
-          wickUpColor: up,
-          wickDownColor: down,
-          borderVisible: false,
-        })
-      : chart.addSeries(LineSeries, {
-          ...quiet,
-          lastValueVisible: showLastPrice,
-          color: bars[bars.length - 1].close >= bars[0].close ? up : down,
-          lineWidth: 2,
-        });
-  // Room for the volume columns under the price.
-  if (showVolume) price.priceScale().applyOptions({ scaleMargins: { top: 0.1, bottom: 0.25 } });
-  // One mapping for both: lines read `value`, candles read open/high/low/close.
-  price.setData(
-    bars.map((bar) =>
-      type === 'candle'
-        ? { time: time(bar), open: bar.open, high: bar.high, low: bar.low, close: bar.close }
-        : { time: time(bar), value: bar.close },
-    ),
-  );
-  chart.timeScale().fitContent();
-  return chart;
+  let drawnBars: readonly ChartBar[] = [];
+  const update = (newBars: readonly ChartBar[]) => {
+    if (newBars === drawnBars) return;
+    drawnBars = newBars;
+    series.forEach((fill) => fill(newBars));
+    chart.timeScale().fitContent();
+  };
+  update(bars);
+  return { update, remove: () => chart.remove() };
 }
