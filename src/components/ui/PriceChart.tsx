@@ -31,7 +31,8 @@ function PriceChart({
 
   return (
     <figure className={cn('relative h-55 w-full lg:h-75', className)}>
-      <div ref={box} aria-hidden className="size-full" />
+      {/* Not aria-hidden: the library puts its TradingView link in here, and Tab reaches it. */}
+      <div ref={box} className="size-full" />
       <figcaption className="sr-only">{summary}</figcaption>
       {bars.length === 0 && (
         <p className="absolute inset-0 grid place-items-center text-small text-muted-foreground">
