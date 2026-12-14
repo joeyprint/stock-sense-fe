@@ -86,7 +86,7 @@ export const chartDoc: ComponentDocData = {
     },
   ],
   a11y: [
-    'มีข้อความสรุปให้ screen reader (figcaption) เช่น "NVDA ช่วง 1M ขึ้น 2.14%" ตัว canvas เป็น aria-hidden',
+    'มีข้อความสรุปให้ screen reader (figcaption) เช่น "NVDA ช่วง 1M ขึ้น 2.14%"',
     'เปลี่ยนช่วงด้วย Segmented ซึ่งใช้ลูกศรซ้ายขวาได้',
     'tooltip แสดงทั้งตัวเลขและวันที่ (crosshair ของ Lightweight Charts)',
   ],
