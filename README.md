@@ -57,8 +57,10 @@ make deploy
 Nobody can open the site yet. Turn the login on in the Google Cloud console (the first time cannot be done with `gcloud`):
 
 1. Cloud Run → `stocksense-web` → **Security** → **Require authentication** → **Identity-Aware Proxy (IAP)**.
-2. If asked, choose audience **External** and **Auto generate credentials**.
-3. **Edit policy** → add the Google accounts that may open the site → **Save**.
+2. **Edit policy** → add the Google accounts that may open the site → **Save**.
+3. Security → Identity-Aware Proxy → `stocksense-web` → **⋮** → **Settings** → **Custom OAuth** → **Configure consent screen** (audience **External**) → **Auto generate credentials** → **Save**. Google-Managed OAuth only works inside an organization: without this step the site answers `Empty Google Account OAuth client ID(s)/secret(s)`.
+
+Leave IAP off for `stocksense-api`: the web server calls it with the API key and cannot pass a Google login.
 
 </details>
 
