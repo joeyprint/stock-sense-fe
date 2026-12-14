@@ -43,7 +43,7 @@ export function SearchField({
             onValueChange('');
             event.currentTarget.parentElement?.querySelector('input')?.focus();
           }}
-          className="grid size-8 place-items-center rounded-md hover:bg-primary-50 [&_svg]:size-4"
+          className="tap-target grid size-8 place-items-center rounded-md hover:bg-primary-50 [&_svg]:size-4"
         >
           <XIcon />
         </button>

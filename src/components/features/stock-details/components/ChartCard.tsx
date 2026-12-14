@@ -73,7 +73,7 @@ export function ChartCard({
         {!candles && !loading && (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center text-small text-muted-foreground">
             <p>โหลดกราฟ {RANGE_LABELS[range]} ไม่ได้ ลองใหม่อีกครั้ง หรือดูช่วงอื่นก่อน</p>
-            <Button variant="outlined" onClick={onRetry}>
+            <Button variant="outlined" size="lg" onClick={onRetry}>
               ลองใหม่
             </Button>
           </div>

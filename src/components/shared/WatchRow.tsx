@@ -97,7 +97,7 @@ export function WatchRow(props: WatchRowProps) {
               type="button"
               onClick={onRemove}
               aria-label={`ลบ ${ticker} ออกจาก Watchlist`}
-              className="relative z-10 -mr-2 grid size-10 cursor-pointer place-items-center rounded-md text-gray-600 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-primary-700"
+              className="tap-target z-10 -mr-2 grid size-10 cursor-pointer place-items-center rounded-md text-gray-600 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-primary-700"
             >
               <Trash2Icon className="size-4.5" aria-hidden />
             </button>

@@ -51,7 +51,7 @@ function Segmented({
           className={cn(
             'rounded-md px-3 text-small font-bold whitespace-nowrap text-primary-700 transition-colors hover:text-primary-900',
             'data-[state=on]:bg-white data-[state=on]:text-primary-900 data-[state=on]:shadow-raised',
-            size === 'md' ? 'h-10' : 'h-8',
+            size === 'md' ? 'tap-target h-10' : 'h-8',
             FOCUS_OUTLINE,
           )}
         >
