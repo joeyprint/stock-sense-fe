@@ -8,7 +8,7 @@ const priceChangeVariants = cva(
   'inline-flex items-baseline gap-1 font-bold tabular-nums whitespace-nowrap',
   {
     variants: {
-      direction: { up: 'text-up', down: 'text-dn', flat: 'text-gray-700' },
+      direction: { up: 'text-up', down: 'text-dn', flat: 'text-gray-600' },
       size: { sm: 'text-cap', md: 'text-small', lg: 'text-body' },
     },
     defaultVariants: { size: 'md' },

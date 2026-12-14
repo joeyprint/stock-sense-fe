@@ -39,13 +39,13 @@ export const priceChangeDoc: ComponentDocData = {
   states: [
     { title: 'ขึ้น', caption: 'text-up', preview: <PriceChange value={2.14} /> },
     { title: 'ลง', caption: 'text-dn', preview: <PriceChange value={-0.69} /> },
-    { title: 'ไม่เปลี่ยน', caption: 'gray-700', preview: <PriceChange value={0} /> },
+    { title: 'ไม่เปลี่ยน', caption: 'gray-600', preview: <PriceChange value={0} /> },
     { title: 'ตลาดปิด', caption: 'gray + ป้าย', preview: <PriceChange value={0.42} closed /> },
   ],
   spec: [
     { property: 'ขึ้น', value: 'success-700 ▲', classes: 'text-up' },
     { property: 'ลง', value: 'error-700 ▼', classes: 'text-dn' },
-    { property: 'ไม่เปลี่ยน', value: 'gray-700 —', classes: 'text-gray-700' },
+    { property: 'ไม่เปลี่ยน', value: 'gray-600 —', classes: 'text-gray-600' },
     { property: 'พื้นหลัง (ถ้ามี)', value: 'success-50 / error-50', classes: 'bg-up-bg · bg-dn-bg' },
     { property: 'ตัวเลข', value: 'tabular figures', classes: 'tabular-nums' },
     {
