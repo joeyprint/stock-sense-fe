@@ -23,7 +23,7 @@ it.each([
     shown: '0.00%',
     icon: 'svg.lucide-minus',
     spoken: 'ไม่เปลี่ยน 0.00 เปอร์เซ็นต์',
-    colour: 'text-gray-600',
+    colour: 'text-gray-700',
   },
 ])(
   'percent $value shows an icon with "$shown" and reads "$spoken"',
@@ -46,7 +46,7 @@ it('shows dollars with the percent in brackets and a suffix', () => {
 
 it('turns gray with a label when the market is closed but keeps the arrow', () => {
   const { container } = render(<PriceChange value={0.42} closed />);
-  expect(container.firstElementChild).toHaveClass('text-gray-600');
+  expect(container.firstElementChild).toHaveClass('text-gray-700');
   expect(screen.getByText('+0.42%').querySelector('svg.lucide-triangle')).toBeInTheDocument();
   expect(screen.getByText('ปิดแล้ว')).toBeInTheDocument();
 });

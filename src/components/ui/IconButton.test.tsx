@@ -6,7 +6,7 @@ it('labels the button and shows the toggle-on fill when pressed', () => {
   render(<IconButton icon="★" label="นำ NVDA ออกจาก Watchlist" pressed />);
   const button = screen.getByRole('button', { name: 'นำ NVDA ออกจาก Watchlist' });
   expect(button).toHaveAttribute('aria-pressed', 'true');
-  expect(button).toHaveClass('bg-secondary-50', 'text-secondary-500', 'size-12');
+  expect(button).toHaveClass('bg-secondary-50', 'text-secondary-600', 'size-12');
 });
 
 it('is not a toggle unless pressed is given', () => {

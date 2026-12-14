@@ -59,7 +59,7 @@ function SelectField({
           onBlur={onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || helper ? messageId : undefined}
-          className="-mx-3 flex h-full min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 px-3 text-left text-body text-foreground outline-none disabled:cursor-not-allowed disabled:text-gray-500 data-placeholder:text-gray-500"
+          className="-mx-3 flex h-full min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 px-3 text-left text-body text-foreground outline-none disabled:cursor-not-allowed disabled:text-gray-500 data-placeholder:text-gray-700"
         >
           <SelectPrimitive.Value placeholder={placeholder} />
           <ChevronDownIcon className="text-primary-700" aria-hidden />

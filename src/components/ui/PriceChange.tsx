@@ -8,7 +8,7 @@ const priceChangeVariants = cva(
   'inline-flex items-baseline gap-1 font-bold tabular-nums whitespace-nowrap',
   {
     variants: {
-      direction: { up: 'text-up', down: 'text-dn', flat: 'text-gray-600' },
+      direction: { up: 'text-up', down: 'text-dn', flat: 'text-gray-700' },
       size: { sm: 'text-cap', md: 'text-small', lg: 'text-body' },
     },
     defaultVariants: { size: 'md' },
@@ -75,7 +75,7 @@ function PriceChange({
       </span>
       <span className="sr-only">{spoken}</span>
       {suffix && <span>{suffix}</span>}
-      {closed && <span className="text-cap font-normal text-gray-600">ปิดแล้ว</span>}
+      {closed && <span className="text-cap font-normal text-gray-700">ปิดแล้ว</span>}
     </span>
   );
 }

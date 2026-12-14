@@ -14,7 +14,7 @@ const iconButtonVariants = cva(
       },
       // Toggle (e.g. the Watchlist star): on = apricot soft fill, off = lighter icon.
       pressed: {
-        true: 'bg-secondary-50 text-secondary-500 hover:bg-secondary-100',
+        true: 'bg-secondary-50 text-secondary-600 hover:bg-secondary-100',
         false: 'text-primary-600',
       },
     },
