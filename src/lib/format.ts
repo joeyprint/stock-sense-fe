@@ -49,6 +49,16 @@ export function formatCompactCurrency(value: number) {
   return compactDollars.format(value);
 }
 
+const compactNumber = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  maximumFractionDigits: 2,
+});
+
+/** 52134567 → "52.13M" shares. */
+export function formatVolume(value: number) {
+  return compactNumber.format(value);
+}
+
 const thaiDate = new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
   timeZone: 'UTC',
   day: 'numeric',

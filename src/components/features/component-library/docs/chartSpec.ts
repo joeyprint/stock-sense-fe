@@ -63,6 +63,12 @@ export const chartProps: ComponentDocData['props'] = [
     description: 'พื้นเทาหลังแท่งที่ตอบ true เช่น isOutsideRegularHours · ประกาศนอก component',
   },
   {
+    name: 'onPointBar',
+    type: '(bar: ChartBar | null) => void',
+    defaultValue: '–',
+    description: 'แท่งที่เมาส์ชี้หรือนิ้วแตะค้าง · ส่ง state setter หรือฟังก์ชันที่ไม่เปลี่ยนทุก render',
+  },
+  {
     name: 'summary',
     type: 'string',
     defaultValue: '–',
