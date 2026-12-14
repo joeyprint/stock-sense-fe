@@ -7,8 +7,8 @@ export const iconButtonSpec: ComponentDocData['spec'] = [
   { property: 'สีไอคอน', value: 'primary-800', classes: 'text-primary-800' },
   {
     property: 'Toggle เปิด',
-    value: 'bg secondary-50 · ไอคอน secondary-600',
-    classes: 'pressed → bg-secondary-50 text-secondary-600',
+    value: 'bg secondary-50 · ไอคอน secondary-500',
+    classes: 'pressed → bg-secondary-50 text-secondary-500',
   },
   { property: 'FAB', value: 'สูง 56 · padding 16 / 24', classes: 'h-14 pl-4 pr-6' },
   {
