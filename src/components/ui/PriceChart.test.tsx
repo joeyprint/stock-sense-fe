@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createChart } from 'lightweight-charts';
 import { PriceChart } from './PriceChart';
@@ -196,4 +196,39 @@ it('has no zoom buttons unless asked, or when there is nothing to zoom', () => {
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
   rerender(<PriceChart bars={[]} showControls summary="NVDA" />);
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+// jsdom has no PointerEvent, so fireEvent would drop pointerType.
+const pointerDown = (element: Element, pointerType: string) => {
+  const event = new MouseEvent('pointerdown', { bubbles: true });
+  Object.defineProperty(event, 'pointerType', { value: pointerType });
+  element.dispatchEvent(event);
+};
+
+it('zooms with the plain wheel after a click on the chart, until the mouse leaves', () => {
+  const { container } = render(<PriceChart bars={RISING} summary="NVDA" />);
+  const box = container.querySelector('figure > div')!;
+  const chart = jest.mocked(createChart).mock.results[0].value;
+  const wheel = () => fireEvent.wheel(box, { deltaY: 100 });
+
+  wheel();
+  expect(chart.applyOptions).not.toHaveBeenCalled();
+  pointerDown(box, 'mouse');
+  wheel();
+  expect(chart.applyOptions).toHaveBeenLastCalledWith({ handleScale: { mouseWheel: true } });
+  expect(box).toHaveAttribute('data-wheel-zoom');
+
+  fireEvent.pointerLeave(box);
+  chart.applyOptions.mockClear();
+  wheel();
+  expect(chart.applyOptions).not.toHaveBeenCalled();
+  expect(box).not.toHaveAttribute('data-wheel-zoom');
+});
+
+it('keeps the wheel for the page after a tap with a finger', () => {
+  const { container } = render(<PriceChart bars={RISING} summary="NVDA" />);
+  const box = container.querySelector('figure > div')!;
+  pointerDown(box, 'touch');
+  fireEvent.wheel(box, { deltaY: 100 });
+  expect(jest.mocked(createChart).mock.results[0].value.applyOptions).not.toHaveBeenCalled();
 });

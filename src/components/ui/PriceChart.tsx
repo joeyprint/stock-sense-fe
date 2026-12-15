@@ -61,7 +61,11 @@ function PriceChart({
       )}
     >
       {/* Not aria-hidden: the library puts its TradingView link in here, and Tab reaches it. */}
-      <div ref={box} className="min-h-0 min-w-0 flex-1" />
+      {/* The ring: the wheel zooms this chart, after a click on it. */}
+      <div
+        ref={box}
+        className="min-h-0 min-w-0 flex-1 rounded-md outline-offset-2 data-wheel-zoom:outline-2 data-wheel-zoom:outline-primary-300"
+      />
       {showControls && !isEmpty && (
         <ChartControls
           onZoomIn={() => chartRef.current?.zoom(0.5)}

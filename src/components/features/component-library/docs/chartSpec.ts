@@ -18,7 +18,7 @@ export const chartSpec: ComponentDocData['spec'] = [
   { property: 'พื้นนอกเวลาตลาด', value: 'เต็มความสูง', classes: 'gray-100' },
   {
     property: 'ซูม',
-    value: 'นิ้ว · trackpad · Ctrl/⌘ + ล้อเมาส์ · เห็นอย่างน้อย 10 แท่ง',
+    value: 'นิ้ว · trackpad · คลิกกราฟแล้วหมุนล้อ (มีกรอบ) · Ctrl/⌘ + ล้อ · เห็นอย่างน้อย 10 แท่ง',
     classes: 'chartView.ts',
   },
   {
