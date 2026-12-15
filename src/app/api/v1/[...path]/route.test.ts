@@ -67,6 +67,7 @@ it('passes on a 204 without a body', async () => {
 it.each([
   ['GET', '/api/v1/stocks/NVDA'],
   ['GET', '/api/v1/stocks/NVDA/candles?range=1D'],
+  ['GET', '/api/v1/stocks/NVDA/indicators?range=1Y&indicators=ema20%2Crsi14'],
   ['GET', '/api/v1/watchlist?page=2'],
   ['GET', '/api/v1/ping'],
   ['PATCH', '/api/v1/watchlist/order'],
@@ -80,6 +81,7 @@ it.each([
   ['GET', '/api/v1/admin'],
   ['GET', '/api/v1/stocks/%2e%2e/%2e%2e/%2e%2e/swagger'],
   ['GET', '/api/v1/stocks/NVDA/candles/x'],
+  ['GET', '/api/v1/stocks/NVDA/indicators/x'],
   ['POST', '/api/v1/watchlist/order'],
   ['DELETE', '/api/v1/watchlist'],
 ] as const)('refuses %s %s without calling the API', async (method, path) => {
