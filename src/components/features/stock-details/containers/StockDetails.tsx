@@ -14,6 +14,7 @@ import { ApiError } from '@/lib/api/client';
 import type { ChartRange } from '@/lib/api/stocks';
 import { CHART_RANGES, RANGE_LABELS } from '../chartRanges';
 import { ChartCard } from '../components/ChartCard';
+import { FullScreenTitle } from '../components/FullScreenTitle';
 import { CompanyCard } from '../components/CompanyCard';
 import { FactsSkeleton } from '../components/FactsCard';
 import { PERFORMANCE_TITLE, PerformanceCard } from '../components/PerformanceCard';
@@ -41,6 +42,16 @@ export function StockDetails({ symbol }: { symbol: string }) {
 
   const change = rangeChange(range, stock, candles.data);
   const direction = change && (change.amount < 0 ? 'ลง' : 'ขึ้น');
+  // A function, not a component: a component made here would remount and drop the keyboard focus.
+  const rangePicker = (className: string) => (
+    <Segmented
+      label="ช่วงเวลากราฟ"
+      options={CHART_RANGES}
+      value={range}
+      onChange={(value) => setRange(value as ChartRange)}
+      className={className}
+    />
+  );
   const chart = {
     range,
     candles: candles.data,
@@ -67,22 +78,22 @@ export function StockDetails({ symbol }: { symbol: string }) {
       )}
       {/* Phones and tablets: button under the chart. Desktop: beside the ranges. */}
       <div className="grid gap-4 xl:grid-cols-[1fr_auto] xl:gap-6">
-        <Segmented
-          label="ช่วงเวลากราฟ"
-          options={CHART_RANGES}
-          value={range}
-          onChange={(value) => setRange(value as ChartRange)}
-          // Six options only fit a 320px phone without their side padding.
-          className="max-xl:[&>button]:px-1 xl:w-105"
-        />
+        {/* Six options only fit a 320px phone without their side padding. */}
+        {rangePicker('max-xl:[&>button]:px-1 xl:w-105')}
         <ChartCard {...chart} onExpand={fullScreen.open} className="xl:order-last xl:col-span-2" />
         <Sheet
           variant="full"
           open={fullScreen.isOpen}
           onClose={fullScreen.close}
-          title={`${symbol} · ${RANGE_LABELS[range]}`}
+          title={<FullScreenTitle symbol={symbol} stock={stock} />}
+          description={stock?.source.delayed && 'ล่าช้า 15 นาที'}
+          // J8: in landscape the ranges move up into the header, to leave the height to the chart.
+          actions={rangePicker('hidden w-auto short:flex [&>button]:px-3')}
         >
-          <ChartCard {...chart} isFullScreen />
+          <div className="flex h-full flex-col gap-2 pt-3">
+            {rangePicker('mx-3 max-xl:[&>button]:px-1 short:hidden')}
+            <ChartCard {...chart} isFullScreen className="h-auto min-h-0 flex-1" />
+          </div>
         </Sheet>
         {/* Phase 2: works out EMA, RSI and MACD. */}
         <Button

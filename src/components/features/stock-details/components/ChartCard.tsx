@@ -49,7 +49,13 @@ export function ChartCard({
         className,
       )}
     >
-      <div className="flex min-h-5 flex-wrap justify-between gap-x-4 px-1 text-cap text-muted-foreground">
+      {/* J8: landscape full screen keeps one line of numbers, so the chart gets the height. */}
+      <div
+        className={cn(
+          'flex min-h-5 flex-wrap justify-between gap-x-4 px-1 text-cap text-muted-foreground',
+          isFullScreen && 'short:hidden',
+        )}
+      >
         {candles && shownBar && <span>{barTime(shownBar, candles.intervalMinutes === 1440)}</span>}
         {candles?.range === '1D' && (
           <span className="inline-flex items-center gap-1.5">
@@ -78,6 +84,7 @@ export function ChartCard({
             showControls
             onPointBar={setPointedBar}
             onExpand={onExpand}
+            controlsHint={isFullScreen ? 'หมุนจอเพื่อดูกว้างขึ้น' : undefined}
             isShaded={candles.range === '1D' ? isOutsideRegularHours : undefined}
             summary={summary}
             className={cn('h-full transition-opacity lg:h-full', loading && 'opacity-40')}

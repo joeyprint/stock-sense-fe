@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useEffectEvent, useRef } from 'react';
+import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { ChartControls } from './ChartControls';
 import type { ChartBar } from './chartSeries';
@@ -13,6 +13,8 @@ type PriceChartProps = PriceChartOptions & {
   showControls?: boolean;
   /** Opens a full-screen view. Adds its button to the controls on phones and tablets. */
   onExpand?: () => void;
+  /** Replaces the zoom hint beside the buttons; null for none. */
+  controlsHint?: ReactNode;
   /** What the chart shows, for screen readers, e.g. "NVDA 1 เดือน ขึ้น 2.14%". */
   summary: string;
   className?: string;
@@ -28,6 +30,7 @@ function PriceChart({
   onPointBar,
   showControls = false,
   onExpand,
+  controlsHint,
   summary,
   className,
 }: PriceChartProps) {
@@ -56,7 +59,7 @@ function PriceChart({
     // contain: the canvas has a fixed width, which would stop the page from getting narrower when a phone turns.
     <figure
       className={cn(
-        'relative flex contain-inline-size h-55 w-full flex-col lg:h-75 short:flex-row',
+        'relative flex contain-inline-size h-55 w-full flex-col lg:h-75 short:flex-row-reverse short:gap-2',
         className,
       )}
     >
@@ -72,6 +75,7 @@ function PriceChart({
           onZoomOut={() => chartRef.current?.zoom(2)}
           onReset={() => chartRef.current?.reset()}
           onExpand={onExpand}
+          {...(controlsHint !== undefined && { hint: controlsHint })}
         />
       )}
       <figcaption className="sr-only">{summary}</figcaption>

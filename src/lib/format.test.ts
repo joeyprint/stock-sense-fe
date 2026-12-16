@@ -1,5 +1,6 @@
 import {
   formatCompactCurrency,
+  formatNumber,
   formatPrice,
   formatSignedCurrency,
   formatSignedPercent,
@@ -15,6 +16,11 @@ it.each([
   { value: 0.555, expected: '$0.56' },
 ])('formatPrice($value) gives $expected', ({ value, expected }) => {
   expect(formatPrice(value)).toBe(expected);
+});
+
+it('formatNumber is a price without the dollar sign', () => {
+  expect(formatNumber(1234.5)).toBe('1,234.50');
+  expect(formatNumber(-0.5)).toBe(`${MINUS}0.50`);
 });
 
 it.each([
@@ -50,7 +56,8 @@ it('formatThaiDate keeps the calendar day and the Gregorian year', () => {
 });
 
 it.each([
-  { value: 52134567, expected: '52.13M' },
+  { value: 52134567, expected: '52.1M' },
+  { value: 187_000_000, expected: '187.0M' },
   { value: 840, expected: '840' },
 ])('formatVolume($value) gives $expected', ({ value, expected }) => {
   expect(formatVolume(value)).toBe(expected);

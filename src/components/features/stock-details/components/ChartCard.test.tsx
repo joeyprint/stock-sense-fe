@@ -28,15 +28,15 @@ const day = makeCandles('1D');
 it('shows the latest bar, the one pointed at, then the latest again', () => {
   render(card(month));
   expect(screen.getByText('11 ธ.ค. 2026')).toBeInTheDocument();
-  expect(screen.getByText('ปิด').nextSibling).toHaveTextContent('$110.00');
+  expect(screen.getByText('ปิด').nextSibling).toHaveTextContent('110.00');
 
   act(() => pointAt(month.bars[0]));
   expect(screen.getByText('10 ธ.ค. 2026')).toBeInTheDocument();
-  expect(screen.getByText('เปิด').nextSibling).toHaveTextContent('$100.00');
-  expect(screen.getByText('สูง').nextSibling).toHaveTextContent('$106.00');
-  expect(screen.getByText('ต่ำ').nextSibling).toHaveTextContent('$99.00');
-  expect(screen.getByText('ปิด').nextSibling).toHaveTextContent('$105.00');
-  expect(screen.getByText('Volume').nextSibling).toHaveTextContent('5K');
+  expect(screen.getByText('เปิด').nextSibling).toHaveTextContent('100.00');
+  expect(screen.getByText('สูง').nextSibling).toHaveTextContent('106.00');
+  expect(screen.getByText('ต่ำ').nextSibling).toHaveTextContent('99.00');
+  expect(screen.getByText('ปิด').nextSibling).toHaveTextContent('105.00');
+  expect(screen.getByText('Volume').nextSibling).toHaveTextContent('5.0K');
 
   act(() => pointAt(null));
   expect(screen.getByText('11 ธ.ค. 2026')).toBeInTheDocument();
@@ -47,5 +47,5 @@ it('forgets the pointed bar when the range changes, and shows Thai time for shor
   act(() => pointAt(month.bars[0]));
   rerender(card(day));
   expect(screen.getByText('10 ธ.ค. 07:05 น.')).toBeInTheDocument();
-  expect(screen.getByText('ปิด').nextSibling).toHaveTextContent('$110.00');
+  expect(screen.getByText('ปิด').nextSibling).toHaveTextContent('110.00');
 });
