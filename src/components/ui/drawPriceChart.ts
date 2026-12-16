@@ -107,14 +107,25 @@ export function drawPriceChart(
 
   chart.subscribeCrosshairMove(({ logical }) => onPointBar?.(drawnBars[logical ?? -1] ?? null));
 
-  // The wheel scrolls the page. It zooms only with Ctrl or ⌘ held, which is also what a trackpad pinch sends.
+  // The wheel scrolls the page until the chart is clicked, then zooms it until the mouse leaves.
+  // Ctrl or ⌘ always zooms, which is also what a trackpad pinch sends.
+  let isWheelZoom = false;
+  const setWheelZoom = (isOn: boolean) => {
+    isWheelZoom = isOn;
+    element.toggleAttribute('data-wheel-zoom', isOn);
+  };
+  const onPointerDown = (event: PointerEvent) =>
+    event.pointerType === 'mouse' && setWheelZoom(true);
+  const onPointerLeave = () => setWheelZoom(false);
   const onWheel = (event: WheelEvent) => {
-    const isZoom = event.ctrlKey || event.metaKey;
+    const isZoom = isWheelZoom || event.ctrlKey || event.metaKey;
     const isSideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
     if (!isZoom && !isSideways) return event.stopPropagation();
     chart.applyOptions({ handleScale: { mouseWheel: isZoom } });
   };
   element.addEventListener('wheel', onWheel, { capture: true, passive: true });
+  element.addEventListener('pointerdown', onPointerDown, { capture: true });
+  element.addEventListener('pointerleave', onPointerLeave);
 
   return {
     update,
@@ -125,6 +136,9 @@ export function drawPriceChart(
     reset,
     remove: () => {
       element.removeEventListener('wheel', onWheel, { capture: true });
+      element.removeEventListener('pointerdown', onPointerDown, { capture: true });
+      element.removeEventListener('pointerleave', onPointerLeave);
+      setWheelZoom(false);
       chart.remove();
     },
   };
