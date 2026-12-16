@@ -1,4 +1,5 @@
 import {
+  HistogramSeries,
   LineSeries,
   LineStyle,
   type IChartApi,
@@ -35,6 +36,24 @@ export type ChartBand = {
   lower: readonly OverlayPoint[];
   color: string;
   opacity: number;
+};
+
+/** A line in a panel; `histogram` draws columns from 0 instead, coloured by sign (MACD). */
+export type ChartPanelLine = Omit<ChartOverlayLine, 'onVolume'> & {
+  histogram?: { up: string; down: string };
+};
+
+/** A small chart under the price with its own scale (RSI, MACD...). Zooms and scrolls with the price. */
+export type ChartPanel = {
+  key: string;
+  lines: readonly ChartPanelLine[];
+  /** Fixed scale, e.g. 0–100, instead of fitting the lines on screen. */
+  scale?: { min: number; max: number };
+  /** Dashed level lines, e.g. 30 and 70, with their value on the axis. */
+  levels?: readonly number[];
+  levelColor?: string;
+  /** Shading between two levels, behind the lines. */
+  band?: { from: number; to: number; color: string };
 };
 
 type ToChartTime = (point: { time: number }) => UTCTimestamp;
@@ -169,5 +188,102 @@ export function addOverlays(chart: IChartApi, time: ToChartTime) {
       host.attachPrimitive(primitive);
       bands.set(band.key, { host, primitive });
     }
+  };
+}
+
+// The price pane is 3 parts, each panel 1: about Hi-fi J8 (220 + 72 per panel on phones).
+const PRICE_STRETCH = 3;
+
+/** Panels under the price, one pane each. A new set of panels or lines rebuilds them; new values only update. */
+export function addPanels(chart: IChartApi, time: ToChartTime) {
+  let shape = '';
+  let series: ISeriesApi<'Line' | 'Histogram'>[][] = [];
+  let bands: (BandPrimitive | undefined)[] = [];
+
+  const bandOf = (panel: ChartPanel): ChartBand | undefined => {
+    if (!panel.band) return undefined;
+    const { from, to, color } = panel.band;
+    const times = panel.lines[0]?.points ?? [];
+    return {
+      key: panel.key,
+      upper: times.map((point) => ({ time: point.time, value: to })),
+      lower: times.map((point) => ({ time: point.time, value: from })),
+      color,
+      opacity: 1,
+    };
+  };
+  const dataOf = (line: ChartPanelLine) =>
+    line.histogram
+      ? line.points.map((point) =>
+          point.value === null
+            ? { time: time(point) }
+            : {
+                time: time(point),
+                value: point.value,
+                color: token(point.value >= 0 ? line.histogram!.up : line.histogram!.down),
+              },
+        )
+      : toData(line.points, time);
+
+  return (panels: readonly ChartPanel[]) => {
+    const newShape = panels
+      .map((panel) => `${panel.key}:${panel.lines.map((line) => line.key).join(',')}`)
+      .join('|');
+    if (newShape !== shape) {
+      shape = newShape;
+      for (let index = chart.panes().length - 1; index > 0; index--) chart.removePane(index);
+      series = panels.map((panel, index) =>
+        panel.lines.map((line) => {
+          const options = {
+            ...quiet,
+            color: token(line.color),
+            ...(panel.scale && {
+              autoscaleInfoProvider: () => ({
+                priceRange: { minValue: panel.scale!.min, maxValue: panel.scale!.max },
+              }),
+            }),
+          };
+          return line.histogram
+            ? chart.addSeries(HistogramSeries, options, index + 1)
+            : chart.addSeries(
+                LineSeries,
+                {
+                  ...options,
+                  lineWidth: line.width as LineWidth,
+                  lineStyle: line.dashed ? LineStyle.Dashed : LineStyle.Solid,
+                },
+                index + 1,
+              );
+        }),
+      );
+      bands = panels.map((panel, index) => {
+        const first = series[index][0];
+        if (!first) return undefined;
+        for (const price of panel.levels ?? []) {
+          first.createPriceLine({
+            price,
+            color: token(panel.levelColor ?? 'gray-500'),
+            lineWidth: 1,
+            lineStyle: LineStyle.Dashed,
+            // A plain number on the axis, like J8: white is the card behind the chart (transparent draws black).
+            axisLabelVisible: true,
+            axisLabelColor: 'white',
+            axisLabelTextColor: token('gray-700'),
+            title: '',
+          });
+        }
+        const band = bandOf(panel);
+        if (!band) return undefined;
+        const primitive = new BandPrimitive(band, time);
+        first.attachPrimitive(primitive);
+        return primitive;
+      });
+      chart.panes()[0]?.setStretchFactor(PRICE_STRETCH);
+    }
+    panels.forEach((panel, index) => {
+      panel.lines.forEach((line, lineIndex) => series[index][lineIndex].setData(dataOf(line)));
+      const band = bandOf(panel);
+      if (band) bands[index]?.update(band);
+    });
   };
 }

@@ -1,4 +1,4 @@
-import type { ChartBand, ChartBar, ChartOverlayLine } from '@/components/ui/PriceChart';
+import type { ChartBand, ChartBar, ChartOverlayLine, ChartPanel } from '@/components/ui/PriceChart';
 
 export const CHART_RANGES = ['1H', '1D', '1M', '6M', '1Y', 'YTD'] as const;
 export type ChartRange = (typeof CHART_RANGES)[number];
@@ -80,4 +80,47 @@ export function sampleOverlays(bars: readonly ChartBar[]) {
     { key: 'band', upper: shifted(1), lower: shifted(-1), color: 'info-100', opacity: 0.55 },
   ];
   return { overlays, bands };
+}
+
+/** An RSI-like 0–100 line and a MACD-like histogram over sample bars, to show `panels` (not real indicators). */
+export function samplePanels(bars: readonly ChartBar[]): ChartPanel[] {
+  const change = (index: number) => (index ? bars[index].close - bars[index - 1].close : 0);
+  const strength = bars.map((bar, index) => {
+    if (index < 14) return { time: bar.time, value: null };
+    const moves = Array.from({ length: 14 }, (_, back) => change(index - back));
+    const up = moves.filter((move) => move > 0).reduce((sum, move) => sum + move, 0);
+    const down = -moves.filter((move) => move < 0).reduce((sum, move) => sum + move, 0);
+    return { time: bar.time, value: up + down ? (100 * up) / (up + down) : 50 };
+  });
+  const average = (period: number, index: number) =>
+    bars.slice(index - period + 1, index + 1).reduce((sum, bar) => sum + bar.close, 0) / period;
+  const gap = bars.map((bar, index) => ({
+    time: bar.time,
+    value: index < 25 ? null : average(12, index) - average(26, index),
+  }));
+  return [
+    {
+      key: 'strength',
+      lines: [{ key: 'line', points: strength, color: 'primary-700', width: 2 }],
+      scale: { min: 0, max: 100 },
+      levels: [30, 70],
+      levelColor: 'gray-500',
+      band: { from: 30, to: 70, color: 'primary-50' },
+    },
+    {
+      key: 'gap',
+      lines: [
+        {
+          key: 'columns',
+          points: gap,
+          color: 'success-300',
+          width: 1,
+          histogram: { up: 'success-300', down: 'error-300' },
+        },
+        { key: 'line', points: gap, color: 'primary-700', width: 2 },
+      ],
+      levels: [0],
+      levelColor: 'gray-500',
+    },
+  ];
 }

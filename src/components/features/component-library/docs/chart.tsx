@@ -1,7 +1,7 @@
 import { PriceChart } from '@/components/ui/PriceChart';
 import { ExtendedHoursDemo } from '../components/demos/ExtendedHoursDemo';
 import { PriceChartDemo } from '../components/demos/PriceChartDemo';
-import { sampleBars, sampleOverlays } from '../components/demos/sampleBars';
+import { sampleBars, sampleOverlays, samplePanels } from '../components/demos/sampleBars';
 import { chartProps, chartSpec } from './chartSpec';
 import type { ComponentDocData } from './types';
 
@@ -75,6 +75,19 @@ export const chartDoc: ComponentDocData = {
           {...sampleOverlays(YEAR)}
           summary="ตัวอย่าง เส้นทับราคา"
           className={TILE_CHART}
+        />
+      ),
+    },
+    {
+      title: 'แผงใต้กราฟ',
+      caption: 'panels · แต่ละแผงสูง ¼ ของกราฟราคา · ใช้วาด RSI, MACD',
+      preview: (
+        <PriceChart
+          bars={YEAR}
+          type="candle"
+          panels={samplePanels(YEAR)}
+          summary="ตัวอย่าง แผงใต้กราฟ"
+          className="h-48 lg:h-48"
         />
       ),
     },
