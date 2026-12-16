@@ -2,19 +2,33 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { PriceChartProps } from '@/components/ui/PriceChart';
 import { ApiError } from '@/lib/api/client';
-import { getCandles, getStock } from '@/lib/api/stocks';
+import { getCandles, getIndicators, getStock } from '@/lib/api/stocks';
 import { addToWatchlist } from '@/lib/api/watchlist';
 import { STOCKS_SEARCH_KEY } from '@/hooks/queries/useStocksSearch';
 import { makeTestQueryClient, renderWithQuery } from '@/test/renderWithQuery';
-import { makeCandles, makeSearchPage, makeStock, makeStockDetails } from '@/test/stocks';
+import {
+  makeCandles,
+  makeIndicators,
+  makeSearchPage,
+  makeStock,
+  makeStockDetails,
+} from '@/test/stocks';
 import { StockDetails } from './StockDetails';
 
 jest.mock('next/link', () => jest.requireActual('@/test/MockLink'));
-jest.mock('@/lib/api/stocks', () => ({ getCandles: jest.fn(), getStock: jest.fn() }));
+jest.mock('@/lib/api/stocks', () => ({
+  getCandles: jest.fn(),
+  getIndicators: jest.fn(),
+  getStock: jest.fn(),
+}));
 // The real one draws on canvas, which jsdom cannot do.
 jest.mock('@/components/ui/PriceChart', () => ({
-  PriceChart: ({ summary, onExpand }: PriceChartProps) => (
-    <figure aria-label={summary}>
+  PriceChart: ({ summary, onExpand, overlays = [], panels = [] }: PriceChartProps) => (
+    <figure
+      aria-label={summary}
+      data-lines={overlays.map(({ key }) => key).join(' ')}
+      data-panels={panels.map(({ key }) => key).join(' ')}
+    >
       {onExpand && <button onClick={onExpand}>ดูกราฟเต็มจอ</button>}
     </figure>
   ),
@@ -22,10 +36,13 @@ jest.mock('@/components/ui/PriceChart', () => ({
 jest.mock('@/lib/api/watchlist', () => ({ addToWatchlist: jest.fn() }));
 const get = jest.mocked(getStock);
 const getBars = jest.mocked(getCandles);
+const getLines = jest.mocked(getIndicators);
 
 beforeEach(() => {
   get.mockReset();
   getBars.mockReset().mockImplementation(async (_, range) => makeCandles(range));
+  getLines.mockReset().mockImplementation(async (_, range, ids) => makeIndicators(range, [...ids]));
+  window.localStorage.clear();
 });
 
 it('shows the price, its change, how old it is and the market status', async () => {
@@ -200,4 +217,35 @@ it('opens the indicator picker for the range on screen', async () => {
   expect(within(dialog).getByText('ช่วง 1D ใช้ได้แค่ VWAP')).toBeInTheDocument();
   await user.click(within(dialog).getByRole('button', { name: 'ไม่ใช้ Indicator' }));
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+});
+
+it('draws the picked indicators, counts them on the button and keeps them for the next visit', async () => {
+  get.mockResolvedValue(makeStockDetails('NVDA'));
+  const user = userEvent.setup();
+  const { unmount } = renderWithQuery(<StockDetails symbol="NVDA" />);
+  await user.click(await screen.findByRole('radio', { name: '1Y' }));
+  await user.click(screen.getByRole('button', { name: 'Indicator' }));
+  await user.click(screen.getByRole('button', { name: 'มือใหม่ / DCA' }));
+  await user.click(screen.getByRole('button', { name: 'ใช้ 4 ตัว' }));
+
+  expect(getLines).toHaveBeenCalledWith(
+    'NVDA',
+    '1Y',
+    ['ema50', 'ema200', 'rsi14', 'volumeAvg20'],
+    expect.anything(),
+  );
+  const figure = await screen.findByRole('figure', { name: /^NVDA 1 ปี/ });
+  await waitFor(() =>
+    expect(figure).toHaveAttribute('data-lines', 'ema50.ema ema200.ema volumeAvg20.average'),
+  );
+  expect(figure).toHaveAttribute('data-panels', 'rsi14');
+  // The three EMAs count once, as on J8.
+  expect(screen.getByRole('button', { name: 'Indicator 3 ตัว' })).toBeInTheDocument();
+
+  unmount();
+  renderWithQuery(<StockDetails symbol="AAPL" />);
+  // On 1D, where the starter set has nothing, the button shows no count.
+  expect(await screen.findByRole('button', { name: 'Indicator' })).toBeInTheDocument();
+  await user.click(await screen.findByRole('radio', { name: '1Y' }));
+  expect(await screen.findByRole('button', { name: 'Indicator 3 ตัว' })).toBeInTheDocument();
 });
