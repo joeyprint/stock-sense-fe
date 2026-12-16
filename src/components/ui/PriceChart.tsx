@@ -28,6 +28,7 @@ function PriceChart({
   showLastPrice = false,
   isShaded,
   onPointBar,
+  room,
   showControls = false,
   onExpand,
   controlsHint,
@@ -40,7 +41,7 @@ function PriceChart({
 
   // Sees the latest bars without redrawing for them: the effect below passes them on.
   const draw = useEffectEvent((element: HTMLElement) =>
-    drawPriceChart(element, bars, { type, showVolume, showLastPrice, isShaded, onPointBar }),
+    drawPriceChart(element, bars, { type, showVolume, showLastPrice, isShaded, onPointBar, room }),
   );
   useEffect(() => {
     if (!box.current || isEmpty) return;
@@ -50,7 +51,8 @@ function PriceChart({
       chartRef.current = null;
       chart.remove();
     };
-  }, [isEmpty, type, showVolume, showLastPrice, isShaded, onPointBar]);
+    // The room by value: a new object each render must not redraw.
+  }, [isEmpty, type, showVolume, showLastPrice, isShaded, onPointBar, room?.until, room?.step]);
   useEffect(() => {
     if (!isEmpty) chartRef.current?.update(bars);
   }, [bars, isEmpty]);

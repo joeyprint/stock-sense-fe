@@ -1,6 +1,7 @@
 import {
   ColorType,
   createChart,
+  LineSeries,
   TrackingModeExitMode,
   type UTCTimestamp,
 } from 'lightweight-charts';
@@ -25,6 +26,8 @@ export type PriceChartOptions = {
   isShaded?: (time: number) => boolean;
   /** The bar under the mouse or a held finger, null when there is none. A new function redraws the chart: pass a state setter. */
   onPointBar?: (bar: ChartBar | null) => void;
+  /** The time axis runs on to `until`, a slot every `step` seconds, so bars still to come grow from the left (1D in the session). */
+  room?: { until: number; step: number };
 };
 
 export type DrawnChart = {
@@ -45,12 +48,13 @@ const THAI_OFFSET_SECONDS = 25200;
 export function drawPriceChart(
   element: HTMLElement,
   bars: readonly ChartBar[],
-  { type, showVolume, showLastPrice, isShaded, onPointBar }: PriceChartOptions,
+  { type, showVolume, showLastPrice, isShaded, onPointBar, room }: PriceChartOptions,
 ): DrawnChart {
   // Daily bars are stamped 00:00 UTC of their trading date: moving those would be wrong.
   const intraday = bars.some((bar) => bar.time % DAY_SECONDS !== 0);
   // The library only draws UTC, so intraday times are moved to read as Thai time.
-  const time = (bar: ChartBar) => (bar.time + (intraday ? THAI_OFFSET_SECONDS : 0)) as UTCTimestamp;
+  const time = (bar: { time: number }) =>
+    (bar.time + (intraday ? THAI_OFFSET_SECONDS : 0)) as UTCTimestamp;
 
   const chart = createChart(element, {
     autoSize: true,
@@ -80,27 +84,39 @@ export function drawPriceChart(
   });
   const timeScale = chart.timeScale();
 
-  // Back to front: later series are drawn on top.
+  // Back to front: later series are drawn on top. The shade also covers the room, e.g. after-hours still to come.
+  const shade = isShaded && addShade(chart, time, isShaded);
   const series: FillSeries[] = [];
-  if (isShaded) series.push(addShade(chart, time, isShaded));
   if (showVolume) series.push(addVolume(chart, time));
   const addPrice = type === 'candle' ? addCandles : addPriceLine;
   series.push(addPrice(chart, time, { showLastPrice, aboveVolume: showVolume }));
+  // Times with no value: they hold the room on the axis and draw nothing.
+  const roomSeries = room && chart.addSeries(LineSeries, { visible: false });
 
   let drawnBars: readonly ChartBar[] = [];
+  // The bars, then the room after them: zooming and "the whole range" count both.
+  let slots: readonly { time: number }[] = [];
   const update = (newBars: readonly ChartBar[]) => {
     if (newBars === drawnBars) return;
+    const future: { time: number }[] = [];
+    const last = newBars.at(-1)?.time ?? Infinity;
+    for (let slot = last + (room?.step ?? 0); room && slot < room.until; slot += room.step) {
+      future.push({ time: slot });
+    }
     const before = timeScale.getVisibleLogicalRange();
-    const view = before && keepView(before, drawnBars, newBars);
+    const view = before && keepView(before, slots, [...newBars, ...future]);
     drawnBars = newBars;
+    slots = [...newBars, ...future];
+    if (shade) shade(slots);
     series.forEach((fill) => fill(newBars));
+    roomSeries?.setData(future.map((slot) => ({ time: time(slot) })));
     if (view) timeScale.setVisibleLogicalRange(view);
     else timeScale.fitContent();
   };
   update(bars);
 
   timeScale.subscribeSizeChange((width) =>
-    timeScale.applyOptions({ maxBarSpacing: width / Math.min(MIN_VISIBLE_BARS, drawnBars.length) }),
+    timeScale.applyOptions({ maxBarSpacing: width / Math.min(MIN_VISIBLE_BARS, slots.length) }),
   );
   const reset = () => timeScale.fitContent();
   chart.subscribeDblClick(reset);
@@ -131,7 +147,7 @@ export function drawPriceChart(
     update,
     zoom: (scale) => {
       const view = timeScale.getVisibleLogicalRange();
-      if (view) timeScale.setVisibleLogicalRange(zoomView(view, drawnBars.length, scale));
+      if (view) timeScale.setVisibleLogicalRange(zoomView(view, slots.length, scale));
     },
     reset,
     remove: () => {

@@ -25,7 +25,7 @@ import { rangeChange } from '../rangeChange';
 
 /** Everything on a stock's page below the title. */
 export function StockDetails({ symbol }: { symbol: string }) {
-  const [range, setRange] = useState<ChartRange>('1M');
+  const [range, setRange] = useState<ChartRange>('1D');
   // Asked together: the chart does not wait for the header.
   const { data: stock, error, isPending, refetch } = useStock(symbol);
   const candles = useCandles(symbol, range);

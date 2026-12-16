@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { Lottie } from '@/components/ui/Lottie';
 import { PriceChart, type ChartBar } from '@/components/ui/PriceChart';
 import type { Candles, ChartRange } from '@/lib/api/stocks';
-import { isOutsideRegularHours } from '@/lib/marketHours';
+import { afterHoursEnd, isOutsideRegularHours } from '@/lib/marketHours';
 import { cn } from '@/lib/utils';
 import { RANGE_LABELS } from '../chartRanges';
 import { barTime, ChartReadout } from './ChartReadout';
@@ -86,6 +86,13 @@ export function ChartCard({
             onExpand={onExpand}
             controlsHint={isFullScreen ? 'หมุนจอเพื่อดูกว้างขึ้น' : undefined}
             isShaded={candles.range === '1D' ? isOutsideRegularHours : undefined}
+            // 1D runs to the end of after-hours, so the day grows from the left like other apps (Joey, 16 Dec).
+            // shortcut: half days end after-hours at 17:00, so the last 3 hours stay empty; fix when the API sends the day's close.
+            room={
+              candles.range === '1D' && candles.bars.length
+                ? { until: afterHoursEnd(candles.bars[0].time), step: candles.intervalMinutes * 60 }
+                : undefined
+            }
             summary={summary}
             className={cn('h-full transition-opacity lg:h-full', loading && 'opacity-40')}
           />
