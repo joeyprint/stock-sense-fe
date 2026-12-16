@@ -5,16 +5,17 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Segmented } from '@/components/ui/Segmented';
 import { Sheet } from '@/components/ui/Sheet';
-import { toast } from '@/components/ui/Toast';
 import { useCandles } from '@/hooks/queries/useCandles';
 import { useSearchedStock, useStock } from '@/hooks/queries/useStock';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
 import { useFullScreen } from '@/hooks/useFullScreen';
 import { ApiError } from '@/lib/api/client';
 import type { ChartRange } from '@/lib/api/stocks';
+import type { IndicatorId } from '@/lib/indicatorCatalog';
 import { CHART_RANGES, RANGE_LABELS } from '../chartRanges';
 import { ChartCard } from '../components/ChartCard';
 import { FullScreenTitle } from '../components/FullScreenTitle';
+import { IndicatorPicker } from '../components/IndicatorPicker';
 import { CompanyCard } from '../components/CompanyCard';
 import { FactsSkeleton } from '../components/FactsCard';
 import { PERFORMANCE_TITLE, PerformanceCard } from '../components/PerformanceCard';
@@ -32,6 +33,9 @@ export function StockDetails({ symbol }: { symbol: string }) {
   const searchedStock = useSearchedStock(symbol);
   const toggleWatchlist = useToggleWatchlist();
   const fullScreen = useFullScreen();
+  // shortcut: kept in memory and not drawn yet; F7.4–F7.6 draw the lines and remember the choice.
+  const [indicators, setIndicators] = useState<IndicatorId[]>([]);
+  const [isPickingIndicators, setPickingIndicators] = useState(false);
 
   // A failed refresh keeps the stock already on screen.
   if (!stock && !isPending) {
@@ -95,12 +99,21 @@ export function StockDetails({ symbol }: { symbol: string }) {
             <ChartCard {...chart} isFullScreen className="h-auto min-h-0 flex-1" />
           </div>
         </Sheet>
-        {/* Phase 2: works out EMA, RSI and MACD. */}
+        <IndicatorPicker
+          open={isPickingIndicators}
+          picked={indicators}
+          range={range}
+          onApply={(ids) => {
+            setIndicators(ids);
+            setPickingIndicators(false);
+          }}
+          onClose={() => setPickingIndicators(false)}
+        />
         <Button
           variant="outlined"
           size="lg"
           icon={<SlidersHorizontalIcon />}
-          onClick={() => toast('Indicator จะมาเร็วๆ นี้')}
+          onClick={() => setPickingIndicators(true)}
           className="justify-self-end"
         >
           Indicator
