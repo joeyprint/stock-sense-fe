@@ -1,4 +1,5 @@
-import type { ChartBar } from './chartSeries';
+/** A place on the time axis: a bar, or room for one still to come. */
+type Slot = { time: number };
 
 /** The part of the chart on screen, as positions in the list of bars: 0 is the first one. */
 export type ChartView = { from: number; to: number };
@@ -17,8 +18,8 @@ const isAtEnd = (view: ChartView, barCount: number) => Math.round(view.to) >= ba
  */
 export function keepView(
   view: ChartView,
-  oldBars: readonly ChartBar[],
-  newBars: readonly ChartBar[],
+  oldBars: readonly Slot[],
+  newBars: readonly Slot[],
 ): ChartView | null {
   if (isWholeRange(view, oldBars.length)) return null;
   const wasAtEnd = isAtEnd(view, oldBars.length);

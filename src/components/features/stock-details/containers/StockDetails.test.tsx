@@ -32,11 +32,12 @@ it('shows the price, its change, how old it is and the market status', async () 
   get.mockResolvedValue(makeStockDetails('NVDA'));
   renderWithQuery(<StockDetails symbol="NVDA" />);
   expect(screen.getByText('กำลังโหลดข้อมูล NVDA')).toBeInTheDocument();
-  expect(screen.getByText('กำลังโหลดกราฟ 1 เดือน…')).toBeInTheDocument();
+  // Opens on 1D (Joey, 16 Dec).
+  expect(screen.getByText('กำลังโหลดกราฟ 1 วัน…')).toBeInTheDocument();
 
   expect(await screen.findByText('$128.29')).toBeInTheDocument();
   expect(screen.getByText('NASDAQ · NVDA Corporation')).toBeInTheDocument();
-  expect(screen.getByText('ลง 45.44 ดอลลาร์ (26.16 เปอร์เซ็นต์)')).toBeInTheDocument();
+  expect(screen.getByText('ขึ้น 0.76 ดอลลาร์ (0.59 เปอร์เซ็นต์)')).toBeInTheDocument();
   expect(screen.getByText('ราคาเมื่อ 12 ธ.ค. 07:59 น.')).toBeInTheDocument();
   expect(screen.getByText('ตลาดปิด')).toBeInTheDocument();
   expect(screen.queryByText('ล่าช้า 15 นาที')).not.toBeInTheDocument();
@@ -121,13 +122,13 @@ it('changes the period of the chart and of the price change together', async () 
   const user = userEvent.setup();
   get.mockResolvedValue(makeStockDetails('NVDA'));
   renderWithQuery(<StockDetails symbol="NVDA" />);
-  expect(await screen.findByRole('figure', { name: 'NVDA 1 เดือน ลง 26.16%' })).toBeInTheDocument();
-  expect(screen.getByText('แท่งละ 1 วัน')).toBeInTheDocument();
-
-  await user.click(screen.getByRole('radio', { name: '1D' }));
   expect(await screen.findByRole('figure', { name: 'NVDA 1 วัน ขึ้น 0.59%' })).toBeInTheDocument();
-  expect(await screen.findByText('แท่งละ 5 นาที')).toBeInTheDocument();
+  expect(screen.getByText('แท่งละ 5 นาที')).toBeInTheDocument();
   expect(screen.getByText('ก่อนเปิดและหลังปิดตลาด')).toBeInTheDocument();
+
+  await user.click(screen.getByRole('radio', { name: '1M' }));
+  expect(await screen.findByRole('figure', { name: 'NVDA 1 เดือน ลง 26.16%' })).toBeInTheDocument();
+  expect(await screen.findByText('แท่งละ 1 วัน')).toBeInTheDocument();
 
   // Not in the API's changes: worked out from the bars, 100 → 110.
   await user.click(screen.getByRole('radio', { name: '1H' }));
@@ -140,7 +141,7 @@ it('opens the same chart full screen, with today’s price and its own ranges, a
   renderWithQuery(<StockDetails symbol="NVDA" />);
   await user.click(await screen.findByRole('button', { name: 'ดูกราฟเต็มจอ' }));
   const dialog = screen.getByRole('dialog', { name: /^NVDA 128\.29 ขึ้น 0\.59 เปอร์เซ็นต์/ });
-  expect(within(dialog).getByRole('figure', { name: /^NVDA 1 เดือน/ })).toBeInTheDocument();
+  expect(within(dialog).getByRole('figure', { name: /^NVDA 1 วัน/ })).toBeInTheDocument();
   expect(within(dialog).queryByRole('button', { name: 'ดูกราฟเต็มจอ' })).not.toBeInTheDocument();
 
   // Two pickers: one for portrait, one in the header for landscape (CSS picks; jsdom shows both).
@@ -155,7 +156,7 @@ it('keeps the price and the other ranges when one chart fails', async () => {
   get.mockResolvedValue(makeStockDetails('NVDA'));
   getBars.mockRejectedValueOnce(new ApiError(503, 'SERVICE_UNAVAILABLE', 'x'));
   renderWithQuery(<StockDetails symbol="NVDA" />);
-  expect(await screen.findByText(/โหลดกราฟ 1 เดือน ไม่ได้/)).toBeInTheDocument();
+  expect(await screen.findByText(/โหลดกราฟ 1 วัน ไม่ได้/)).toBeInTheDocument();
   expect(await screen.findByText('$128.29')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'ลองใหม่' }));
   expect(await screen.findByRole('figure')).toBeInTheDocument();

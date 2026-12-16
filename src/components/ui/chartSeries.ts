@@ -19,7 +19,7 @@ export type ChartBar = {
 
 /** Puts bars in a series that is already on the chart, replacing the ones before. */
 export type FillSeries = (bars: readonly ChartBar[]) => void;
-type ToChartTime = (bar: ChartBar) => UTCTimestamp;
+type ToChartTime = (bar: { time: number }) => UTCTimestamp;
 
 // The canvas cannot use Tailwind classes, so colours come from the same CSS tokens at runtime.
 export const token = (name: string) =>
@@ -36,7 +36,7 @@ export function addShade(
   chart: IChartApi,
   time: ToChartTime,
   isShaded: (time: number) => boolean,
-): FillSeries {
+): (slots: readonly { time: number }[]) => void {
   const shade = chart.addSeries(AreaSeries, {
     ...quiet,
     priceScaleId: 'shade',
@@ -46,11 +46,11 @@ export function addShade(
   });
   shade.priceScale().applyOptions({ scaleMargins: { top: 0, bottom: 0 } });
   const gray = token('gray-100');
-  return (bars) =>
+  return (slots) =>
     shade.setData(
-      bars.map((bar) => {
-        const color = isShaded(bar.time) ? gray : 'transparent';
-        return { time: time(bar), value: 1, topColor: color, bottomColor: color };
+      slots.map((slot) => {
+        const color = isShaded(slot.time) ? gray : 'transparent';
+        return { time: time(slot), value: 1, topColor: color, bottomColor: color };
       }),
     );
 }

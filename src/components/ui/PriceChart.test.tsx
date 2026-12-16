@@ -162,6 +162,33 @@ it('draws volume columns and shading only when asked', () => {
   ]);
 });
 
+it('keeps room after the bars up to a time, shaded too, so the day grows from the left', () => {
+  const step = 300;
+  const opening = Date.UTC(2026, 11, 11, 14, 30) / 1000;
+  const thai = (time: number) => time + 25200;
+  const isShaded = (time: number) => time >= opening + 2 * step;
+  render(
+    <PriceChart
+      bars={[bar(opening, 10), bar(opening + step, 11)]}
+      isShaded={isShaded}
+      room={{ until: opening + 4 * step, step }}
+      summary="NVDA"
+    />,
+  );
+  // Two empty slots after the last bar: times with no value, in a series of their own.
+  expect(setData).toHaveBeenCalledWith('line-series', [
+    { time: thai(opening + 2 * step) },
+    { time: thai(opening + 3 * step) },
+  ]);
+  // The shade covers the room as well as the bars.
+  expect(setData).toHaveBeenCalledWith(
+    'area-series',
+    [opening, opening + step, opening + 2 * step, opening + 3 * step].map((time) =>
+      expect.objectContaining({ time: thai(time) }),
+    ),
+  );
+});
+
 it('tells which bar is pointed at, and when none is', () => {
   const onPointBar = jest.fn();
   render(<PriceChart bars={RISING} onPointBar={onPointBar} summary="NVDA" />);
