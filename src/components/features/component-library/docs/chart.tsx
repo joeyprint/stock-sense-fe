@@ -2,6 +2,11 @@ import { PriceChart } from '@/components/ui/PriceChart';
 import { ExtendedHoursDemo } from '../components/demos/ExtendedHoursDemo';
 import { PriceChartDemo } from '../components/demos/PriceChartDemo';
 import { sampleBars, sampleOverlays, samplePanels } from '../components/demos/sampleBars';
+
+const PANEL_TITLES = [
+  { label: 'แรง', value: '43.02' },
+  { label: 'ส่วนต่าง', value: '−1.25' },
+];
 import { chartProps, chartSpec } from './chartSpec';
 import type { ComponentDocData } from './types';
 
@@ -80,12 +85,13 @@ export const chartDoc: ComponentDocData = {
     },
     {
       title: 'แผงใต้กราฟ',
-      caption: 'panels · แต่ละแผงสูง ¼ ของกราฟราคา · ใช้วาด RSI, MACD',
+      caption: 'panels · panelTitles · แต่ละแผงสูง ¼ ของกราฟราคา · ใช้วาด RSI, MACD',
       preview: (
         <PriceChart
           bars={YEAR}
           type="candle"
           panels={samplePanels(YEAR)}
+          panelTitles={PANEL_TITLES}
           summary="ตัวอย่าง แผงใต้กราฟ"
           className="h-48 lg:h-48"
         />

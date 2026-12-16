@@ -85,7 +85,7 @@ export const chartProps: ComponentDocData['props'] = [
     type: '{ key, lines, scale?, levels?, levelColor?, band? }[]',
     defaultValue: '[]',
     description:
-      'แผงใต้กราฟ เช่น RSI, MACD · line ที่มี histogram วาดเป็นแท่งสีตามเครื่องหมาย · กราฟควรสูงขึ้นตามจำนวนแผง',
+      'แผงใต้กราฟ เช่น RSI, MACD · line ที่มี histogram วาดเป็นแท่งสีตามเครื่องหมาย · กราฟควรสูงขึ้นตามจำนวนแผง · panelTitles ชื่อและค่าที่มุมซ้ายบนของแผง เปลี่ยนตามแท่งที่ชี้ได้โดยไม่วาดกราฟใหม่',
   },
   {
     name: 'controlsHint',
