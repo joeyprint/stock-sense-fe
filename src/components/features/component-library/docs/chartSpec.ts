@@ -26,6 +26,11 @@ export const chartSpec: ComponentDocData['spec'] = [
     value: 'ลากซ้ายขวา · ดับเบิลคลิก',
     classes: 'handleScroll · subscribeDblClick',
   },
+  {
+    property: 'เส้นทับราคา',
+    value: 'อยู่เหนือแท่ง · แถบระบายอยู่ใต้แท่ง · ค่า null ไม่วาด',
+    classes: 'chartOverlays.ts',
+  },
   { property: 'Library', value: 'Lightweight Charts v5', classes: 'lightweight-charts@5.4.0' },
 ];
 
@@ -56,6 +61,19 @@ export const chartProps: ComponentDocData['props'] = [
     defaultValue: 'false',
     description:
       'ปุ่มซูมออก ซูมเข้า รีเซ็ต ใต้กราฟ พร้อมคำแนะนำวิธีซูมตามอุปกรณ์ (J8) · กินความสูง 48 px · จอเตี้ยเป็นแถวตั้งทางซ้าย',
+  },
+  {
+    name: 'overlays',
+    type: '{ key, points, color, width, dashed?, onVolume? }[]',
+    defaultValue: '[]',
+    description:
+      'เส้นทับราคา เช่น เส้นค่าเฉลี่ย · color เป็นชื่อ token · onVolume วางบนสเกลของ volume · เปลี่ยนได้โดยไม่วาดกราฟใหม่',
+  },
+  {
+    name: 'bands',
+    type: '{ key, upper, lower, color, opacity }[]',
+    defaultValue: '[]',
+    description: 'แถบระบายระหว่างสองเส้น อยู่ใต้แท่ง เช่น Bollinger',
   },
   {
     name: 'controlsHint',

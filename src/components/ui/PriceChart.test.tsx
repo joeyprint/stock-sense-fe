@@ -7,12 +7,15 @@ import { PriceChart } from './PriceChart';
 const setData = jest.fn();
 const applyOptions = jest.fn();
 const applySeriesOptions = jest.fn();
+const attachPrimitive = jest.fn();
 const addSeries = jest.fn((kind: string, options: object) => ({
   setData: (data: unknown[]) => setData(kind, data),
   applyOptions: (options: object) => applySeriesOptions(kind, options),
   priceScale: () => ({ applyOptions }),
+  attachPrimitive,
   options,
 }));
+const removeSeries = jest.fn();
 const remove = jest.fn();
 const fitContent = jest.fn();
 const subscribeCrosshairMove = jest.fn();
@@ -25,6 +28,7 @@ jest.mock(
   () => ({
     createChart: jest.fn(() => ({
       addSeries,
+      removeSeries,
       remove,
       subscribeDblClick: jest.fn(),
       subscribeCrosshairMove,
@@ -42,6 +46,7 @@ jest.mock(
     LineSeries: 'line-series',
     CandlestickSeries: 'candle-series',
     ColorType: { Solid: 'solid' },
+    LineStyle: { Solid: 0, Dashed: 2 },
     TrackingModeExitMode: { OnTouchEnd: 0 },
   }),
   { virtual: true },
@@ -258,4 +263,62 @@ it('keeps the wheel for the page after a tap with a finger', () => {
   pointerDown(box, 'touch');
   fireEvent.wheel(box, { deltaY: 100 });
   expect(jest.mocked(createChart).mock.results[0].value.applyOptions).not.toHaveBeenCalled();
+});
+
+it('draws lines and bands over the price, and changes them without drawing the chart again', () => {
+  const ema = {
+    key: 'ema',
+    points: [
+      { time: DAY, value: null },
+      { time: 2 * DAY, value: 11 },
+    ],
+    color: 'primary-700',
+    width: 2,
+  };
+  const average = {
+    key: 'avg',
+    points: [{ time: 2 * DAY, value: 90 }],
+    color: 'secondary-600',
+    width: 2,
+    dashed: true,
+    onVolume: true,
+  };
+  const band = {
+    key: 'bb',
+    upper: [{ time: 2 * DAY, value: 12 }],
+    lower: [{ time: 2 * DAY, value: 9 }],
+    color: 'info-100',
+    opacity: 0.5,
+  };
+  const { rerender } = render(
+    <PriceChart bars={RISING} overlays={[ema, average]} bands={[band]} summary="NVDA" />,
+  );
+  // After the price line: lines on top of it.
+  expect(addSeries.mock.calls.map(([kind]) => kind)).toEqual([
+    'line-series',
+    'line-series',
+    'line-series',
+    'line-series',
+  ]);
+  expect(addSeries.mock.calls[1][1]).toMatchObject({ lineWidth: 2, lineStyle: 0 });
+  expect(addSeries.mock.calls[2][1]).toMatchObject({ lineStyle: 2, priceScaleId: 'volume' });
+  // No history yet: a time without a value, so nothing is drawn there.
+  expect(setData).toHaveBeenCalledWith('line-series', [
+    { time: DAY },
+    { time: 2 * DAY, value: 11 },
+  ]);
+  // The band's carrier line is hidden; the shading is drawn by the primitive on it.
+  expect(addSeries.mock.calls[3][1]).toMatchObject({ lineVisible: false });
+  expect(attachPrimitive).toHaveBeenCalledTimes(1);
+
+  addSeries.mockClear();
+  rerender(<PriceChart bars={RISING} overlays={[{ ...ema, color: 'error-700' }]} summary="NVDA" />);
+  expect(createChart).toHaveBeenCalledTimes(1);
+  expect(addSeries).not.toHaveBeenCalled();
+  expect(applySeriesOptions).toHaveBeenCalledWith(
+    'line-series',
+    expect.objectContaining({ lineWidth: 2 }),
+  );
+  // The average and the band went.
+  expect(removeSeries).toHaveBeenCalledTimes(2);
 });
