@@ -190,3 +190,14 @@ it('shows what is known about an ETF, which has no company profile', async () =>
   expect(within(fund).getByText('$127.53')).toBeInTheDocument();
   expect(within(fund).queryByText('อุตสาหกรรม')).not.toBeInTheDocument();
 });
+
+it('opens the indicator picker for the range on screen', async () => {
+  get.mockResolvedValue(makeStockDetails('NVDA'));
+  const user = userEvent.setup();
+  renderWithQuery(<StockDetails symbol="NVDA" />);
+  await user.click(await screen.findByRole('button', { name: 'Indicator' }));
+  const dialog = screen.getByRole('dialog', { name: 'เลือก Indicator' });
+  expect(within(dialog).getByText('ช่วง 1D ใช้ได้แค่ VWAP')).toBeInTheDocument();
+  await user.click(within(dialog).getByRole('button', { name: 'ไม่ใช้ Indicator' }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+});
