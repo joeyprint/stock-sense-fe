@@ -57,7 +57,7 @@ it('formatThaiDate keeps the calendar day and the Gregorian year', () => {
 
 it.each([
   { value: 52134567, expected: '52.1M' },
-  { value: 187_000_000, expected: '187.0M' },
+  { value: 187000000, expected: '187.0M' },
   { value: 840, expected: '840' },
 ])('formatVolume($value) gives $expected', ({ value, expected }) => {
   expect(formatVolume(value)).toBe(expected);
