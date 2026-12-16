@@ -1,13 +1,14 @@
 import { PriceChart } from '@/components/ui/PriceChart';
 import { ExtendedHoursDemo } from '../components/demos/ExtendedHoursDemo';
 import { PriceChartDemo } from '../components/demos/PriceChartDemo';
-import { sampleBars } from '../components/demos/sampleBars';
+import { sampleBars, sampleOverlays } from '../components/demos/sampleBars';
 import { chartProps, chartSpec } from './chartSpec';
 import type { ComponentDocData } from './types';
 
 const TILE_CHART = 'h-28 lg:h-28';
+const YEAR = sampleBars('1Y');
 
-// Content of Hi-fi "Docs · Chart". Hi-fi has no States section; indicators are Phase 2.
+// Content of Hi-fi "Docs · Chart". Hi-fi has no States section; indicator styles are J8 · สเปก.
 export const chartDoc: ComponentDocData = {
   name: 'Chart',
   summary: 'กราฟราคาหุ้นพร้อมเลือกช่วงเวลา ใช้ TradingView Lightweight Charts v5 และใช้สีจาก token',
@@ -63,6 +64,19 @@ export const chartDoc: ComponentDocData = {
       title: 'นอกเวลาตลาด',
       caption: 'isShaded · พื้นเทาคือก่อนเปิดและหลังปิด',
       preview: <ExtendedHoursDemo className={TILE_CHART} />,
+    },
+    {
+      title: 'เส้นทับราคา',
+      caption: 'overlays · bands · ใช้วาด Indicator',
+      preview: (
+        <PriceChart
+          bars={YEAR}
+          type="candle"
+          {...sampleOverlays(YEAR)}
+          summary="ตัวอย่าง เส้นทับราคา"
+          className={TILE_CHART}
+        />
+      ),
     },
     {
       title: 'ปุ่มซูม',

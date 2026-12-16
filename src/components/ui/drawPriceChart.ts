@@ -14,6 +14,7 @@ import {
   type ChartBar,
   type FillSeries,
 } from './chartSeries';
+import { addOverlays, type ChartBand, type ChartOverlayLine } from './chartOverlays';
 import { keepView, MIN_VISIBLE_BARS, zoomView } from './chartView';
 
 export type PriceChartOptions = {
@@ -33,6 +34,8 @@ export type PriceChartOptions = {
 export type DrawnChart = {
   /** Puts newer bars in the chart already on screen. */
   update: (bars: readonly ChartBar[]) => void;
+  /** Lines and bands over the price, without drawing the chart again. */
+  setOverlays: (lines: readonly ChartOverlayLine[], bands: readonly ChartBand[]) => void;
   /** Shows `scale` times as many bars: 0.5 is twice as close. */
   zoom: (scale: number) => void;
   /** Back to the whole range. */
@@ -90,6 +93,8 @@ export function drawPriceChart(
   if (showVolume) series.push(addVolume(chart, time));
   const addPrice = type === 'candle' ? addCandles : addPriceLine;
   series.push(addPrice(chart, time, { showLastPrice, aboveVolume: showVolume }));
+  // After the price: lines sit on top of the bars, bands draw themselves underneath.
+  const setOverlays = addOverlays(chart, time);
   // Times with no value: they hold the room on the axis and draw nothing.
   const roomSeries = room && chart.addSeries(LineSeries, { visible: false });
 
@@ -145,6 +150,7 @@ export function drawPriceChart(
 
   return {
     update,
+    setOverlays,
     zoom: (scale) => {
       const view = timeScale.getVisibleLogicalRange();
       if (view) timeScale.setVisibleLogicalRange(zoomView(view, slots.length, scale));

@@ -3,12 +3,17 @@
 import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { ChartControls } from './ChartControls';
+import type { ChartBand, ChartOverlayLine } from './chartOverlays';
 import type { ChartBar } from './chartSeries';
 import { drawPriceChart, type DrawnChart, type PriceChartOptions } from './drawPriceChart';
 
 type PriceChartProps = PriceChartOptions & {
   /** New bars update the chart in place. Give it a new `key` for another stock or range. */
   bars: readonly ChartBar[];
+  /** Lines over the price (or the volume), e.g. averages. Change them freely: the chart is not drawn again. */
+  overlays?: readonly ChartOverlayLine[];
+  /** Shading between two lines, behind the bars. */
+  bands?: readonly ChartBand[];
   /** Zoom buttons, 48px of the height. Fingers, wheel and trackpad work without them. */
   showControls?: boolean;
   /** Opens a full-screen view. Adds its button to the controls on phones and tablets. */
@@ -20,9 +25,15 @@ type PriceChartProps = PriceChartOptions & {
   className?: string;
 };
 
+// Stable empties, so no overlays never re-sets them.
+const NONE: readonly ChartOverlayLine[] = [];
+const NO_BANDS: readonly ChartBand[] = [];
+
 /** Price chart (Hi-fi "Docs · Chart") on Lightweight Charts v5. Line colour follows the range's direction. */
 function PriceChart({
   bars,
+  overlays = NONE,
+  bands = NO_BANDS,
   type = 'line',
   showVolume = false,
   showLastPrice = false,
@@ -56,6 +67,21 @@ function PriceChart({
   useEffect(() => {
     if (!isEmpty) chartRef.current?.update(bars);
   }, [bars, isEmpty]);
+  // After the effect above, also when the chart is drawn again (type, volume...).
+  useEffect(() => {
+    if (!isEmpty) chartRef.current?.setOverlays(overlays, bands);
+  }, [
+    overlays,
+    bands,
+    isEmpty,
+    type,
+    showVolume,
+    showLastPrice,
+    isShaded,
+    onPointBar,
+    room?.until,
+    room?.step,
+  ]);
 
   return (
     // contain: the canvas has a fixed width, which would stop the page from getting narrower when a phone turns.
@@ -90,4 +116,4 @@ function PriceChart({
   );
 }
 
-export { PriceChart, type ChartBar, type PriceChartProps };
+export { PriceChart, type ChartBand, type ChartBar, type ChartOverlayLine, type PriceChartProps };

@@ -1,4 +1,4 @@
-import type { ChartBar } from '@/components/ui/PriceChart';
+import type { ChartBand, ChartBar, ChartOverlayLine } from '@/components/ui/PriceChart';
 
 export const CHART_RANGES = ['1H', '1D', '1M', '6M', '1Y', 'YTD'] as const;
 export type ChartRange = (typeof CHART_RANGES)[number];
@@ -42,3 +42,42 @@ export function sampleBars(range: ChartRange, trend = 1, seed = 7): ChartBar[] {
 }
 
 const round = (value: number) => Math.round(value * 100) / 100;
+
+/** Averages and a ±2 deviation band over sample bars, to show `overlays` and `bands` (not real indicators). */
+export function sampleOverlays(bars: readonly ChartBar[]) {
+  const average = (period: number, index: number) => {
+    if (index < period - 1) return null;
+    const closes = bars.slice(index - period + 1, index + 1).map((bar) => bar.close);
+    return closes.reduce((sum, close) => sum + close, 0) / period;
+  };
+  const deviation = (index: number) => {
+    const mean = average(20, index);
+    if (mean === null) return null;
+    const closes = bars.slice(index - 19, index + 1).map((bar) => bar.close);
+    return Math.sqrt(closes.reduce((sum, close) => sum + (close - mean) ** 2, 0) / 20);
+  };
+  const line = (offset: (index: number) => number | null) =>
+    bars.map((bar, index) => ({ time: bar.time, value: offset(index) }));
+  const shifted = (sign: number) =>
+    line((index) => {
+      const mean = average(20, index);
+      const spread = deviation(index);
+      return mean === null || spread === null ? null : mean + sign * 2 * spread;
+    });
+  const overlays: ChartOverlayLine[] = [
+    { key: 'upper', points: shifted(1), color: 'info-600', width: 1.5 },
+    { key: 'lower', points: shifted(-1), color: 'info-600', width: 1.5 },
+    { key: 'slow', points: line((index) => average(50, index)), color: 'primary-700', width: 2 },
+    {
+      key: 'fast',
+      points: line((index) => average(20, index)),
+      color: 'secondary-600',
+      width: 2,
+      dashed: true,
+    },
+  ];
+  const bands: ChartBand[] = [
+    { key: 'band', upper: shifted(1), lower: shifted(-1), color: 'info-100', opacity: 0.55 },
+  ];
+  return { overlays, bands };
+}
