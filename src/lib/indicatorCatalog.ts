@@ -169,8 +169,8 @@ export const INDICATORS: IndicatorInfo[] = [
     legend: 'VWAP',
     group: 'volume',
     placement: 'overlay',
-    // J8 · สเปก says 1H / 1D; the API has it on 1D only for now (1H answers 400).
-    ranges: ['1D'],
+    // shortcut: the API answers 400 for 1H until the BE adds it (after B13, Joey 16 Dec), so no line shows there yet.
+    ranges: ['1H', '1D'],
     lines: { vwap: { color: 'secondary-700', width: 2, dash: [5, 3] } },
   },
 ];

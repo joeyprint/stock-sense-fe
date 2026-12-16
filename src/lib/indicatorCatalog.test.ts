@@ -46,11 +46,11 @@ it('asks only for what the range offers, in catalog order', () => {
   const picked: IndicatorId[] = ['rsi14', 'vwap', 'ema50'];
   expect(shownIndicators(picked, '1Y')).toEqual(['ema50', 'rsi14']);
   expect(shownIndicators(picked, '1D')).toEqual(['vwap']);
-  expect(shownIndicators(picked, '1H')).toEqual([]);
+  expect(shownIndicators(picked, '1H')).toEqual(['vwap']);
 });
 
 it.each([
-  { name: 'nothing on 1H', id: 'ema20', picked: [], range: '1H', reason: 'ช่วง 1H ยังไม่มี Indicator' },
+  { name: 'only VWAP on 1H', id: 'ema20', picked: [], range: '1H', reason: 'ช่วง 1H ใช้ได้แค่ VWAP' },
   { name: 'only VWAP on 1D', id: 'rsi14', picked: [], range: '1D', reason: 'ช่วง 1D ใช้ได้แค่ VWAP' },
   {
     name: 'no VWAP on daily ranges',
