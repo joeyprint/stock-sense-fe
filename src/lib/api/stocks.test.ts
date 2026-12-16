@@ -1,6 +1,6 @@
-import { makeCandles, makeStockDetails } from '@/test/stocks';
+import { makeCandles, makeIndicators, makeStockDetails } from '@/test/stocks';
 import { apiFetch } from './client';
-import { getCandles, getStock, searchStocks } from './stocks';
+import { getCandles, getIndicators, getStock, searchStocks } from './stocks';
 
 jest.mock('./client', () => ({ apiFetch: jest.fn() }));
 
@@ -29,4 +29,17 @@ it('getCandles asks for one range of one ticker', async () => {
   const { signal } = new AbortController();
   await expect(getCandles('NVDA', 'YTD', signal)).resolves.toBe(candles);
   expect(apiFetch).toHaveBeenCalledWith('/stocks/NVDA/candles?range=YTD', { signal });
+});
+
+it('getIndicators asks for the ids in order, comma-separated', async () => {
+  const indicators = makeIndicators('1Y', ['ema20', 'rsi14']);
+  jest.mocked(apiFetch).mockResolvedValue(indicators);
+  const { signal } = new AbortController();
+  await expect(getIndicators('BRK.B', '1Y', ['ema20', 'rsi14'], signal)).resolves.toBe(indicators);
+  expect(apiFetch).toHaveBeenCalledWith(
+    '/stocks/BRK.B/indicators?range=1Y&indicators=ema20%2Crsi14',
+    {
+      signal,
+    },
+  );
 });

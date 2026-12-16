@@ -1,6 +1,8 @@
 import type {
   Candles,
   ChartRange,
+  IndicatorRange,
+  Indicators,
   StockDetails,
   StockSearchItem,
   StockSearchPage,
@@ -81,6 +83,24 @@ export function makeCandles(range: ChartRange, overrides: Partial<Candles> = {})
     ...overrides,
   };
   return candles;
+}
+
+/** One line per id, at the times of makeCandles. */
+export function makeIndicators(range: IndicatorRange, ids: string[]): Indicators {
+  const { intervalMinutes, bars, source } = makeCandles(range);
+  return {
+    symbol: 'NVDA',
+    range,
+    intervalMinutes: intervalMinutes as Indicators['intervalMinutes'],
+    indicators: ids.map((id) => ({
+      id,
+      placement: 'overlay',
+      levels: [],
+      zone: null,
+      lines: [{ name: id, points: bars.map(({ time }, i) => ({ time, value: i ? 101 : null })) }],
+    })),
+    source,
+  };
 }
 
 /** Up 0.59% today. */

@@ -205,7 +205,7 @@ export interface paths {
      * @description Profile from Finnhub (reused 7 days; `null` when Finnhub has none, e.g. ETFs), latest price from the newest
      *     Alpaca SIP 1-minute bar at least 15 minutes old in any session (pre-market, regular, after-hours, overnight),
      *     % change per range from stored daily closes, and the Alpaca market clock. Price and clock are reused 60 s.
-     *     The first call for a symbol stores 2 years of daily bars, so it can take a second or two.
+     *     The first call for a symbol stores 5 years of daily bars, so it can take a second or two.
      *     A provider failure never fails the call: stored data is served and `source.delayed` is true.
      */
     get: {
@@ -501,6 +501,191 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/stocks/{symbol}/indicators": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Indicator lines for one chart range
+     * @description Every line has exactly one point for each bar of `GET /api/v1/stocks/{symbol}/candles` with the same range, at the same `time`,
+     *     so it can be drawn on top of the candles. The latest value is the last point. `source` and the Alpaca fallback are those of the candles route.
+     *     Daily ranges are computed from all stored daily bars (up to 5 years), so a short range still shows long averages; `value` is null
+     *     while the history is too short (a young listing). `1D` has only `vwap`, from that day's 5-minute bars starting at 04:00 New York.
+     *     Formulas and defaults are TradingView's.
+     */
+    get: {
+      parameters: {
+        query: {
+          /** @description Chart range, exact case. `1H` has no indicators */
+          range: "1D" | "1M" | "6M" | "1Y" | "YTD";
+          /**
+           * @description Comma-separated indicator ids, each once, answered in this order.
+           *     `1M`, `6M`, `1Y`, `YTD`: `ema20`, `ema50`, `ema200`, `supertrend` (10, 3), `bb20` (20, 2) drawn on the price;
+           *     `rsi14`, `macd` (12, 26, 9), `adx14`, `atr14`, `volumeAvg20` in a panel below. `1D`: `vwap` only.
+           */
+          indicators: string;
+        };
+        header?: never;
+        path: {
+          /** @description Ticker, any case; 1-10 characters of A-Z or `.` */
+          symbol: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description The requested indicators */
+        200: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "data": {
+             *         "symbol": "NVDA",
+             *         "range": "1Y",
+             *         "intervalMinutes": 1440,
+             *         "indicators": [
+             *           {
+             *             "id": "ema20",
+             *             "placement": "overlay",
+             *             "levels": [],
+             *             "zone": null,
+             *             "lines": [
+             *               {
+             *                 "name": "ema",
+             *                 "points": [
+             *                   {
+             *                     "time": 1796860800,
+             *                     "value": 148.02
+             *                   },
+             *                   {
+             *                     "time": 1796947200,
+             *                     "value": 148.17
+             *                   }
+             *                 ]
+             *               }
+             *             ]
+             *           },
+             *           {
+             *             "id": "rsi14",
+             *             "placement": "panel",
+             *             "levels": [
+             *               30,
+             *               70
+             *             ],
+             *             "zone": "NEUTRAL",
+             *             "lines": [
+             *               {
+             *                 "name": "rsi",
+             *                 "points": [
+             *                   {
+             *                     "time": 1796860800,
+             *                     "value": 31.9
+             *                   },
+             *                   {
+             *                     "time": 1796947200,
+             *                     "value": 32.6
+             *                   }
+             *                 ]
+             *               }
+             *             ]
+             *           }
+             *         ],
+             *         "source": {
+             *           "provider": "alpaca",
+             *           "asOfTime": "2026-12-11T00:00:00Z",
+             *           "delayed": false
+             *         }
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["IndicatorsEnvelope"];
+          };
+        };
+        /** @description Missing or unknown range, missing indicators, an unknown or repeated id, an id the range does not offer, or a malformed symbol; every bad field is listed and the message names what is available */
+        400: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "error": {
+             *         "code": "INVALID_PARAMETER",
+             *         "message": "vwap is not available on range 1Y (1D: vwap; 1M, 6M, 1Y, YTD: ema20, ema50, ema200, supertrend, bb20, rsi14, macd, adx14, atr14, volumeAvg20)",
+             *         "details": [
+             *           {
+             *             "field": "indicators",
+             *             "reason": "OUT_OF_RANGE"
+             *           }
+             *         ],
+             *         "requestId": "3f0c9a52-6b1d-4c8e-9a41-2f8e5c7d1b90",
+             *         "timestamp": "2026-12-15T06:00:00Z"
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["Error"];
+          };
+        };
+        401: components["responses"]["Unauthorized"];
+        /** @description No active symbol with that ticker */
+        404: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "error": {
+             *         "code": "RESOURCE_NOT_FOUND",
+             *         "message": "no active symbol ZZZZ",
+             *         "requestId": "3f0c9a52-6b1d-4c8e-9a41-2f8e5c7d1b90",
+             *         "timestamp": "2026-12-15T06:00:00Z"
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["Error"];
+          };
+        };
+        500: components["responses"]["InternalError"];
+        /** @description Alpaca failed for `1D` and no earlier result is cached */
+        503: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "error": {
+             *         "code": "SERVICE_UNAVAILABLE",
+             *         "message": "price data is unavailable right now; try again in a minute",
+             *         "requestId": "3f0c9a52-6b1d-4c8e-9a41-2f8e5c7d1b90",
+             *         "timestamp": "2026-12-15T06:00:00Z"
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["Error"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/watchlist": {
     parameters: {
       query?: never;
@@ -642,7 +827,7 @@ export interface paths {
     /**
      * Add a stock at the end
      * @description Adding a stock that is already listed answers 200 with the existing item and changes nothing.
-     *     A stock with no stored daily bars gets 2 years of SIP daily bars before the answer (about half a second);
+     *     A stock with no stored daily bars gets 5 years of SIP daily bars before the answer (about a second);
      *     if Alpaca fails the stock is still added and the next `update-daily-bars` run fills them in.
      *     The answer carries the stock's `quote` (null while it has no price data). At most 50 stocks.
      */
@@ -1105,6 +1290,53 @@ export interface components {
           close: number;
           /** Format: int64 */
           volume: number;
+        }[];
+        source: components["schemas"]["Source"];
+      };
+    };
+    IndicatorsEnvelope: {
+      data?: {
+        /** @example NVDA */
+        symbol: string;
+        /** @enum {string} */
+        range: "1D" | "1M" | "6M" | "1Y" | "YTD";
+        /**
+         * @description Minutes per bar: 5 for 1D, 1440 for one trading day (1M-YTD)
+         * @enum {integer}
+         */
+        intervalMinutes: 5 | 1440;
+        /** @description In the order asked */
+        indicators: {
+          /** @example rsi14 */
+          id: string;
+          /**
+           * @description overlay: drawn on the price; panel: drawn in its own panel below
+           * @enum {string}
+           */
+          placement: "overlay" | "panel";
+          /** @description Fixed horizontal lines of a panel: rsi14 30 and 70, macd 0, adx14 25; empty for the rest */
+          levels: number[];
+          /**
+           * @description Where the latest value sits. rsi14: OVERSOLD below 30, OVERBOUGHT above 70, else NEUTRAL. adx14: WEAK below 25, else STRONG. Null for other indicators or when the latest value is null
+           * @enum {string|null}
+           */
+          zone:
+            "OVERSOLD" | "NEUTRAL" | "OVERBOUGHT" | "WEAK" | "STRONG" | null;
+          /** @description ema20/50/200: ema. supertrend: up, down (at each time at most one has a value). bb20: upper, middle, lower. vwap: vwap. rsi14: rsi. macd: macd, signal, histogram. adx14: adx. atr14: atr. volumeAvg20: average */
+          lines: {
+            /** @example rsi */
+            name: string;
+            /** @description One per candle of the same range, same times, oldest first */
+            points: {
+              /**
+               * Format: int64
+               * @description UNIX seconds, equal to the candle's time
+               */
+              time: number;
+              /** @description Null while the history is too short */
+              value: number | null;
+            }[];
+          }[];
         }[];
         source: components["schemas"]["Source"];
       };
