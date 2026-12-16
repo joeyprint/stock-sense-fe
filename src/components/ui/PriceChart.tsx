@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { ChartControls } from './ChartControls';
-import type { ChartBand, ChartOverlayLine } from './chartOverlays';
+import type { ChartBand, ChartOverlayLine, ChartPanel } from './chartOverlays';
 import type { ChartBar } from './chartSeries';
 import { drawPriceChart, type DrawnChart, type PriceChartOptions } from './drawPriceChart';
 
@@ -14,6 +14,8 @@ type PriceChartProps = PriceChartOptions & {
   overlays?: readonly ChartOverlayLine[];
   /** Shading between two lines, behind the bars. */
   bands?: readonly ChartBand[];
+  /** Small charts under the price (RSI, MACD...). Each takes a quarter of the price's height: make the chart taller. */
+  panels?: readonly ChartPanel[];
   /** Zoom buttons, 48px of the height. Fingers, wheel and trackpad work without them. */
   showControls?: boolean;
   /** Opens a full-screen view. Adds its button to the controls on phones and tablets. */
@@ -28,12 +30,14 @@ type PriceChartProps = PriceChartOptions & {
 // Stable empties, so no overlays never re-sets them.
 const NONE: readonly ChartOverlayLine[] = [];
 const NO_BANDS: readonly ChartBand[] = [];
+const NO_PANELS: readonly ChartPanel[] = [];
 
 /** Price chart (Hi-fi "Docs · Chart") on Lightweight Charts v5. Line colour follows the range's direction. */
 function PriceChart({
   bars,
   overlays = NONE,
   bands = NO_BANDS,
+  panels = NO_PANELS,
   type = 'line',
   showVolume = false,
   showLastPrice = false,
@@ -69,10 +73,13 @@ function PriceChart({
   }, [bars, isEmpty]);
   // After the effect above, also when the chart is drawn again (type, volume...).
   useEffect(() => {
-    if (!isEmpty) chartRef.current?.setOverlays(overlays, bands);
+    if (isEmpty) return;
+    chartRef.current?.setOverlays(overlays, bands);
+    chartRef.current?.setPanels(panels);
   }, [
     overlays,
     bands,
+    panels,
     isEmpty,
     type,
     showVolume,
@@ -116,4 +123,11 @@ function PriceChart({
   );
 }
 
-export { PriceChart, type ChartBand, type ChartBar, type ChartOverlayLine, type PriceChartProps };
+export {
+  PriceChart,
+  type ChartBand,
+  type ChartBar,
+  type ChartOverlayLine,
+  type ChartPanel,
+  type PriceChartProps,
+};

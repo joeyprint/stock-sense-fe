@@ -31,6 +31,11 @@ export const chartSpec: ComponentDocData['spec'] = [
     value: 'อยู่เหนือแท่ง · แถบระบายอยู่ใต้แท่ง · ค่า null ไม่วาด',
     classes: 'chartOverlays.ts',
   },
+  {
+    property: 'แผงใต้กราฟ',
+    value: 'แผงละ ¼ ของกราฟราคา · เส้นระดับประ gray-500 · ซูมพร้อมกราฟ · ลากเส้นแบ่งไม่ได้',
+    classes: 'pane · setStretchFactor(3)',
+  },
   { property: 'Library', value: 'Lightweight Charts v5', classes: 'lightweight-charts@5.4.0' },
 ];
 
@@ -74,6 +79,13 @@ export const chartProps: ComponentDocData['props'] = [
     type: '{ key, upper, lower, color, opacity }[]',
     defaultValue: '[]',
     description: 'แถบระบายระหว่างสองเส้น อยู่ใต้แท่ง เช่น Bollinger',
+  },
+  {
+    name: 'panels',
+    type: '{ key, lines, scale?, levels?, levelColor?, band? }[]',
+    defaultValue: '[]',
+    description:
+      'แผงใต้กราฟ เช่น RSI, MACD · line ที่มี histogram วาดเป็นแท่งสีตามเครื่องหมาย · กราฟควรสูงขึ้นตามจำนวนแผง',
   },
   {
     name: 'controlsHint',

@@ -8,14 +8,26 @@ const setData = jest.fn();
 const applyOptions = jest.fn();
 const applySeriesOptions = jest.fn();
 const attachPrimitive = jest.fn();
-const addSeries = jest.fn((kind: string, options: object) => ({
-  setData: (data: unknown[]) => setData(kind, data),
-  applyOptions: (options: object) => applySeriesOptions(kind, options),
-  priceScale: () => ({ applyOptions }),
-  attachPrimitive,
-  options,
-}));
+const createPriceLine = jest.fn();
+// Panes the chart has: the price, plus one per pane index a series asked for, less the removed ones.
+let paneCount = 1;
+const addSeries = jest.fn((kind: string, options: object, pane = 0) => {
+  paneCount = Math.max(paneCount, pane + 1);
+  return {
+    setData: (data: unknown[]) => setData(kind, data),
+    applyOptions: (options: object) => applySeriesOptions(kind, options),
+    priceScale: () => ({ applyOptions }),
+    attachPrimitive,
+    createPriceLine,
+    options,
+  };
+});
 const removeSeries = jest.fn();
+const removePane = jest.fn((index: number) => {
+  paneCount = Math.min(paneCount, index);
+});
+const setStretchFactor = jest.fn();
+const panes = () => Array.from({ length: paneCount }, () => ({ setStretchFactor }));
 const remove = jest.fn();
 const fitContent = jest.fn();
 const subscribeCrosshairMove = jest.fn();
@@ -26,21 +38,26 @@ let visibleRange: { from: number; to: number } | null;
 jest.mock(
   'lightweight-charts',
   () => ({
-    createChart: jest.fn(() => ({
-      addSeries,
-      removeSeries,
-      remove,
-      subscribeDblClick: jest.fn(),
-      subscribeCrosshairMove,
-      applyOptions: jest.fn(),
-      timeScale: () => ({
-        fitContent,
-        setVisibleLogicalRange,
+    createChart: jest.fn(() => {
+      paneCount = 1;
+      return {
+        addSeries,
+        removeSeries,
+        removePane,
+        panes,
+        remove,
+        subscribeDblClick: jest.fn(),
+        subscribeCrosshairMove,
         applyOptions: jest.fn(),
-        subscribeSizeChange: jest.fn(),
-        getVisibleLogicalRange: () => visibleRange,
-      }),
-    })),
+        timeScale: () => ({
+          fitContent,
+          setVisibleLogicalRange,
+          applyOptions: jest.fn(),
+          subscribeSizeChange: jest.fn(),
+          getVisibleLogicalRange: () => visibleRange,
+        }),
+      };
+    }),
     AreaSeries: 'area-series',
     HistogramSeries: 'histogram-series',
     LineSeries: 'line-series',
@@ -321,4 +338,67 @@ it('draws lines and bands over the price, and changes them without drawing the c
   );
   // The average and the band went.
   expect(removeSeries).toHaveBeenCalledTimes(2);
+});
+
+it('draws panels under the price, each in its own pane, and rebuilds them only for a new set', () => {
+  const points = [
+    { time: DAY, value: -1 },
+    { time: 2 * DAY, value: 2 },
+  ];
+  const rsi = {
+    key: 'rsi',
+    lines: [{ key: 'rsi', points, color: 'primary-700', width: 2 }],
+    scale: { min: 0, max: 100 },
+    levels: [30, 70],
+    band: { from: 30, to: 70, color: 'primary-50' },
+  };
+  const macd = {
+    key: 'macd',
+    lines: [
+      {
+        key: 'histogram',
+        points,
+        color: 'success-300',
+        width: 1,
+        histogram: { up: 'success-300', down: 'error-300' },
+      },
+    ],
+  };
+  const { rerender } = render(<PriceChart bars={RISING} panels={[rsi, macd]} summary="NVDA" />);
+  // Pane 0 is the price; panels go below in order.
+  expect(addSeries.mock.calls.slice(1).map(([kind, , pane]) => [kind, pane])).toEqual([
+    ['line-series', 1],
+    ['histogram-series', 2],
+  ]);
+  const rsiScale = (
+    addSeries.mock.calls[1][1] as { autoscaleInfoProvider: () => unknown }
+  ).autoscaleInfoProvider();
+  expect(rsiScale).toEqual({ priceRange: { minValue: 0, maxValue: 100 } });
+  expect(createPriceLine.mock.calls.map(([line]) => line.price)).toEqual([30, 70]);
+  expect(attachPrimitive).toHaveBeenCalledTimes(1);
+  expect(setStretchFactor).toHaveBeenCalledWith(3);
+  // Columns coloured by sign: no colour in jsdom, but each value gets one.
+  expect(setData).toHaveBeenCalledWith('histogram-series', [
+    expect.objectContaining({ value: -1, color: expect.any(String) }),
+    expect.objectContaining({ value: 2, color: expect.any(String) }),
+  ]);
+
+  // New values only: same series.
+  addSeries.mockClear();
+  rerender(
+    <PriceChart
+      bars={RISING}
+      panels={[{ ...rsi, lines: [{ ...rsi.lines[0], points: [] }] }, macd]}
+      summary="NVDA"
+    />,
+  );
+  expect(addSeries).not.toHaveBeenCalled();
+  expect(removePane).not.toHaveBeenCalled();
+
+  // A panel less: rebuilt.
+  rerender(<PriceChart bars={RISING} panels={[macd]} summary="NVDA" />);
+  expect(removePane).toHaveBeenCalled();
+  expect(addSeries.mock.calls.map(([kind, , pane]) => [kind, pane])).toEqual([
+    ['histogram-series', 1],
+  ]);
 });

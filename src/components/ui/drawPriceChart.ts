@@ -14,7 +14,13 @@ import {
   type ChartBar,
   type FillSeries,
 } from './chartSeries';
-import { addOverlays, type ChartBand, type ChartOverlayLine } from './chartOverlays';
+import {
+  addOverlays,
+  addPanels,
+  type ChartBand,
+  type ChartOverlayLine,
+  type ChartPanel,
+} from './chartOverlays';
 import { keepView, MIN_VISIBLE_BARS, zoomView } from './chartView';
 
 export type PriceChartOptions = {
@@ -36,6 +42,8 @@ export type DrawnChart = {
   update: (bars: readonly ChartBar[]) => void;
   /** Lines and bands over the price, without drawing the chart again. */
   setOverlays: (lines: readonly ChartOverlayLine[], bands: readonly ChartBand[]) => void;
+  /** Panels under the price, without drawing the chart again. */
+  setPanels: (panels: readonly ChartPanel[]) => void;
   /** Shows `scale` times as many bars: 0.5 is twice as close. */
   zoom: (scale: number) => void;
   /** Back to the whole range. */
@@ -65,6 +73,8 @@ export function drawPriceChart(
       background: { type: ColorType.Solid, color: 'transparent' },
       textColor: token('gray-700'),
       fontFamily: getComputedStyle(element).fontFamily,
+      // Panel heights are fixed: dragging the line between them would fight a finger moving the chart.
+      panes: { enableResize: false, separatorColor: token('gray-200') },
     },
     // Gregorian years, like the exchange: plain th-TH would show 2569.
     localization: { locale: 'th-TH-u-ca-gregory' },
@@ -95,6 +105,7 @@ export function drawPriceChart(
   series.push(addPrice(chart, time, { showLastPrice, aboveVolume: showVolume }));
   // After the price: lines sit on top of the bars, bands draw themselves underneath.
   const setOverlays = addOverlays(chart, time);
+  const setPanels = addPanels(chart, time);
   // Times with no value: they hold the room on the axis and draw nothing.
   const roomSeries = room && chart.addSeries(LineSeries, { visible: false });
 
@@ -151,6 +162,7 @@ export function drawPriceChart(
   return {
     update,
     setOverlays,
+    setPanels,
     zoom: (scale) => {
       const view = timeScale.getVisibleLogicalRange();
       if (view) timeScale.setVisibleLogicalRange(zoomView(view, slots.length, scale));
