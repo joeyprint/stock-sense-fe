@@ -265,10 +265,8 @@ export function addPanels(chart: IChartApi, time: ToChartTime) {
             color: token(panel.levelColor ?? 'gray-500'),
             lineWidth: 1,
             lineStyle: LineStyle.Dashed,
-            // A plain number on the axis, like J8: white is the card behind the chart (transparent draws black).
-            axisLabelVisible: true,
-            axisLabelColor: 'white',
-            axisLabelTextColor: token('gray-700'),
+            // shortcut: no number of its own: in a 72 px panel it covered the axis's numbers. J8 shows only the levels; that needs our own axis.
+            axisLabelVisible: false,
             title: '',
           });
         }

@@ -6,8 +6,12 @@ import { PriceChart, type ChartBar } from '@/components/ui/PriceChart';
 import type { Candles, ChartRange } from '@/lib/api/stocks';
 import { afterHoursEnd, isOutsideRegularHours } from '@/lib/marketHours';
 import { cn } from '@/lib/utils';
+import type { IndicatorLayers } from '../indicatorLayers';
 import { RANGE_LABELS } from '../chartRanges';
 import { barTime, ChartReadout } from './ChartReadout';
+
+// Literal classes so Tailwind sees them: 0, 1 or 2 panels (the catalog allows 2).
+const HEIGHTS = ['h-67 lg:h-87', 'h-85 lg:h-112', 'h-103 lg:h-137'];
 
 const INTERVAL_LABELS = { 1: 'แท่งละ 1 นาที', 5: 'แท่งละ 5 นาที', 1440: 'แท่งละ 1 วัน' };
 
@@ -20,6 +24,8 @@ type ChartCardProps = {
   summary: string;
   onRetry: () => void;
   onExpand?: () => void;
+  /** Lines over the price and panels under it, of the same range as `candles`. */
+  indicators?: IndicatorLayers;
   /** Fills its parent, without the card around it. For the full-screen view. */
   isFullScreen?: boolean;
   className?: string;
@@ -33,6 +39,7 @@ export function ChartCard({
   summary,
   onRetry,
   onExpand,
+  indicators,
   isFullScreen = false,
   className,
 }: ChartCardProps) {
@@ -67,10 +74,11 @@ export function ChartCard({
       </div>
       {/* Keeps its space while loading, so the chart does not jump. */}
       <div className="mt-1 min-h-10 md:min-h-5">{shownBar && <ChartReadout bar={shownBar} />}</div>
-      {/* Chart 220 / 300, plus 48 for the zoom buttons. */}
+      {/* Chart 220 / 300, plus 48 for the zoom buttons, plus a panel's 72 / 100 each (J8). */}
       <div
         className={cn(
-          'relative mt-2 h-67 lg:h-87',
+          'relative mt-2',
+          HEIGHTS[indicators?.panels.length ?? 0],
           isFullScreen && 'h-auto min-h-0 flex-1 lg:h-auto',
         )}
       >
@@ -82,6 +90,7 @@ export function ChartCard({
             showVolume
             showLastPrice
             showControls
+            {...indicators}
             onPointBar={setPointedBar}
             onExpand={onExpand}
             controlsHint={isFullScreen ? 'หมุนจอเพื่อดูกว้างขึ้น' : undefined}
