@@ -54,7 +54,14 @@ export const chartProps: ComponentDocData['props'] = [
     name: 'showControls',
     type: 'boolean',
     defaultValue: 'false',
-    description: 'ปุ่มซูมออก ซูมเข้า รีเซ็ต ใต้กราฟ · กินความสูง 48 px',
+    description:
+      'ปุ่มซูมออก ซูมเข้า รีเซ็ต ใต้กราฟ พร้อมคำแนะนำวิธีซูมตามอุปกรณ์ (J8) · กินความสูง 48 px · จอเตี้ยเป็นแถวตั้งทางซ้าย',
+  },
+  {
+    name: 'controlsHint',
+    type: 'ReactNode',
+    defaultValue: 'วิธีซูม',
+    description: 'ข้อความท้ายแถวปุ่ม แทนวิธีซูม เช่น "หมุนจอเพื่อดูกว้างขึ้น" ตอนเต็มจอ · null = ไม่มี',
   },
   {
     name: 'onExpand',

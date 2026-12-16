@@ -134,14 +134,18 @@ it('changes the period of the chart and of the price change together', async () 
   expect(await screen.findByText('ขึ้น 10.00 ดอลลาร์ (10.00 เปอร์เซ็นต์)')).toBeInTheDocument();
 });
 
-it('opens the same chart full screen, and closes it', async () => {
+it('opens the same chart full screen, with today’s price and its own ranges, and closes it', async () => {
   get.mockResolvedValue(makeStockDetails('NVDA'));
   const user = userEvent.setup();
   renderWithQuery(<StockDetails symbol="NVDA" />);
   await user.click(await screen.findByRole('button', { name: 'ดูกราฟเต็มจอ' }));
-  const dialog = screen.getByRole('dialog', { name: 'NVDA · 1 เดือน' });
+  const dialog = screen.getByRole('dialog', { name: /^NVDA 128\.29 ขึ้น 0\.59 เปอร์เซ็นต์/ });
   expect(within(dialog).getByRole('figure', { name: /^NVDA 1 เดือน/ })).toBeInTheDocument();
   expect(within(dialog).queryByRole('button', { name: 'ดูกราฟเต็มจอ' })).not.toBeInTheDocument();
+
+  // Two pickers: one for portrait, one in the header for landscape (CSS picks; jsdom shows both).
+  await user.click(within(dialog).getAllByRole('radio', { name: '6M' })[0]);
+  expect(await within(dialog).findByRole('figure', { name: /^NVDA 6 เดือน/ })).toBeInTheDocument();
   await user.click(within(dialog).getByRole('button', { name: 'ปิด' }));
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });

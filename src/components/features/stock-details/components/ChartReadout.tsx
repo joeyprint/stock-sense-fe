@@ -1,5 +1,5 @@
 import type { ChartBar } from '@/components/ui/PriceChart';
-import { formatPrice, formatThaiDate, formatThaiDateTime, formatVolume } from '@/lib/format';
+import { formatNumber, formatThaiDate, formatThaiDateTime, formatVolume } from '@/lib/format';
 
 /** When the bar was: a date for daily bars, a date and Thai time for shorter ones. */
 export function barTime(bar: ChartBar, isDaily: boolean) {
@@ -7,13 +7,13 @@ export function barTime(bar: ChartBar, isDaily: boolean) {
   return isDaily ? formatThaiDate(isoTime) : formatThaiDateTime(isoTime);
 }
 
-/** Numbers of one bar, above the chart. Labels over the numbers on phones, beside them from tablets up. */
+/** Numbers of one bar, above the chart, without $ like J8. Labels over the numbers on phones, beside them from tablets up. */
 export function ChartReadout({ bar }: { bar: ChartBar }) {
   const values = [
-    { label: 'เปิด', value: formatPrice(bar.open) },
-    { label: 'สูง', value: formatPrice(bar.high) },
-    { label: 'ต่ำ', value: formatPrice(bar.low) },
-    { label: 'ปิด', value: formatPrice(bar.close) },
+    { label: 'เปิด', value: formatNumber(bar.open) },
+    { label: 'สูง', value: formatNumber(bar.high) },
+    { label: 'ต่ำ', value: formatNumber(bar.low) },
+    { label: 'ปิด', value: formatNumber(bar.close) },
     { label: 'Volume', value: bar.volume == null ? '—' : formatVolume(bar.volume) },
   ];
   return (

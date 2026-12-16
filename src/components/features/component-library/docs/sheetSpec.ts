@@ -16,14 +16,31 @@ export const sheetSpec: ComponentDocData['spec'] = [
 
 export const sheetProps: ComponentDocData['props'] = [
   { name: 'open', type: 'boolean', defaultValue: '–', description: 'เปิดหรือปิด' },
-  { name: 'title', type: 'string', defaultValue: '–', description: 'หัวข้อ (บังคับ)' },
+  {
+    name: 'title',
+    type: 'ReactNode',
+    defaultValue: '–',
+    description: 'หัวข้อ (บังคับ) และชื่อที่ screen reader อ่าน',
+  },
+  {
+    name: 'description',
+    type: 'ReactNode',
+    defaultValue: '–',
+    description: 'บรรทัดเล็กใต้หัวข้อ เช่น "ล่าช้า 15 นาที"',
+  },
+  {
+    name: 'actions',
+    type: 'ReactNode',
+    defaultValue: '–',
+    description: 'ปุ่มหรือตัวเลือกท้ายหัว เช่น ช่วงเวลากราฟตอนเต็มจอแนวนอน',
+  },
   { name: 'onClose', type: '() => void', defaultValue: '–', description: 'ผู้ใช้ขอปิด' },
   {
     name: 'variant',
     type: "'auto' | 'sheet' | 'modal' | 'full'",
     defaultValue: "'auto'",
     description:
-      'auto = sheet บนมือถือ, modal ตั้งแต่ 768px · full = เต็มจอ ใช้กับกราฟ คู่กับ useFullScreen เพื่อให้ปุ่มย้อนกลับปิดแค่แผง',
+      'auto = sheet บนมือถือ, modal ตั้งแต่ 768px · full = เต็มจอ ใช้กับกราฟ ปุ่มปิดอยู่ซ้าย มีเส้นใต้หัว (J8) คู่กับ useFullScreen เพื่อให้ปุ่มย้อนกลับปิดแค่แผง',
   },
   {
     name: 'dismissible',

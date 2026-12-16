@@ -7,6 +7,11 @@ const twoDecimals = new Intl.NumberFormat('en-US', {
 
 const sign = (value: number) => (value > 0 ? '+' : value < 0 ? MINUS : '');
 
+/** 1234.5 → "1,234.50": a price where the dollar sign would crowd it (chart readout, J8). */
+export function formatNumber(value: number) {
+  return `${value < 0 ? MINUS : ''}${twoDecimals.format(Math.abs(value))}`;
+}
+
 /** 1234.5 → "$1,234.50" (no plus sign; for prices). */
 export function formatPrice(value: number) {
   return `${value < 0 ? MINUS : ''}$${twoDecimals.format(Math.abs(value))}`;
@@ -49,14 +54,16 @@ export function formatCompactCurrency(value: number) {
   return compactDollars.format(value);
 }
 
+// J8: one decimal, always, so the numbers do not jump while the finger moves: 187.0M.
 const compactNumber = new Intl.NumberFormat('en-US', {
   notation: 'compact',
-  maximumFractionDigits: 2,
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
 });
 
-/** 52134567 → "52.13M" shares. */
+/** 52134567 → "52.1M" shares, 840 → "840". */
 export function formatVolume(value: number) {
-  return compactNumber.format(value);
+  return value < 1000 ? String(value) : compactNumber.format(value);
 }
 
 const thaiDate = new Intl.DateTimeFormat('th-TH-u-ca-gregory', {

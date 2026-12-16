@@ -31,7 +31,12 @@ const sheetVariants = cva(
 
 type SheetProps = VariantProps<typeof sheetVariants> & {
   open: boolean;
-  title: string;
+  /** Also its accessible name. */
+  title: ReactNode;
+  /** Small line under the title. */
+  description?: ReactNode;
+  /** Controls at the end of the header, before the close button (after the title with `full`). */
+  actions?: ReactNode;
   onClose: () => void;
   /** false: a tap on the scrim does nothing (half-filled forms). Esc and the close button still work. */
   dismissible?: boolean;
@@ -45,6 +50,8 @@ type SheetProps = VariantProps<typeof sheetVariants> & {
 export function Sheet({
   open,
   title,
+  description,
+  actions,
   onClose,
   variant = 'auto',
   dismissible = true,
@@ -56,6 +63,11 @@ export function Sheet({
   // shortcut: Safari doesn't focus a clicked button, so focus falls back to the page there; pass the opener in if that matters.
   const openerRef = useRef<HTMLElement | null>(null);
   useCloseOnBack(open, onClose);
+  const closeButton = (
+    <Dialog.Close asChild>
+      <IconButton icon={<XIcon />} label="ปิด" variant={variant === 'full' ? 'ghost' : 'tonal'} />
+    </Dialog.Close>
+  );
   return (
     <Dialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
       <Dialog.Portal>
@@ -85,16 +97,20 @@ export function Sheet({
               )}
             />
           )}
+          {/* J8: full screen closes from the left, like leaving a page, with a line under the header. */}
           <header
             className={cn(
-              'flex shrink-0 items-center justify-between gap-3 p-4 pb-2',
-              variant === 'full' && 'py-1',
+              'flex shrink-0 items-center gap-3 p-4 pb-2',
+              variant === 'full' && 'gap-2 border-b border-border px-1 py-1',
             )}
           >
-            <Dialog.Title className="text-h3">{title}</Dialog.Title>
-            <Dialog.Close asChild>
-              <IconButton icon={<XIcon />} label="ปิด" variant="tonal" />
-            </Dialog.Close>
+            {variant === 'full' && closeButton}
+            <div className="min-w-0 flex-1">
+              <Dialog.Title className="text-h3">{title}</Dialog.Title>
+              {description && <div className="text-cap text-muted-foreground">{description}</div>}
+            </div>
+            {actions}
+            {variant !== 'full' && closeButton}
           </header>
           <div
             className={cn(
