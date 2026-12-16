@@ -27,7 +27,12 @@ const removePane = jest.fn((index: number) => {
   paneCount = Math.min(paneCount, index);
 });
 const setStretchFactor = jest.fn();
-const panes = () => Array.from({ length: paneCount }, () => ({ setStretchFactor }));
+const attachPanePrimitive = jest.fn();
+const panes = () =>
+  Array.from({ length: paneCount }, () => ({
+    setStretchFactor,
+    attachPrimitive: attachPanePrimitive,
+  }));
 const remove = jest.fn();
 const fitContent = jest.fn();
 const subscribeCrosshairMove = jest.fn();

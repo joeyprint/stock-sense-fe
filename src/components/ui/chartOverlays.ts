@@ -3,6 +3,7 @@ import {
   LineSeries,
   LineStyle,
   type IChartApi,
+  type IPanePrimitive,
   type IPrimitivePaneView,
   type ISeriesApi,
   type ISeriesPrimitive,
@@ -191,12 +192,70 @@ export function addOverlays(chart: IChartApi, time: ToChartTime) {
   };
 }
 
+/** A panel's name and value, e.g. "RSI 14  43.02", in its top-left corner (J8). */
+export type PanelTitle = { label: string; value: string };
+
+/** Text drawn on the pane, so it stays in the panel's corner however the chart is sized. */
+class TitlePrimitive implements IPanePrimitive<Time> {
+  private title: PanelTitle = { label: '', value: '' };
+  private requestUpdate?: () => void;
+  private readonly views: IPrimitivePaneView[] = [
+    {
+      zOrder: () => 'top',
+      renderer: () => ({
+        draw: (target) =>
+          target.useMediaCoordinateSpace(({ context }) => {
+            const { label, value } = this.title;
+            if (!label) return;
+            context.save();
+            context.textBaseline = 'top';
+            context.font = `700 12px ${this.font}`;
+            const gap = context.measureText(`${label} `).width;
+            context.font = `400 12px ${this.font}`;
+            const width = gap + context.measureText(value).width;
+            // The card's white behind the text, so a line running through the corner does not hide it.
+            context.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            context.fillRect(4, 2, width + 8, 18);
+            context.font = `700 12px ${this.font}`;
+            context.fillStyle = token('gray-900');
+            context.fillText(label, 8, 4);
+            context.font = `400 12px ${this.font}`;
+            context.fillStyle = token('gray-700');
+            context.fillText(value, 8 + gap, 4);
+            context.restore();
+          }),
+      }),
+    },
+  ];
+
+  constructor(private readonly font: string) {}
+
+  attached({ requestUpdate }: { requestUpdate: () => void }) {
+    this.requestUpdate = requestUpdate;
+  }
+
+  detached() {
+    this.requestUpdate = undefined;
+  }
+
+  update(title: PanelTitle | undefined) {
+    this.title = title ?? { label: '', value: '' };
+    this.requestUpdate?.();
+  }
+
+  paneViews() {
+    return this.views;
+  }
+}
+
 // The price pane is 3 parts, each panel 1: about Hi-fi J8 (220 + 72 per panel on phones).
 const PRICE_STRETCH = 3;
 
 /** Panels under the price, one pane each. A new set of panels or lines rebuilds them; new values only update. */
-export function addPanels(chart: IChartApi, time: ToChartTime) {
+export function addPanels(chart: IChartApi, time: ToChartTime, font: string) {
   let shape = '';
+  let titles: TitlePrimitive[] = [];
+  let shownTitles: readonly PanelTitle[] = [];
   let series: ISeriesApi<'Line' | 'Histogram'>[][] = [];
   let bands: (BandPrimitive | undefined)[] = [];
 
@@ -225,7 +284,12 @@ export function addPanels(chart: IChartApi, time: ToChartTime) {
         )
       : toData(line.points, time);
 
-  return (panels: readonly ChartPanel[]) => {
+  const setTitles = (newTitles: readonly PanelTitle[]) => {
+    shownTitles = newTitles;
+    titles.forEach((title, index) => title.update(newTitles[index]));
+  };
+
+  const setPanels = (panels: readonly ChartPanel[]) => {
     const newShape = panels
       .map((panel) => `${panel.key}:${panel.lines.map((line) => line.key).join(',')}`)
       .join('|');
@@ -277,6 +341,13 @@ export function addPanels(chart: IChartApi, time: ToChartTime) {
         return primitive;
       });
       chart.panes()[0]?.setStretchFactor(PRICE_STRETCH);
+      // The old titles went with their panes.
+      titles = panels.map((_, index) => {
+        const title = new TitlePrimitive(font);
+        chart.panes()[index + 1]?.attachPrimitive(title);
+        return title;
+      });
+      setTitles(shownTitles);
     }
     panels.forEach((panel, index) => {
       panel.lines.forEach((line, lineIndex) => series[index][lineIndex].setData(dataOf(line)));
@@ -284,4 +355,6 @@ export function addPanels(chart: IChartApi, time: ToChartTime) {
       if (band) bands[index]?.update(band);
     });
   };
+
+  return { setPanels, setTitles };
 }

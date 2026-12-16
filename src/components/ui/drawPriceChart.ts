@@ -20,6 +20,7 @@ import {
   type ChartBand,
   type ChartOverlayLine,
   type ChartPanel,
+  type PanelTitle,
 } from './chartOverlays';
 import { keepView, MIN_VISIBLE_BARS, zoomView } from './chartView';
 
@@ -44,6 +45,8 @@ export type DrawnChart = {
   setOverlays: (lines: readonly ChartOverlayLine[], bands: readonly ChartBand[]) => void;
   /** Panels under the price, without drawing the chart again. */
   setPanels: (panels: readonly ChartPanel[]) => void;
+  /** Name and value in each panel's corner, by panel order: cheap, for the bar under the pointer. */
+  setPanelTitles: (titles: readonly PanelTitle[]) => void;
   /** Shows `scale` times as many bars: 0.5 is twice as close. */
   zoom: (scale: number) => void;
   /** Back to the whole range. */
@@ -105,7 +108,11 @@ export function drawPriceChart(
   series.push(addPrice(chart, time, { showLastPrice, aboveVolume: showVolume }));
   // After the price: lines sit on top of the bars, bands draw themselves underneath.
   const setOverlays = addOverlays(chart, time);
-  const setPanels = addPanels(chart, time);
+  const { setPanels, setTitles: setPanelTitles } = addPanels(
+    chart,
+    time,
+    getComputedStyle(element).fontFamily,
+  );
   // Times with no value: they hold the room on the axis and draw nothing.
   const roomSeries = room && chart.addSeries(LineSeries, { visible: false });
 
@@ -163,6 +170,7 @@ export function drawPriceChart(
     update,
     setOverlays,
     setPanels,
+    setPanelTitles,
     zoom: (scale) => {
       const view = timeScale.getVisibleLogicalRange();
       if (view) timeScale.setVisibleLogicalRange(zoomView(view, slots.length, scale));

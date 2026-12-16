@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { ChartControls } from './ChartControls';
-import type { ChartBand, ChartOverlayLine, ChartPanel } from './chartOverlays';
+import type { ChartBand, ChartOverlayLine, ChartPanel, PanelTitle } from './chartOverlays';
 import type { ChartBar } from './chartSeries';
 import { drawPriceChart, type DrawnChart, type PriceChartOptions } from './drawPriceChart';
 
@@ -16,6 +16,8 @@ type PriceChartProps = PriceChartOptions & {
   bands?: readonly ChartBand[];
   /** Small charts under the price (RSI, MACD...). Each takes a quarter of the price's height: make the chart taller. */
   panels?: readonly ChartPanel[];
+  /** Name and value in each panel's corner, by panel order. Changing them redraws nothing else. */
+  panelTitles?: readonly PanelTitle[];
   /** Zoom buttons, 48px of the height. Fingers, wheel and trackpad work without them. */
   showControls?: boolean;
   /** Opens a full-screen view. Adds its button to the controls on phones and tablets. */
@@ -31,6 +33,7 @@ type PriceChartProps = PriceChartOptions & {
 const NONE: readonly ChartOverlayLine[] = [];
 const NO_BANDS: readonly ChartBand[] = [];
 const NO_PANELS: readonly ChartPanel[] = [];
+const NO_TITLES: readonly PanelTitle[] = [];
 
 /** Price chart (Hi-fi "Docs · Chart") on Lightweight Charts v5. Line colour follows the range's direction. */
 function PriceChart({
@@ -38,6 +41,7 @@ function PriceChart({
   overlays = NONE,
   bands = NO_BANDS,
   panels = NO_PANELS,
+  panelTitles = NO_TITLES,
   type = 'line',
   showVolume = false,
   showLastPrice = false,
@@ -89,6 +93,21 @@ function PriceChart({
     room?.until,
     room?.step,
   ]);
+  // After the panels: a rebuild starts them with no titles.
+  useEffect(() => {
+    if (!isEmpty) chartRef.current?.setPanelTitles(panelTitles);
+  }, [
+    panelTitles,
+    panels,
+    isEmpty,
+    type,
+    showVolume,
+    showLastPrice,
+    isShaded,
+    onPointBar,
+    room?.until,
+    room?.step,
+  ]);
 
   return (
     // contain: the canvas has a fixed width, which would stop the page from getting narrower when a phone turns.
@@ -129,5 +148,6 @@ export {
   type ChartBar,
   type ChartOverlayLine,
   type ChartPanel,
+  type PanelTitle,
   type PriceChartProps,
 };

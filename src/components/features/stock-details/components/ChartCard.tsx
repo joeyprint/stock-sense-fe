@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Lottie } from '@/components/ui/Lottie';
@@ -6,9 +6,12 @@ import { PriceChart, type ChartBar } from '@/components/ui/PriceChart';
 import type { Candles, ChartRange } from '@/lib/api/stocks';
 import { afterHoursEnd, isOutsideRegularHours } from '@/lib/marketHours';
 import { cn } from '@/lib/utils';
-import type { IndicatorLayers } from '../indicatorLayers';
+import { indicatorLegend, type IndicatorLayers } from '../indicatorLayers';
 import { RANGE_LABELS } from '../chartRanges';
 import { barTime, ChartReadout } from './ChartReadout';
+import { IndicatorLegend } from './IndicatorLegend';
+
+const NO_BARS: readonly ChartBar[] = [];
 
 // Literal classes so Tailwind sees them: 0, 1 or 2 panels (the catalog allows 2).
 const HEIGHTS = ['h-67 lg:h-87', 'h-85 lg:h-112', 'h-103 lg:h-137'];
@@ -44,9 +47,15 @@ export function ChartCard({
   className,
 }: ChartCardProps) {
   const [pointedBar, setPointedBar] = useState<ChartBar | null>(null);
-  const bars: readonly ChartBar[] = candles?.bars ?? [];
+  const bars = candles?.bars ?? NO_BARS;
   // Nothing pointed at, or it was in a chart that is gone: the latest bar.
   const shownBar = pointedBar && bars.includes(pointedBar) ? pointedBar : bars.at(-1);
+  // Indicator values at that same bar: the legend and the panels' corners follow the pointer too.
+  const legend = useMemo(
+    () =>
+      indicators && shownBar && indicatorLegend(indicators, bars.indexOf(shownBar), shownBar.time),
+    [indicators, bars, shownBar],
+  );
   return (
     <Card
       aria-busy={loading}
@@ -74,6 +83,11 @@ export function ChartCard({
       </div>
       {/* Keeps its space while loading, so the chart does not jump. */}
       <div className="mt-1 min-h-10 md:min-h-5">{shownBar && <ChartReadout bar={shownBar} />}</div>
+      {legend && (
+        <div className="mt-2">
+          <IndicatorLegend entries={legend.overlays} />
+        </div>
+      )}
       {/* Chart 220 / 300, plus 48 for the zoom buttons, plus a panel's 72 / 100 each (J8). */}
       <div
         className={cn(
@@ -91,6 +105,7 @@ export function ChartCard({
             showLastPrice
             showControls
             {...indicators}
+            panelTitles={legend?.panels}
             onPointBar={setPointedBar}
             onExpand={onExpand}
             controlsHint={isFullScreen ? 'หมุนจอเพื่อดูกว้างขึ้น' : undefined}

@@ -1,5 +1,5 @@
 import type { IndicatorSeries } from '@/lib/api/stocks';
-import { indicatorLayers } from './indicatorLayers';
+import { indicatorLayers, indicatorLegend } from './indicatorLayers';
 
 const points = [{ time: 86400, value: 1 }];
 const series = (id: string, names: string[], levels: number[] = []): IndicatorSeries => ({
@@ -61,4 +61,37 @@ it('skips an indicator it does not know, and a line the API left out is empty', 
     ['supertrend.up', 1],
     ['supertrend.down', 0],
   ]);
+});
+
+it('gives the values at one bar: lines over the price, Supertrend with its side, panels by their main line', () => {
+  const at = (...values: (number | null)[]) =>
+    values.map((value, i) => ({ time: 86400 * (i + 1), value }));
+  const line = (name: string, values: (number | null)[]) => ({ name, points: at(...values) });
+  const layers = indicatorLayers([
+    {
+      ...series('bb20', []),
+      lines: [line('upper', [12, 13]), line('middle', [10, 11]), line('lower', [8, null])],
+    },
+    { ...series('volumeAvg20', []), lines: [line('average', [1500000, 2500000])] },
+    { ...series('supertrend', []), lines: [line('up', [9, null]), line('down', [null, 14])] },
+    { ...series('ema200', []), lines: [line('ema', [null, null])] },
+    {
+      ...series('macd', [], [0]),
+      lines: [line('macd', [1.5, -2.25]), line('signal', [1, 1]), line('histogram', [0.5, -3.25])],
+    },
+  ]);
+
+  const first = indicatorLegend(layers, 0, 86400);
+  expect(first.overlays.map(({ label, value }) => [label, value])).toEqual([
+    ['BB 20, 2', '12.00 / 10.00 / 8.00'],
+    ['Volume เฉลี่ย 20', '1.5M'],
+    ['Supertrend', '▲ ขาขึ้น 9.00'],
+    ['EMA 200', '—'],
+  ]);
+  expect(first.panels).toEqual([{ label: 'MACD 12, 26, 9', value: '1.50' }]);
+
+  const second = indicatorLegend(layers, 1, 86400 * 2);
+  expect(second.overlays[0].value).toBe('13.00 / 11.00 / —');
+  expect(second.overlays[2]).toMatchObject({ value: '▼ ขาลง 14.00', color: 'error-700' });
+  expect(second.panels[0].value).toBe('−2.25');
 });
