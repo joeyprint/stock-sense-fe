@@ -1,12 +1,13 @@
 import { InsightCard } from '@/components/shared/InsightCard';
+import { Card } from '@/components/ui/Card';
 import type { ComponentDocData } from './types';
 
 const reason = 'ราคายืนเหนือเส้นเฉลี่ย 50 วัน และ MACD เพิ่งตัดขึ้น';
 const sample = (
-  <InsightCard ticker="NVDA" signal="ADD" summary={reason} href="#" className="w-full max-w-80" />
+  <InsightCard ticker="NVDA" signal="ADD" summary={reason} href="#" className="w-full max-w-60" />
 );
 
-// Content of Hi-fi "Docs · Insight card".
+// Hi-fi "Docs · Insight card", with the card itself drawn as on the Overview boards (J1 phone, Desktop).
 export const insightCardDoc: ComponentDocData = {
   name: 'Insight card',
   summary: 'การ์ดสรุปจาก AI ต่อหุ้น 1 ตัว บอกสัญญาณ เหตุผลสั้นๆ และพาไปดูเหตุผลเต็ม ทุกการ์ดต้องมีเหตุผลเสมอ',
@@ -14,10 +15,10 @@ export const insightCardDoc: ComponentDocData = {
   anatomy: {
     preview: sample,
     parts: [
-      { title: 'Ticker', detail: '14px ตัวหนา' },
+      { title: 'Ticker', detail: '16px ตัวหนา' },
       { title: 'สัญญาณ', detail: 'Signal chip' },
-      { title: 'เหตุผล', detail: '14px ไม่เกิน 2 บรรทัด' },
-      { title: 'ป้าย AI', detail: 'secondary-700 + ไอคอน spark' },
+      { title: 'เหตุผล', detail: '14px primary-800 ไม่เกิน 3 บรรทัด' },
+      { title: 'ป้าย AI', detail: 'หัวข้อ section "✦ AI Insights" · ในการ์ดเป็น sr-only' },
     ],
   },
   variants: [
@@ -31,18 +32,36 @@ export const insightCardDoc: ComponentDocData = {
       preview: <InsightCard ticker="AMD" signal="CAUTION" summary={reason} href="#" />,
     },
     {
-      title: 'มี footer',
-      caption: 'change: เปลี่ยนแปลงวันนั้น + ดูเหตุผล แทนป้าย AI',
+      title: 'ในการ์ด + footer',
+      caption: 'inCard: พื้นเทา ไม่มีขอบ · price + change: ราคา เปลี่ยนแปลง และดูเหตุผล (Desktop)',
       preview: (
-        <InsightCard ticker="TSLA" signal="CAUTION" summary={reason} href="#" change={-2.14} />
+        <Card className="w-full">
+          <InsightCard
+            ticker="TSLA"
+            signal="CAUTION"
+            summary={reason}
+            href="#"
+            price={251.1}
+            change={-2.14}
+            inCard
+          />
+        </Card>
       ),
     },
   ],
   spec: [
-    { property: 'Container', value: 'การ์ด · padding 16 · มุม 12', classes: 'Card · rounded-lg p-4' },
-    { property: 'ป้าย AI', value: 'secondary-700', classes: 'text-secondary-700' },
-    { property: 'เหตุผล', value: '2 บรรทัด ตัดด้วย …', classes: 'line-clamp-2 text-small' },
-    { property: 'Footer', value: 'เปลี่ยนแปลง + ดูเหตุผล', classes: 'PriceChange · border-t' },
+    { property: 'Container', value: 'การ์ด · padding 16 · มุม 16', classes: 'Card · p-4' },
+    {
+      property: 'ในการ์ด',
+      value: 'พื้น gray-50 · มุม 12 · ไม่มีขอบ',
+      classes: 'inCard · bg-gray-50 rounded-lg',
+    },
+    {
+      property: 'เหตุผล',
+      value: '3 บรรทัด ตัดด้วย …',
+      classes: 'line-clamp-3 text-small text-primary-800',
+    },
+    { property: 'Footer', value: 'ราคา + เปลี่ยนแปลง + ดูเหตุผล', classes: 'PriceChange · border-t' },
   ],
   usage: [
     { good: true, text: 'มีเหตุผลที่ตรวจสอบได้ทุกครั้ง', preview: sample },
@@ -53,7 +72,7 @@ export const insightCardDoc: ComponentDocData = {
     },
   ],
   a11y: [
-    'บอกให้ชัดว่าเป็นข้อความจาก AI: ป้าย "สรุปโดย AI" (แบบมี footer อ่านด้วย sr-only)',
+    'บอกให้ชัดว่าเป็นข้อความจาก AI: หัวข้อ "AI Insights" บนจอ และ "สรุปโดย AI" แบบ sr-only ในการ์ด',
     'มีลิงก์ไปหน้าเหตุผลเต็มและข้อความ "ไม่ใช่คำแนะนำการลงทุน"',
     'ทั้งการ์ดเป็นลิงก์เดียว ไม่มีปุ่มหรือลิงก์ซ้อนข้างใน',
   ],
@@ -68,6 +87,8 @@ export const insightCardDoc: ComponentDocData = {
     { name: 'summary', type: 'string', defaultValue: '–', description: 'สรุปเหตุผล (บังคับ)' },
     { name: 'href', type: 'string', defaultValue: '–', description: 'หน้าเหตุผลเต็ม' },
     { name: 'change', type: 'number', defaultValue: '–', description: 'ใส่แล้วมี footer' },
+    { name: 'price', type: 'number', defaultValue: '–', description: 'ราคาใน footer' },
+    { name: 'inCard', type: 'boolean', defaultValue: 'false', description: 'อยู่ในการ์ดอื่น: พื้นเทา' },
   ],
   code: `<InsightCard ticker="NVDA" signal="ADD" href="/stocks/NVDA"\n  summary="${reason}" />`,
   related: ['Chip & Signal', 'Card'],
