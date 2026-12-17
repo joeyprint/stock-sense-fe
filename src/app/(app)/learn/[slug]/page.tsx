@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 import { LessonArticle } from '@/components/features/learn/components/LessonArticle';
 import { LESSON_CONTENT } from '@/components/features/learn/content';
 import { Page } from '@/components/layout/Page';
@@ -25,22 +24,11 @@ const link = (index: number) => {
   );
 };
 
-export default function LessonPage({ params }: LessonPageProps) {
-  // The URL is read inside Suspense, so every lesson link shares one prefetched shell (as on the stock page).
-  return (
-    <Suspense
-      fallback={
-        <Page title="เรียนรู้ Indicator" backHref="/learn">
-          {null}
-        </Page>
-      }
-    >
-      <LessonFromUrl params={params} />
-    </Suspense>
-  );
-}
+// The page needs the URL to pick the lesson or answer 404, and every lesson is built ahead, so it may block:
+// read inside Suspense instead, an unknown lesson would stream "not found" with status 200.
+export const instant = false;
 
-async function LessonFromUrl({ params }: Pick<LessonPageProps, 'params'>) {
+export default async function LessonPage({ params }: LessonPageProps) {
   const { slug } = await params;
   const lesson = findLesson(slug);
   const content = LESSON_CONTENT[slug];
