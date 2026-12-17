@@ -17,10 +17,10 @@ it('is one link to the stock that says it is from AI, with the signal in words',
   expect(link).not.toHaveTextContent('ดูเหตุผล');
 });
 
-it('adds a footer with the price, the change and "ดูเหตุผล" when the change is given', () => {
-  render(<InsightCard {...props} signal="CAUTION" price={251.1} change={-2.14} />);
+it('adds a footer with the change and "ดูเหตุผล" when the change is given', () => {
+  render(<InsightCard {...props} signal="CAUTION" change={-2.14} />);
   const link = screen.getByRole('link');
   expect(link).toHaveTextContent('ระวัง');
-  expect(link).toHaveTextContent('$251.10');
+  expect(link).toHaveTextContent('−2.14%');
   expect(link).toHaveTextContent('ดูเหตุผล');
 });

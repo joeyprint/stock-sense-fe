@@ -33,7 +33,7 @@ export const insightCardDoc: ComponentDocData = {
     },
     {
       title: 'ในการ์ด + footer',
-      caption: 'inCard: พื้นเทา ไม่มีขอบ · price + change: ราคา เปลี่ยนแปลง และดูเหตุผล (Desktop)',
+      caption: 'inCard: พื้นเทา ไม่มีขอบ · change: เปลี่ยนแปลงวันนั้น + ดูเหตุผล (Desktop)',
       preview: (
         <Card className="w-full">
           <InsightCard
@@ -41,7 +41,6 @@ export const insightCardDoc: ComponentDocData = {
             signal="CAUTION"
             summary={reason}
             href="#"
-            price={251.1}
             change={-2.14}
             inCard
           />
@@ -61,7 +60,7 @@ export const insightCardDoc: ComponentDocData = {
       value: '3 บรรทัด ตัดด้วย …',
       classes: 'line-clamp-3 text-small text-primary-800',
     },
-    { property: 'Footer', value: 'ราคา + เปลี่ยนแปลง + ดูเหตุผล', classes: 'PriceChange · border-t' },
+    { property: 'Footer', value: 'เปลี่ยนแปลง + ดูเหตุผล', classes: 'PriceChange · border-t' },
   ],
   usage: [
     { good: true, text: 'มีเหตุผลที่ตรวจสอบได้ทุกครั้ง', preview: sample },
@@ -87,7 +86,6 @@ export const insightCardDoc: ComponentDocData = {
     { name: 'summary', type: 'string', defaultValue: '–', description: 'สรุปเหตุผล (บังคับ)' },
     { name: 'href', type: 'string', defaultValue: '–', description: 'หน้าเหตุผลเต็ม' },
     { name: 'change', type: 'number', defaultValue: '–', description: 'ใส่แล้วมี footer' },
-    { name: 'price', type: 'number', defaultValue: '–', description: 'ราคาใน footer' },
     { name: 'inCard', type: 'boolean', defaultValue: 'false', description: 'อยู่ในการ์ดอื่น: พื้นเทา' },
   ],
   code: `<InsightCard ticker="NVDA" signal="ADD" href="/stocks/NVDA"\n  summary="${reason}" />`,
