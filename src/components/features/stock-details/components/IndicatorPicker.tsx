@@ -1,14 +1,8 @@
 'use client';
 
-import {
-  ActivityIcon,
-  ChartColumnIcon,
-  CircleHelpIcon,
-  GaugeIcon,
-  TrendingUpIcon,
-  WavesIcon,
-} from 'lucide-react';
+import { CircleHelpIcon } from 'lucide-react';
 import { useState } from 'react';
+import { GROUP_ICONS } from '@/components/shared/indicatorGroupIcons';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Sheet } from '@/components/ui/Sheet';
@@ -19,18 +13,9 @@ import {
   INDICATORS,
   MAX_PANELS,
   whyUnavailable,
-  type IndicatorGroupId,
   type IndicatorId,
 } from '@/lib/indicatorCatalog';
 import { cn } from '@/lib/utils';
-
-const GROUP_ICONS: Record<IndicatorGroupId, typeof TrendingUpIcon> = {
-  trend: TrendingUpIcon,
-  strength: GaugeIcon,
-  momentum: ActivityIcon,
-  volatility: WavesIcon,
-  volume: ChartColumnIcon,
-};
 
 type IndicatorPickerProps = {
   open: boolean;
