@@ -65,7 +65,7 @@ export const volume: LessonContent = {
     tips: [
       {
         icon: ChartColumnIcon,
-        text: 'แท่ง Volume อยู่ใต้กราฟราคาเสมอ ส่วนเส้นเฉลี่ยเลือก Volume จากปุ่ม Indicator วาดทับบนแท่ง ไม่เพิ่มแผง',
+        text: 'แท่ง Volume อยู่ใต้กราฟราคาเสมอ ส่วนเส้นเฉลี่ย 20 วัน เปิดได้จากปุ่ม Indicator (เลือก Volume) วาดทับบนแท่ง ไม่เพิ่มแผง',
       },
       { icon: PointerIcon, text: 'ชี้หรือแตะที่แท่ง จะเห็นตัวเลข Volume ของแท่งนั้นมุมบนของกราฟ' },
       { icon: CalendarDaysIcon, text: 'เส้นเฉลี่ยคิดจากแท่งรายวัน ขึ้นในช่วง 1M, 6M, 1Y และ YTD' },
