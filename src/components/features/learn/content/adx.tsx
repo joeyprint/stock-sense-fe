@@ -1,15 +1,8 @@
 import { CalendarDaysIcon, ListChecksIcon, PanelBottomIcon } from 'lucide-react';
 import type { LessonContent } from '../lessonContent';
-import { LineMark, PanelFigure, PriceFigure, sketch, TREND_BARS } from './figures';
+import { adx as strength, LineMark, PanelFigure, PriceFigure, TREND_BARS } from './figures';
 
-// Drawn by hand to match the bars: strong while they climb, weak at the turn, rising again on the way down.
-const ADX = sketch(TREND_BARS.length, [
-  [0, 14],
-  [12, 20],
-  [32, 38],
-  [44, 21],
-  [59, 31],
-]);
+const ADX = strength(TREND_BARS);
 
 // shortcut: Joey checks these words in the PR; the Hi-fi only has lesson 0.
 export const adx: LessonContent = {
@@ -28,7 +21,7 @@ export const adx: LessonContent = {
         <PanelFigure
           lines={[{ points: ADX, color: 'primary-700' }]}
           min={0}
-          max={50}
+          max={100}
           levels={[25]}
           label="ADX ของราคาเดียวกัน: สูงกว่า 25 ตอนราคาขึ้นต่อเนื่อง ลดลงตอนราคาเลี้ยว แล้วสูงขึ้นอีกตอนราคาลงต่อเนื่อง"
         />
