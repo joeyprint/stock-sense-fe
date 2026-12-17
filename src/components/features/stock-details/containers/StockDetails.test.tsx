@@ -249,3 +249,25 @@ it('draws the picked indicators, counts them on the button and keeps them for th
   await user.click(await screen.findByRole('radio', { name: '1Y' }));
   expect(await screen.findByRole('button', { name: 'Indicator 3 ตัว' })).toBeInTheDocument();
 });
+
+it('shows the signal card only when the stock has a signal', async () => {
+  get.mockResolvedValue(makeStockDetails('NVDA'));
+  const { unmount } = renderWithQuery(<StockDetails symbol="NVDA" />);
+  await screen.findByRole('region', { name: 'ผลตอบแทนตามช่วงเวลา' });
+  expect(screen.queryByRole('region', { name: 'สัญญาณรวมและแนวโน้ม' })).not.toBeInTheDocument();
+  unmount();
+
+  get.mockResolvedValue(
+    makeStockDetails('NVDA', {
+      signal: {
+        asOfDate: '2026-12-11',
+        daily: { score: -62, label: 'CAUTION', reasons: [] },
+        monthly: null,
+        risk: { stopLoss: 104.88, atr: 9.2 },
+      },
+    }),
+  );
+  renderWithQuery(<StockDetails symbol="NVDA" />);
+  const card = await screen.findByRole('region', { name: 'สัญญาณรวมและแนวโน้ม' });
+  expect(within(card).getByRole('button', { name: /^รายวัน ระวัง/ })).toBeInTheDocument();
+});
