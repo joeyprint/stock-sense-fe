@@ -57,3 +57,15 @@ export function lessonsByGroup() {
 export function findLesson(slug: string) {
   return slug === FIRST_LESSON.slug ? FIRST_LESSON : LESSONS.find((lesson) => lesson.slug === slug);
 }
+
+/** Every lesson in reading order, lesson 0 first: a lesson's number is its place here. */
+export const LESSON_ORDER = [FIRST_LESSON, ...LESSONS];
+
+/** The small label over a lesson's title, e.g. "ร้อนเกินไปไหม · บทที่ 4". */
+export function lessonBadge(slug: string) {
+  const number = LESSON_ORDER.findIndex((lesson) => lesson.slug === slug);
+  const lesson = LESSONS.find((item) => item.slug === slug);
+  if (!lesson) return `เริ่มที่นี่ · บทที่ ${number}`;
+  const group = INDICATOR_GROUPS.find(({ id }) => id === indicatorInfo(lesson.indicators[0]).group);
+  return `${group?.label} · บทที่ ${number}`;
+}
