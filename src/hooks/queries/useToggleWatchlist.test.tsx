@@ -8,6 +8,7 @@ import { makeSearchPage, makeStock, makeStockDetails } from '@/test/stocks';
 import { STOCK_DETAILS_KEY } from './useStock';
 import { STOCKS_SEARCH_KEY } from './useStocksSearch';
 import { useToggleWatchlist } from './useToggleWatchlist';
+import { INSIGHTS_KEY } from './useInsights';
 import { WATCHLIST_KEY } from './useWatchlist';
 
 jest.mock('@/lib/api/watchlist', () => ({
@@ -65,6 +66,7 @@ it('fills the star everywhere before the server answers, then refreshes', async 
   expect(await screen.findByText('เพิ่ม NVDA เข้า Watchlist')).toBeInTheDocument();
   expect(invalidate).toHaveBeenCalledWith({ queryKey: STOCKS_SEARCH_KEY });
   expect(invalidate).toHaveBeenCalledWith({ queryKey: WATCHLIST_KEY });
+  expect(invalidate).toHaveBeenCalledWith({ queryKey: INSIGHTS_KEY });
 });
 
 it.each([
@@ -103,7 +105,7 @@ it('sends quick taps one at a time in order, and refreshes once at the end', asy
   expect(invalidate).not.toHaveBeenCalled();
 
   await removing.finish();
-  await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(3));
+  await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(4));
 });
 
 it('keeps the star on the stock page in step, and puts it back if the server refuses', async () => {
