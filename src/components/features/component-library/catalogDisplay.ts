@@ -35,6 +35,7 @@ export const DISPLAY: CatalogGroup[] = [
         name: 'Insight card',
         description: 'การ์ดสรุปจาก AI พร้อมเหตุผล',
         meta: '3 สัญญาณ · มีเหตุผลเสมอ',
+        href: `${LIBRARY_ROOT}/insight-card`,
       },
     ],
   },

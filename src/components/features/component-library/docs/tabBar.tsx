@@ -80,6 +80,6 @@ export const tabBarDoc: ComponentDocData = {
   ],
   code: '<TabBar items={NAV_ITEMS} active="/search" />',
   related: ['Nav rail & Top nav', 'Icon button & FAB'],
-  prev: 'Chart',
+  prev: 'Insight card',
   next: 'Nav rail & Top nav',
 };
