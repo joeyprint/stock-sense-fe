@@ -4,12 +4,23 @@ import { Skeleton } from '@/components/ui/Skeleton';
 
 export type Fact = { label: string; value: ReactNode };
 
-/** Card with a heading and label–value rows. */
-export function FactsCard({ title, facts }: { title: string; facts: Fact[] }) {
+/** Card with a heading (and an icon before it, if given) and label–value rows. */
+export function FactsCard({
+  title,
+  icon,
+  facts,
+}: {
+  title: string;
+  icon?: ReactNode;
+  facts: Fact[];
+}) {
   return (
     <Card asChild>
       <section aria-label={title}>
-        <h2 className="text-body font-bold">{title}</h2>
+        <h2 className="flex items-center gap-2 text-body font-bold">
+          {icon && <span className="text-primary-700 [&>svg]:size-4.5">{icon}</span>}
+          {title}
+        </h2>
         <dl className="mt-1">
           {facts.map(({ label, value }) => (
             <div

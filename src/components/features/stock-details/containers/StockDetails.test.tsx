@@ -255,6 +255,7 @@ it('shows the signal card only when the stock has a signal', async () => {
   const { unmount } = renderWithQuery(<StockDetails symbol="NVDA" />);
   await screen.findByRole('region', { name: 'ผลตอบแทนตามช่วงเวลา' });
   expect(screen.queryByRole('region', { name: 'สัญญาณรวมและแนวโน้ม' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'ความเสี่ยง' })).not.toBeInTheDocument();
   unmount();
 
   get.mockResolvedValue(
@@ -270,4 +271,7 @@ it('shows the signal card only when the stock has a signal', async () => {
   renderWithQuery(<StockDetails symbol="NVDA" />);
   const card = await screen.findByRole('region', { name: 'สัญญาณรวมและแนวโน้ม' });
   expect(within(card).getByRole('button', { name: /^รายวัน ระวัง/ })).toBeInTheDocument();
+  const risk = screen.getByRole('region', { name: 'ความเสี่ยง' });
+  expect(within(risk).getByText('$104.88')).toBeInTheDocument();
+  expect(within(risk).getByText('$9.20')).toBeInTheDocument();
 });
