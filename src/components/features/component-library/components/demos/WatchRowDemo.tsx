@@ -8,10 +8,10 @@ const RISING = [17, 13, 15, 10, 12, 8, 10, 5, 7, 3].map((point) => 20 - point);
 const FALLING = [...RISING].reverse();
 
 const SAMPLE_ROWS = {
-  AAPL: { name: 'Apple', price: 231.8, change: 0.42, spark: RISING, signal: 'hold' },
-  GOOGL: { name: 'Alphabet', price: 176.4, change: 0.88, spark: RISING, signal: 'up' },
-  MSFT: { name: 'Microsoft', price: 428.15, change: -0.31, spark: FALLING, signal: 'hold' },
-  AMD: { name: 'AMD', price: 138.2, change: -1.25, spark: FALLING, signal: 'dn' },
+  AAPL: { name: 'Apple', price: 231.8, change: 0.42, spark: RISING, signal: 'HOLD' },
+  GOOGL: { name: 'Alphabet', price: 176.4, change: 0.88, spark: RISING, signal: 'ADD' },
+  MSFT: { name: 'Microsoft', price: 428.15, change: -0.31, spark: FALLING, signal: 'HOLD' },
+  AMD: { name: 'AMD', price: 138.2, change: -1.25, spark: FALLING, signal: 'CAUTION' },
   WBA: { name: 'Walgreens', price: 11.45, change: 0, spark: [], status: 'inactive' },
 } as const;
 

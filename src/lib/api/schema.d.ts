@@ -207,6 +207,7 @@ export interface paths {
      *     % change per range from stored daily closes, and the Alpaca market clock. Price and clock are reused 60 s.
      *     The first call for a symbol stores 5 years of daily bars, so it can take a second or two.
      *     A provider failure never fails the call: stored data is served and `source.delayed` is true.
+     *     `signal` is a chart signal from fixed indicator rules on finished daily bars (no news); see the `Signal` schema.
      */
     get: {
       parameters: {
@@ -279,6 +280,85 @@ export interface paths {
              *           "isOpen": false,
              *           "nextOpen": "2026-12-09T14:30:00Z",
              *           "nextClose": "2026-12-09T21:00:00Z"
+             *         },
+             *         "signal": {
+             *           "asOfDate": "2026-12-08",
+             *           "daily": {
+             *             "score": -100,
+             *             "label": "CAUTION",
+             *             "reasons": [
+             *               {
+             *                 "code": "PRICE_BELOW_EMA50",
+             *                 "value": null,
+             *                 "points": -10
+             *               },
+             *               {
+             *                 "code": "EMA50_BELOW_EMA200",
+             *                 "value": null,
+             *                 "points": -25
+             *               },
+             *               {
+             *                 "code": "SUPERTREND_DOWN",
+             *                 "value": null,
+             *                 "points": -25
+             *               },
+             *               {
+             *                 "code": "MACD_CROSS_DOWN",
+             *                 "value": 3,
+             *                 "points": -10
+             *               },
+             *               {
+             *                 "code": "RSI_WEAK",
+             *                 "value": 32.6,
+             *                 "points": -10
+             *               },
+             *               {
+             *                 "code": "TREND_STRONG",
+             *                 "value": 44.4,
+             *                 "points": -20
+             *               }
+             *             ]
+             *           },
+             *           "monthly": {
+             *             "score": -100,
+             *             "label": "CAUTION",
+             *             "reasons": [
+             *               {
+             *                 "code": "PRICE_BELOW_EMA20",
+             *                 "value": null,
+             *                 "points": -10
+             *               },
+             *               {
+             *                 "code": "EMA20_BELOW_EMA50",
+             *                 "value": null,
+             *                 "points": -25
+             *               },
+             *               {
+             *                 "code": "SUPERTREND_DOWN",
+             *                 "value": null,
+             *                 "points": -25
+             *               },
+             *               {
+             *                 "code": "MACD_BELOW_SIGNAL",
+             *                 "value": null,
+             *                 "points": -10
+             *               },
+             *               {
+             *                 "code": "RSI_WEAK",
+             *                 "value": 31.1,
+             *                 "points": -10
+             *               },
+             *               {
+             *                 "code": "TREND_STRONG",
+             *                 "value": 28.2,
+             *                 "points": -20
+             *               }
+             *             ]
+             *           },
+             *           "risk": {
+             *             "stopLoss": 107.34,
+             *             "atr": 10.09
+             *           }
              *         },
              *         "source": {
              *           "provider": "alpaca",
@@ -696,7 +776,7 @@ export interface paths {
     /**
      * One page of the watchlist in the user's order, with prices
      * @description Quotes are fetched only for the requested page (cached 60 seconds, shared with the details page), so the numbers
-     *     match `GET /api/v1/stocks/{symbol}`. A stock that was later delisted stays with `active: false` and `quote: null`
+     *     match `GET /api/v1/stocks/{symbol}`, and so does each `signal` (the daily rating). A stock that was later delisted stays with `active: false`, `quote: null` and `signal: null`
      *     (show it greyed out and offer to remove it; its details page answers 404).
      *     Infinite scroll: load the next `page` until `totalPages`. After a delete, later stocks move up one place, so reload
      *     the pages already loaded. The list holds at most 50, so `pageSize=50` always returns every stock (reorder mode).
@@ -745,6 +825,11 @@ export interface paths {
              *                 132.82,
              *                 125.57
              *               ]
+             *             },
+             *             "signal": {
+             *               "asOfDate": "2026-12-10",
+             *               "score": -100,
+             *               "label": "CAUTION"
              *             }
              *           },
              *           {
@@ -765,6 +850,11 @@ export interface paths {
              *                 724.75,
              *                 703.5
              *               ]
+             *             },
+             *             "signal": {
+             *               "asOfDate": "2026-12-10",
+             *               "score": -50,
+             *               "label": "CAUTION"
              *             }
              *           },
              *           {
@@ -775,7 +865,8 @@ export interface paths {
              *             "active": false,
              *             "position": 2,
              *             "addedAt": "2026-11-02T03:00:00Z",
-             *             "quote": null
+             *             "quote": null,
+             *             "signal": null
              *           }
              *         ],
              *         "page": 1,
@@ -888,6 +979,11 @@ export interface paths {
              *             132.82,
              *             125.57
              *           ]
+             *         },
+             *         "signal": {
+             *           "asOfDate": "2026-12-10",
+             *           "score": -100,
+             *           "label": "CAUTION"
              *         }
              *       }
              *     }
@@ -1041,6 +1137,11 @@ export interface paths {
              *                 724.75,
              *                 703.5
              *               ]
+             *             },
+             *             "signal": {
+             *               "asOfDate": "2026-12-10",
+             *               "score": -50,
+             *               "label": "CAUTION"
              *             }
              *           },
              *           {
@@ -1062,6 +1163,11 @@ export interface paths {
              *                 132.82,
              *                 125.57
              *               ]
+             *             },
+             *             "signal": {
+             *               "asOfDate": "2026-12-10",
+             *               "score": -100,
+             *               "label": "CAUTION"
              *             }
              *           }
              *         ],
@@ -1263,6 +1369,7 @@ export interface components {
           /** Format: date-time */
           nextClose: string;
         } | null;
+        signal: components["schemas"]["Signal"];
         source: components["schemas"]["Source"];
       };
     };
@@ -1375,7 +1482,80 @@ export interface components {
         /** @description Daily closes from the 1M reference close onward, oldest first (about 22 points) */
         sparkline: number[];
       } | null;
+      /** @description The daily rating, equal to `signal.daily` of `GET /api/v1/stocks/{symbol}`. Null when inactive or under 60 finished days. */
+      signal: {
+        /** Format: date */
+        asOfDate: string;
+        score: number;
+        label: components["schemas"]["SignalLabel"];
+      } | null;
     };
+    /**
+     * @description Chart signal from fixed indicator rules, computed when read from finished daily bars only: the bar of a New York
+     *     trading day counts from 16:15 New York (close plus the 15-minute SIP delay), so it does not move during trading.
+     *     Null under 60 finished days. Not investment advice; the frontend shows that text.
+     */
+    Signal: {
+      /**
+       * Format: date
+       * @description Date of the latest finished daily bar
+       */
+      asOfDate: string;
+      daily: components["schemas"]["SignalRating"];
+      /** @description Same rules on weekly bars with EMA 20/50 in place of EMA 50/200. Null under 50 weekly bars. */
+      monthly: components["schemas"]["SignalRating"] | null;
+      risk: {
+        /** @description Latest finished close minus 2 × ATR 14 */
+        stopLoss: number;
+        /** @description ATR 14 of the daily bars in USD */
+        atr: number;
+      };
+    } | null;
+    SignalRating: {
+      /** @description Sum of the reasons' points */
+      score: number;
+      label: components["schemas"]["SignalLabel"];
+      /**
+       * @description One per rule, in this order: close vs fast EMA (±10), fast vs slow EMA (±25; left out under 200 daily bars),
+       *     Supertrend (±25), MACD vs signal (±10), RSI 14 (50–70 +10, 30–50 −10, else 0), ADX 14 (≥25: ±20 with Supertrend, else 0).
+       */
+      reasons: {
+        code: components["schemas"]["SignalReasonCode"];
+        /** @description Bars since the MACD cross for MACD_CROSS_*, RSI for RSI_*, ADX for TREND_*; otherwise null */
+        value: number | null;
+        points: number;
+      }[];
+    };
+    /**
+     * @description ADD: score +40 or more; CAUTION: −40 or less; HOLD otherwise. Thai words live in the frontend.
+     * @enum {string}
+     */
+    SignalLabel: "ADD" | "HOLD" | "CAUTION";
+    /**
+     * @description MACD_CROSS_* when MACD crossed its signal line within the last 10 bars; EMA20 codes are the monthly rating's.
+     * @enum {string}
+     */
+    SignalReasonCode:
+      | "PRICE_ABOVE_EMA50"
+      | "PRICE_BELOW_EMA50"
+      | "EMA50_ABOVE_EMA200"
+      | "EMA50_BELOW_EMA200"
+      | "PRICE_ABOVE_EMA20"
+      | "PRICE_BELOW_EMA20"
+      | "EMA20_ABOVE_EMA50"
+      | "EMA20_BELOW_EMA50"
+      | "SUPERTREND_UP"
+      | "SUPERTREND_DOWN"
+      | "MACD_CROSS_UP"
+      | "MACD_CROSS_DOWN"
+      | "MACD_ABOVE_SIGNAL"
+      | "MACD_BELOW_SIGNAL"
+      | "RSI_HOT"
+      | "RSI_STRONG"
+      | "RSI_WEAK"
+      | "RSI_OVERSOLD"
+      | "TREND_STRONG"
+      | "TREND_WEAK";
     WatchlistEnvelope: {
       data?: {
         items: components["schemas"]["WatchlistItem"][];

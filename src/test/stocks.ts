@@ -33,6 +33,8 @@ export function makeStockDetails(symbol: string, overrides: Partial<StockDetails
     exchange: 'NASDAQ',
     type: 'stock',
     inWatchlist: false,
+    // No signal unless a test gives one: under 60 days of history it is null too.
+    signal: null,
     profile: {
       industry: 'Semiconductors',
       logoUrl: null,
@@ -113,6 +115,7 @@ export function makeWatchlistItem(symbol: string, overrides: Partial<WatchlistIt
     active: true,
     position: 0,
     addedAt: '2026-12-10T09:12:00Z',
+    signal: null,
     quote: {
       last: 128.29,
       time: '2026-12-12T00:59:00Z',

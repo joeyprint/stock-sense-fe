@@ -10,7 +10,7 @@ it('makes the whole active row one link that reads price, change and signal', ()
       price={231.8}
       change={0.42}
       spark={[1, 2, 3]}
-      signal="hold"
+      signal="HOLD"
       href="/stocks/AAPL"
     />,
   );
