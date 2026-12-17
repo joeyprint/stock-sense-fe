@@ -10,6 +10,7 @@ import { RANGE_LABELS } from '../chartRanges';
 import { CompanyCard } from '../components/CompanyCard';
 import { FactsSkeleton } from '../components/FactsCard';
 import { PERFORMANCE_TITLE, PerformanceCard } from '../components/PerformanceCard';
+import { SignalCard } from '../components/SignalCard';
 import { StockError } from '../components/StockError';
 import { StockHeader } from '../components/StockHeader';
 import { StockHeaderSkeleton } from '../components/StockHeaderSkeleton';
@@ -61,6 +62,12 @@ export function StockDetails({ symbol }: { symbol: string }) {
           summary={`${symbol} ${RANGE_LABELS[range]}${change ? ` ${direction} ${Math.abs(change.percent).toFixed(2)}%` : ''}`}
         />
       </div>
+      {/* Hi-fi: beside the risk card from tablets up (F8.3). No signal under 60 days of history. */}
+      {stock?.signal && (
+        <div className="grid items-start gap-4 md:grid-cols-2 md:gap-6">
+          <SignalCard signal={stock.signal} />
+        </div>
+      )}
       <div className="grid items-start gap-4 md:grid-cols-2 md:gap-6">
         {stock ? (
           <>
