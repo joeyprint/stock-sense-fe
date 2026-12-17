@@ -1,7 +1,7 @@
 import { Skeleton } from '@/components/ui/Skeleton';
 
 /** A WatchRow that is still loading: same height and columns, so nothing moves when it arrives. */
-export function WatchRowSkeleton() {
+export function WatchRowSkeleton({ withSignal = false }: { withSignal?: boolean }) {
   return (
     <div className="@container flex h-16 items-center gap-3 px-4">
       <div className="min-w-0 flex-1">
@@ -18,6 +18,11 @@ export function WatchRowSkeleton() {
           <Skeleton width={48} className="ml-auto" />
         </div>
       </div>
+      {withSignal && (
+        <div className="w-19 shrink-0">
+          <Skeleton variant="rect" width={64} height={24} className="ml-auto rounded-full" />
+        </div>
+      )}
     </div>
   );
 }

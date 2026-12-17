@@ -16,7 +16,8 @@ type WatchRowProps = {
   change: number | null;
   /** About a month of closes for the mini chart. */
   spark?: readonly number[];
-  signal?: SignalLabel;
+  /** null: the column is there but the stock has no signal yet (under 60 days); left out: no column. */
+  signal?: SignalLabel | null;
   /** From the backend: inactive stocks stopped trading. */
   status?: 'active' | 'inactive';
   /** Active rows link here (Stock Details). */
@@ -118,9 +119,13 @@ export function WatchRow(props: WatchRowProps) {
               )}
             </div>
           </div>
-          {signal && (
+          {signal !== undefined && (
             <div className="flex w-19 shrink-0 justify-end">
-              <Signal kind={SIGNAL_LABELS[signal].kind}>{SIGNAL_LABELS[signal].text}</Signal>
+              {signal ? (
+                <Signal kind={SIGNAL_LABELS[signal].kind}>{SIGNAL_LABELS[signal].text}</Signal>
+              ) : (
+                <span className="text-small text-muted-foreground">—</span>
+              )}
             </div>
           )}
         </>

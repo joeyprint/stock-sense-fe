@@ -102,12 +102,12 @@ export function Watchlist() {
       </header>
       <InactiveNotice count={items.filter(({ active }) => !active).length} className="mb-4" />
       <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card md:rounded-none md:border-0 md:shadow-none">
-        {(isPending || (items.length > 0 && !isOrdering)) && <WatchColumns />}
+        {(isPending || (items.length > 0 && !isOrdering)) && <WatchColumns withSignal />}
         {isPending && (
           <div role="status" aria-busy className="divide-y divide-primary-100">
             <span className="sr-only">กำลังโหลด Watchlist</span>
             {Array.from({ length: 4 }, (_, index) => (
-              <WatchRowSkeleton key={index} />
+              <WatchRowSkeleton key={index} withSignal />
             ))}
           </div>
         )}
