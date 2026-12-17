@@ -140,5 +140,5 @@ export const chartDoc: ComponentDocData = {
   code: '<PriceChart bars={candles.bars} type="candle" summary="NVDA 1 เดือน ขึ้น 2.14%" />',
   related: ['Segmented control', 'Price change'],
   prev: 'List row',
-  next: 'Tab bar',
+  next: 'Insight card',
 };
