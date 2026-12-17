@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import { useCandles } from '@/hooks/queries/useCandles';
 import { useSearchedStock, useStock } from '@/hooks/queries/useStock';
+import { useStockInsight } from '@/hooks/queries/useStockInsight';
 import { useToggleWatchlist } from '@/hooks/queries/useToggleWatchlist';
 import { ApiError } from '@/lib/api/client';
 import type { ChartRange } from '@/lib/api/stocks';
 import { RANGE_LABELS } from '../chartRanges';
 import { CompanyCard } from '../components/CompanyCard';
 import { FactsSkeleton } from '../components/FactsCard';
+import { InsightDetailCard, InsightDetailSkeleton } from '../components/InsightDetailCard';
 import { PERFORMANCE_TITLE, PerformanceCard } from '../components/PerformanceCard';
 import { RiskCard } from '../components/RiskCard';
 import { SignalCard } from '../components/SignalCard';
@@ -24,6 +26,8 @@ export function StockDetails({ symbol }: { symbol: string }) {
   // Asked together: the chart does not wait for the header.
   const { data: stock, error, isPending, refetch } = useStock(symbol);
   const candles = useCandles(symbol, range);
+  // Apart from the details: the AI can take 20 seconds, and the page must not wait for it.
+  const insight = useStockInsight(symbol);
   const searchedStock = useSearchedStock(symbol);
   const toggleWatchlist = useToggleWatchlist();
 
@@ -70,6 +74,13 @@ export function StockDetails({ symbol }: { symbol: string }) {
           <RiskCard risk={stock.signal.risk} />
         </div>
       )}
+      {/* Written from the signal: none without one. Null, or failing, shows nothing. */}
+      {stock?.signal &&
+        (insight.isPending ? (
+          <InsightDetailSkeleton />
+        ) : (
+          insight.data && <InsightDetailCard insight={insight.data} />
+        ))}
       <div className="grid items-start gap-4 md:grid-cols-2 md:gap-6">
         {stock ? (
           <>

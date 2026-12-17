@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { PriceChartProps } from '@/components/ui/PriceChart';
 import { ApiError } from '@/lib/api/client';
+import { getStockInsight } from '@/lib/api/insights';
 import { getCandles, getIndicators, getStock } from '@/lib/api/stocks';
 import { addToWatchlist } from '@/lib/api/watchlist';
 import { STOCKS_SEARCH_KEY } from '@/hooks/queries/useStocksSearch';
@@ -34,12 +35,15 @@ jest.mock('@/components/ui/PriceChart', () => ({
   ),
 }));
 jest.mock('@/lib/api/watchlist', () => ({ addToWatchlist: jest.fn() }));
+jest.mock('@/lib/api/insights', () => ({ getStockInsight: jest.fn() }));
 const get = jest.mocked(getStock);
 const getBars = jest.mocked(getCandles);
 const getLines = jest.mocked(getIndicators);
+const getInsight = jest.mocked(getStockInsight);
 
 beforeEach(() => {
   get.mockReset();
+  getInsight.mockReset().mockResolvedValue(null);
   getBars.mockReset().mockImplementation(async (_, range) => makeCandles(range));
   getLines.mockReset().mockImplementation(async (_, range, ids) => makeIndicators(range, [...ids]));
   window.localStorage.clear();
@@ -274,4 +278,23 @@ it('shows the signal card only when the stock has a signal', async () => {
   const risk = screen.getByRole('region', { name: 'ความเสี่ยง' });
   expect(within(risk).getByText('$104.88')).toBeInTheDocument();
   expect(within(risk).getByText('$9.20')).toBeInTheDocument();
+});
+
+it('loads the AI insight apart and shows it under the signal, or nothing when there is none', async () => {
+  const signal = {
+    asOfDate: '2026-12-16',
+    daily: { score: 40, label: 'ADD' as const, reasons: [] },
+    monthly: null,
+    risk: { stopLoss: 104.88, atr: 9.2 },
+  };
+  get.mockResolvedValue(makeStockDetails('NVDA', { signal }));
+  let answer: (insight: null) => void = () => {};
+  getInsight.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+  renderWithQuery(<StockDetails symbol="NVDA" />);
+  // The rest of the page does not wait for the AI.
+  await screen.findByRole('region', { name: 'สัญญาณรวมและแนวโน้ม' });
+  expect(screen.getByText('AI กำลังสรุป อาจใช้เวลาสักครู่')).toBeInTheDocument();
+  answer(null);
+  await waitFor(() => expect(screen.queryByText('AI Insight')).not.toBeInTheDocument());
+  expect(getInsight).toHaveBeenCalledWith('NVDA', expect.anything());
 });
