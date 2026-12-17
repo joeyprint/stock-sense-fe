@@ -4,9 +4,8 @@ import { Chip, Signal } from '@/components/ui/Chip';
 import { PriceChange } from '@/components/ui/PriceChange';
 import { Sparkline } from '@/components/ui/Sparkline';
 import { formatPrice } from '@/lib/format';
+import { SIGNAL_LABELS, type SignalLabel } from '@/lib/signals';
 import { cn } from '@/lib/utils';
-
-const SIGNAL_LABELS = { up: 'เข้าเพิ่ม', hold: 'ถือ', dn: 'ระวัง' };
 
 type WatchRowProps = {
   ticker: string;
@@ -17,7 +16,7 @@ type WatchRowProps = {
   change: number | null;
   /** About a month of closes for the mini chart. */
   spark?: readonly number[];
-  signal?: keyof typeof SIGNAL_LABELS;
+  signal?: SignalLabel;
   /** From the backend: inactive stocks stopped trading. */
   status?: 'active' | 'inactive';
   /** Active rows link here (Stock Details). */
@@ -55,7 +54,7 @@ export function WatchRow(props: WatchRowProps) {
         price === null ? 'ไม่มีราคา' : `${price.toFixed(2)} ดอลลาร์`,
         change !== null &&
           `${change > 0 ? 'ขึ้น' : change < 0 ? 'ลง' : 'ไม่เปลี่ยน'} ${Math.abs(change).toFixed(2)}%`,
-        signal && `สัญญาณ ${SIGNAL_LABELS[signal]}`,
+        signal && `สัญญาณ ${SIGNAL_LABELS[signal].text}`,
       ]
         .filter(Boolean)
         .join(' ');
@@ -121,7 +120,7 @@ export function WatchRow(props: WatchRowProps) {
           </div>
           {signal && (
             <div className="flex w-19 shrink-0 justify-end">
-              <Signal kind={signal}>{SIGNAL_LABELS[signal]}</Signal>
+              <Signal kind={SIGNAL_LABELS[signal].kind}>{SIGNAL_LABELS[signal].text}</Signal>
             </div>
           )}
         </>
