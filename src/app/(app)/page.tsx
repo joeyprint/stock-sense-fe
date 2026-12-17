@@ -1,10 +1,12 @@
 import Link from 'next/link';
+import { OverviewInsights } from '@/components/features/insights/containers/OverviewInsights';
 import { Watchlist } from '@/components/features/watchlist/containers/Watchlist';
 import { Page } from '@/components/layout/Page';
 
 export default function OverviewPage() {
   return (
     <Page title="Overview" hideTitle>
+      <OverviewInsights />
       <Watchlist />
       {process.env.NODE_ENV !== 'production' && (
         <Link

@@ -40,7 +40,8 @@ export function InsightCard({
       asChild
       interactive
       className={cn(
-        'flex flex-col gap-2',
+        // relative: holds the sr-only label, which would otherwise widen a scrolling row of cards.
+        'relative flex flex-col gap-2',
         inCard && 'rounded-lg border-0 bg-gray-50 shadow-none',
         className,
       )}

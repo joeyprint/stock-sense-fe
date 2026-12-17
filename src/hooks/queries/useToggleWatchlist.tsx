@@ -4,6 +4,7 @@ import { toast } from '@/components/ui/Toast';
 import { ApiError } from '@/lib/api/client';
 import type { StockDetails, StockSearchPage } from '@/lib/api/stocks';
 import { addToWatchlist, removeFromWatchlist } from '@/lib/api/watchlist';
+import { INSIGHTS_KEY } from './useInsights';
 import { STOCK_DETAILS_KEY } from './useStock';
 import { STOCKS_SEARCH_KEY } from './useStocksSearch';
 import { WATCHLIST_KEY } from './useWatchlist';
@@ -74,7 +75,8 @@ export function useToggleWatchlist() {
     onSettled: () => {
       // Only after the last tap: an earlier refresh would undo stars still being saved.
       if (queryClient.isMutating({ mutationKey: TOGGLE_KEY }) > 1) return;
-      for (const queryKey of [...STAR_KEYS, WATCHLIST_KEY]) {
+      // Insights only cover stocks in the Watchlist.
+      for (const queryKey of [...STAR_KEYS, WATCHLIST_KEY, INSIGHTS_KEY]) {
         void queryClient.invalidateQueries({ queryKey });
       }
     },
