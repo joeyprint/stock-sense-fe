@@ -30,12 +30,19 @@ beforeEach(() => {
 
 it('shows a skeleton, then every stock with its price', async () => {
   get.mockResolvedValue(
-    makeWatchlistPage([makeWatchlistItem('NVDA'), makeWatchlistItem('AMZN', { quote: null })]),
+    makeWatchlistPage([
+      makeWatchlistItem('NVDA', {
+        signal: { asOfDate: '2026-12-11', score: -62, label: 'CAUTION' },
+      }),
+      makeWatchlistItem('AMZN', { quote: null }),
+    ]),
   );
   renderWithQuery(<Watchlist />);
   expect(screen.getByText('กำลังโหลด Watchlist')).toBeInTheDocument();
   expect(
-    await screen.findByRole('link', { name: 'NVDA Corporation 128.29 ดอลลาร์ ขึ้น 0.59%' }),
+    await screen.findByRole('link', {
+      name: 'NVDA Corporation 128.29 ดอลลาร์ ขึ้น 0.59% สัญญาณ ระวัง',
+    }),
   ).toHaveAttribute('href', '/stocks/NVDA');
   expect(screen.getByRole('link', { name: 'AMZN Corporation ไม่มีราคา' })).toBeInTheDocument();
   expect(screen.queryByText('กำลังโหลด Watchlist')).not.toBeInTheDocument();

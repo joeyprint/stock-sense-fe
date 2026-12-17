@@ -36,6 +36,7 @@ export function WatchlistRows({
                 price={item.quote?.last ?? null}
                 change={item.quote?.changePercent ?? null}
                 spark={item.quote?.sparkline}
+                signal={item.signal?.label ?? null}
                 href={`/stocks/${item.symbol}`}
               />
             </SwipeToRemove>

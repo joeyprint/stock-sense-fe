@@ -18,7 +18,7 @@ export function WatchlistMore({ failed, loading, onRetry }: WatchlistMoreProps) 
   return (
     <div role="status" aria-busy>
       <span className="sr-only">กำลังโหลดหุ้นเพิ่ม</span>
-      <WatchRowSkeleton />
+      <WatchRowSkeleton withSignal />
     </div>
   );
 }
