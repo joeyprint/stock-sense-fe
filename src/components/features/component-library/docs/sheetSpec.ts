@@ -40,7 +40,7 @@ export const sheetProps: ComponentDocData['props'] = [
     type: "'auto' | 'sheet' | 'modal' | 'full'",
     defaultValue: "'auto'",
     description:
-      'auto = sheet บนมือถือ, modal ตั้งแต่ 768px · full = เต็มจอ ใช้กับกราฟ ปุ่มปิดอยู่ซ้าย มีเส้นใต้หัว (J8) คู่กับ useFullScreen เพื่อให้ปุ่มย้อนกลับปิดแค่แผง',
+      'auto = sheet บนมือถือ, modal ตั้งแต่ 768px · full = เต็มจอ ใช้กับกราฟ ปุ่มปิดอยู่ซ้าย มีเส้นใต้หัว (J8) · ทุกแบบ: ปุ่มย้อนกลับปิดแค่แผงแล้วอยู่หน้าเดิม (backClosesOnly ปิดได้ถ้าในแผงมีลิงก์ที่พาไปหน้าอื่น)',
   },
   {
     name: 'dismissible',

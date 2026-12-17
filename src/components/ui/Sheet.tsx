@@ -42,6 +42,11 @@ type SheetProps = VariantProps<typeof sheetVariants> & {
   dismissible?: boolean;
   /** Focused on open instead of the close button, e.g. a search box. Don't use autoFocus: focus would not return on close. */
   initialFocusRef?: RefObject<HTMLElement | null>;
+  /**
+   * true: opening adds a history entry, so browser back closes only the sheet and stays on the page.
+   * false when something inside navigates as it closes (a search result): the entry would race the new page.
+   */
+  backClosesOnly?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -56,13 +61,14 @@ export function Sheet({
   variant = 'auto',
   dismissible = true,
   initialFocusRef,
+  backClosesOnly = true,
   className,
   children,
 }: SheetProps) {
   // Radix returns focus only to its own Trigger; we open from anywhere, so remember who had it.
   // shortcut: Safari doesn't focus a clicked button, so focus falls back to the page there; pass the opener in if that matters.
   const openerRef = useRef<HTMLElement | null>(null);
-  useCloseOnBack(open, onClose);
+  useCloseOnBack(open, onClose, { ownEntry: backClosesOnly });
   const closeButton = (
     <Dialog.Close asChild>
       <IconButton icon={<XIcon />} label="ปิด" variant={variant === 'full' ? 'ghost' : 'tonal'} />

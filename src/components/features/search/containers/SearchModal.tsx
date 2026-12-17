@@ -34,6 +34,8 @@ export function SearchModalProvider({ children }: { children: ReactNode }) {
         variant="modal"
         onClose={close}
         initialFocusRef={inputRef}
+        // A result is a link: back from the stock page should land here without a leftover entry.
+        backClosesOnly={false}
         // Pinned near the top, so the box stays put while the results change height.
         className="mt-[min(7.5rem,10dvh)] mb-auto max-h-[85dvh]"
       >

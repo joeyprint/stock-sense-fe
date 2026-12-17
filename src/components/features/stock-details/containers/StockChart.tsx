@@ -8,7 +8,7 @@ import { Segmented } from '@/components/ui/Segmented';
 import { Sheet } from '@/components/ui/Sheet';
 import { useCandles } from '@/hooks/queries/useCandles';
 import { useIndicators } from '@/hooks/queries/useIndicators';
-import { useFullScreen } from '@/hooks/useFullScreen';
+import { useDisclosure } from '@/hooks/useDisclosure';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import type { ChartRange, StockDetails } from '@/lib/api/stocks';
 import {
@@ -38,7 +38,8 @@ type StockChartProps = {
 export function StockChart({ symbol, stock, range, onRangeChange, summary }: StockChartProps) {
   // Same query as the page's header: asked once.
   const candles = useCandles(symbol, range);
-  const fullScreen = useFullScreen();
+  // Sheet adds the history entry, so back closes full screen and stays on the stock.
+  const fullScreen = useDisclosure();
   const [isPicking, setPicking] = useState(false);
 
   // The same picks on every stock, kept on this device. Stored by hand or by an older app: keep known ids only.

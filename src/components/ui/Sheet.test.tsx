@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useDisclosure } from '@/hooks/useDisclosure';
 import { Sheet } from './Sheet';
@@ -43,7 +43,14 @@ it.each([
       user.click(screen.getByRole('button', { name: 'ปิด' })),
   },
   { name: 'a tap on the scrim', close: clickScrim },
-  { name: 'browser back', close: async () => void fireEvent.popState(window) },
+  {
+    name: 'browser back',
+    // A real back: the sheet added an entry for it, and closes once that entry is gone.
+    close: async () => {
+      act(() => window.history.back());
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    },
+  },
 ])('closes with $name and gives focus back to the button that opened it', async ({ close }) => {
   const user = await setup();
   await close(user);
