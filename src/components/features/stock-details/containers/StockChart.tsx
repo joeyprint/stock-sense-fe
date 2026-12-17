@@ -1,6 +1,7 @@
 'use client';
 
 import { SlidersHorizontalIcon } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
@@ -44,6 +45,14 @@ export function StockChart({ symbol, stock, range, onRangeChange, summary }: Sto
   const [isPicking, setPicking] = useState(false);
   const help = useDisclosure();
   const [helpId, setHelpId] = useState<IndicatorId>();
+  const router = useRouter();
+  // Each open sheet added a history entry for back. Take them off first, so back from the lesson
+  // lands on the stock with nothing open, rather than walking through sheets Next kept open.
+  const readLesson = (href: string) => {
+    const layers = 2 + (fullScreen.isOpen ? 1 : 0);
+    window.addEventListener('popstate', () => setTimeout(() => router.push(href)), { once: true });
+    window.history.go(-layers);
+  };
 
   // The same picks on every stock, kept on this device. Stored by hand or by an older app: keep known ids only.
   const { value: stored, setValue: setPicked } = useLocalStorage(
@@ -129,7 +138,13 @@ export function StockChart({ symbol, stock, range, onRangeChange, summary }: Sto
         }}
       />
       {/* Over the picker: closing it goes back to the picks as they were. */}
-      <IndicatorHelpSheet symbol={symbol} id={helpId} open={help.isOpen} onClose={help.close} />
+      <IndicatorHelpSheet
+        symbol={symbol}
+        id={helpId}
+        open={help.isOpen}
+        onClose={help.close}
+        onReadLesson={readLesson}
+      />
       <Button
         variant="outlined"
         size="lg"

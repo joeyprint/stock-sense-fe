@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { getIndicators } from '@/lib/api/stocks';
 import { renderWithQuery } from '@/test/renderWithQuery';
 import { makeIndicators } from '@/test/stocks';
@@ -47,4 +48,19 @@ it('asks for nothing for an indicator without a scale, and opens its lesson', ()
   expect(screen.getByRole('link', { name: 'อ่านเต็ม' })).toHaveAttribute('href', '/learn/ema');
   expect(screen.queryByText(/ตอนนี้/)).not.toBeInTheDocument();
   expect(get).not.toHaveBeenCalled();
+});
+
+it('hands "อ่านเต็ม" to the page, so it can close its panels before leaving', async () => {
+  const onReadLesson = jest.fn();
+  renderWithQuery(
+    <IndicatorHelpSheet
+      symbol="NVDA"
+      id="macd"
+      open
+      onClose={() => {}}
+      onReadLesson={onReadLesson}
+    />,
+  );
+  await userEvent.click(screen.getByRole('link', { name: 'อ่านเต็ม' }));
+  expect(onReadLesson).toHaveBeenCalledWith('/learn/macd');
 });

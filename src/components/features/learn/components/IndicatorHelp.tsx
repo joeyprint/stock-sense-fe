@@ -13,10 +13,20 @@ type IndicatorHelpProps = {
   scale?: HelpScale;
   /** Today's value on the scale, when known. */
   now?: { symbol: string; value: number };
+  /** Opens the lesson instead of the plain link, e.g. to close the panels first. New-tab clicks still use the link. */
+  onReadLesson?: (href: string) => void;
 };
 
 /** The "?" panel's body (Hi-fi J6 · 2): what it is, its scale, how to read it, and the full lesson. */
-export function IndicatorHelp({ group, content, lessonSlug, scale, now }: IndicatorHelpProps) {
+export function IndicatorHelp({
+  group,
+  content,
+  lessonSlug,
+  scale,
+  now,
+  onReadLesson,
+}: IndicatorHelpProps) {
+  const href = `/learn/${lessonSlug}`;
   const edges = scale && [0, ...scale.marks, 100];
   return (
     <div className="flex flex-col gap-4">
@@ -88,7 +98,15 @@ export function IndicatorHelp({ group, content, lessonSlug, scale, now }: Indica
         ))}
       </ul>
       {/* shortcut: no "ถาม AI" yet; it comes with the chat (Phase 2 later), then it sits left of this. */}
-      <Link href={`/learn/${lessonSlug}`} className={cn(buttonVariants({ size: 'lg' }), 'w-full')}>
+      <Link
+        href={href}
+        onClick={(event) => {
+          if (!onReadLesson || event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          onReadLesson(href);
+        }}
+        className={cn(buttonVariants({ size: 'lg' }), 'w-full')}
+      >
         อ่านเต็ม
         <ChevronRightIcon aria-hidden />
       </Link>

@@ -16,10 +16,17 @@ type IndicatorHelpSheetProps = {
   id: IndicatorId | undefined;
   open: boolean;
   onClose: () => void;
+  onReadLesson?: (href: string) => void;
 };
 
 /** The "?" of the indicator picker: a short version of the indicator's lesson, with today's value. */
-export function IndicatorHelpSheet({ symbol, id, open, onClose }: IndicatorHelpSheetProps) {
+export function IndicatorHelpSheet({
+  symbol,
+  id,
+  open,
+  onClose,
+  onReadLesson,
+}: IndicatorHelpSheetProps) {
   const info = id && indicatorInfo(id);
   const lesson = id && LESSONS.find(({ indicators }) => indicators.includes(id));
   const content = lesson && LESSON_CONTENT[lesson.slug];
@@ -42,6 +49,7 @@ export function IndicatorHelpSheet({ symbol, id, open, onClose }: IndicatorHelpS
           lessonSlug={lesson.slug}
           scale={scale}
           now={typeof value === 'number' ? { symbol, value } : undefined}
+          onReadLesson={onReadLesson}
         />
       )}
     </Sheet>
