@@ -21,6 +21,7 @@ import { CHART_RANGES } from '../chartRanges';
 import { ChartCard } from '../components/ChartCard';
 import { FullScreenTitle } from '../components/FullScreenTitle';
 import { IndicatorPicker } from '../components/IndicatorPicker';
+import { IndicatorHelpSheet } from './IndicatorHelpSheet';
 import { indicatorLayers } from '../indicatorLayers';
 
 const NOTHING_PICKED: unknown = [];
@@ -41,6 +42,8 @@ export function StockChart({ symbol, stock, range, onRangeChange, summary }: Sto
   // Sheet adds the history entry, so back closes full screen and stays on the stock.
   const fullScreen = useDisclosure();
   const [isPicking, setPicking] = useState(false);
+  const help = useDisclosure();
+  const [helpId, setHelpId] = useState<IndicatorId>();
 
   // The same picks on every stock, kept on this device. Stored by hand or by an older app: keep known ids only.
   const { value: stored, setValue: setPicked } = useLocalStorage(
@@ -120,7 +123,13 @@ export function StockChart({ symbol, stock, range, onRangeChange, summary }: Sto
           setPicking(false);
         }}
         onClose={() => setPicking(false)}
+        onHelp={(id) => {
+          setHelpId(id);
+          help.open();
+        }}
       />
+      {/* Over the picker: closing it goes back to the picks as they were. */}
+      <IndicatorHelpSheet symbol={symbol} id={helpId} open={help.isOpen} onClose={help.close} />
       <Button
         variant="outlined"
         size="lg"

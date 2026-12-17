@@ -4,6 +4,14 @@ import type { ReactNode } from 'react';
 /** Colour of a tag in "อ่านยังไง": the Signal chip's kinds, plus plain. */
 export type ReadTone = 'up' | 'hold' | 'dn' | 'plain';
 
+// The Signal chip's colours (Hi-fi .sig up / hold / dn / chip).
+export const TONE_CLASSES: Record<ReadTone, string> = {
+  up: 'bg-up-bg text-up',
+  hold: 'bg-warning-50 text-warning-800',
+  dn: 'bg-dn-bg text-dn',
+  plain: 'bg-primary-100 text-primary-800',
+};
+
 /** One lesson's text, in the four parts of Hi-fi Lesson · DLesson. Strings only, so Joey can check the words in one place. */
 export type LessonContent = {
   /** One or two sentences under the title. */

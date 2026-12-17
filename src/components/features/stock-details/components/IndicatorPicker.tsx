@@ -24,7 +24,7 @@ type IndicatorPickerProps = {
   range: ChartRange;
   onApply: (picked: IndicatorId[]) => void;
   onClose: () => void;
-  /** The "?" next to each one. Without it there is no "?" (the help panel comes in F9). */
+  /** The "?" next to each one opens its help. Without it there is no "?". */
   onHelp?: (id: IndicatorId) => void;
 };
 
