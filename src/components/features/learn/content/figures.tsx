@@ -11,7 +11,7 @@ const color = (token: Color) => `var(--color-${token})`;
 const WIDTH = 326;
 const FIGURE = 'mx-auto block w-full max-w-82 xl:max-w-105';
 
-/** 60 made-up daily bars: up for two thirds, then down. Same seed, same picture. */
+/** 60 made-up daily bars: up for two thirds, then down and choppier. Same seed, same picture. */
 export const TREND_BARS: Bar[] = (() => {
   let state = 5;
   const random = () => {
@@ -21,12 +21,14 @@ export const TREND_BARS: Bar[] = (() => {
   let close = 100;
   return Array.from({ length: 60 }, (_, index) => {
     const open = close;
-    close = open + (random() - 0.5) * 3 + (index < 40 ? 0.7 : -1.2);
+    // Falls swing harder than climbs, as they do: the ATR lesson shows it.
+    const swing = index < 40 ? 1 : 1.8;
+    close = open + (random() - 0.5) * 3 * swing + (index < 40 ? 0.7 : -1.6);
     return {
       open,
       close,
-      high: Math.max(open, close) + random() * 1.5,
-      low: Math.min(open, close) - random() * 1.5,
+      high: Math.max(open, close) + random() * 1.5 * swing,
+      low: Math.min(open, close) - random() * 1.5 * swing,
     };
   });
 })();
@@ -40,8 +42,8 @@ export function ema(values: readonly number[], length: number) {
 
 export const closes = (bars: readonly Bar[]) => bars.map((bar) => bar.close);
 
-/** Supertrend 10, 3 as the API computes it, split into its up and down lines. */
-export function supertrend(bars: readonly Bar[]) {
+/** Average daily range over `length` bars (fewer at the start), counting gaps from the last close. */
+export function atr(bars: readonly Bar[], length: number) {
   const ranges = bars.map((bar, index) =>
     index
       ? Math.max(
@@ -51,18 +53,89 @@ export function supertrend(bars: readonly Bar[]) {
         )
       : bar.high - bar.low,
   );
+  return ranges.map((_, index) => {
+    const recent = ranges.slice(Math.max(0, index - length + 1), index + 1);
+    return recent.reduce((sum, range) => sum + range, 0) / recent.length;
+  });
+}
+
+/** RSI 14: the share of the last 14 days' moves that went up, 0 to 100; none for the first 14 days. */
+export function rsi(values: readonly number[]) {
+  return values.map((_, index) => {
+    if (index < 14) return null;
+    const moves = values
+      .slice(index - 13, index + 1)
+      .map((value, at) => value - values[index - 14 + at]);
+    const up = moves.filter((move) => move > 0).reduce((sum, move) => sum + move, 0);
+    const down = -moves.filter((move) => move < 0).reduce((sum, move) => sum + move, 0);
+    return up + down ? (100 * up) / (up + down) : 50;
+  });
+}
+
+/** ADX 14: how one-sided the last 14 days' moves were, 0 to 100, averaged again over 14; none for the first 27 days. */
+export function adx(bars: readonly Bar[]) {
+  const average = (values: readonly number[], index: number) =>
+    values.slice(index - 13, index + 1).reduce((sum, value) => sum + value, 0) / 14;
+  const ranges = atr(bars, 1);
+  const ups = bars.map((bar, index) => {
+    const up = index ? bar.high - bars[index - 1].high : 0;
+    const down = index ? bars[index - 1].low - bar.low : 0;
+    return up > down && up > 0 ? up : 0;
+  });
+  const downs = bars.map((bar, index) => {
+    const up = index ? bar.high - bars[index - 1].high : 0;
+    const down = index ? bars[index - 1].low - bar.low : 0;
+    return down > up && down > 0 ? down : 0;
+  });
+  const spread = bars.map((_, index) => {
+    if (index < 14) return 0;
+    const plus = average(ups, index) / average(ranges, index);
+    const minus = average(downs, index) / average(ranges, index);
+    return plus + minus ? (100 * Math.abs(plus - minus)) / (plus + minus) : 0;
+  });
+  return bars.map((_, index) => (index < 27 ? null : average(spread, index)));
+}
+
+/** Bollinger 20, 2: the 20-day average and two standard deviations either side; none for the first 19 days. */
+export function bollinger(values: readonly number[]) {
+  const bands = values.map((_, index) => {
+    if (index < 19) return null;
+    const recent = values.slice(index - 19, index + 1);
+    const middle = recent.reduce((sum, value) => sum + value, 0) / 20;
+    const spread = Math.sqrt(recent.reduce((sum, value) => sum + (value - middle) ** 2, 0) / 20);
+    return { middle, upper: middle + 2 * spread, lower: middle - 2 * spread };
+  });
+  return {
+    upper: bands.map((band) => band?.upper ?? null),
+    middle: bands.map((band) => band?.middle ?? null),
+    lower: bands.map((band) => band?.lower ?? null),
+  };
+}
+
+/** MACD 12, 26, 9: the gap between two averages, its own average, and the difference as bars. */
+export function macd(values: readonly number[]) {
+  const fast = ema(values, 12);
+  const slow = ema(values, 26);
+  const line = values.map((_, index) => fast[index] - slow[index]);
+  const signal = ema(line, 9);
+  return { line, signal, histogram: line.map((value, index) => value - signal[index]) };
+}
+
+/** Supertrend 10, 3 as the API computes it, split into its up and down lines. */
+export function supertrend(bars: readonly Bar[]) {
+  const swing = atr(bars, 10);
   let upper = Infinity;
   let lower = -Infinity;
   let isUp = true;
   const up: (number | null)[] = [];
   const down: (number | null)[] = [];
   bars.forEach((bar, index) => {
-    const recent = ranges.slice(Math.max(0, index - 9), index + 1);
-    const atr = recent.reduce((sum, range) => sum + range, 0) / recent.length;
     const middle = (bar.high + bar.low) / 2;
     const previous = bars[index - 1]?.close ?? bar.close;
-    upper = middle + 3 * atr < upper || previous > upper ? middle + 3 * atr : upper;
-    lower = middle - 3 * atr > lower || previous < lower ? middle - 3 * atr : lower;
+    upper =
+      middle + 3 * swing[index] < upper || previous > upper ? middle + 3 * swing[index] : upper;
+    lower =
+      middle - 3 * swing[index] > lower || previous < lower ? middle - 3 * swing[index] : lower;
     if (isUp && bar.close < lower) isUp = false;
     else if (!isUp && bar.close > upper) isUp = true;
     // Like the API: no line until there are 10 bars to measure the swing on.
@@ -72,18 +145,14 @@ export function supertrend(bars: readonly Bar[]) {
   return { up, down };
 }
 
-/** Straight lines between hand-picked points, one value per bar: for panels drawn to match the bars. */
-export function sketch(length: number, points: readonly [number, number][]) {
-  return Array.from({ length }, (_, index) => {
-    const next = points.findIndex(([at]) => at >= index);
-    if (next <= 0) return points[Math.max(next, 0)][1];
-    const [fromAt, from] = points[next - 1];
-    const [toAt, to] = points[next];
-    return from + ((to - from) * (index - fromAt)) / (toAt - fromAt);
-  });
-}
-
-export type FigureLine = { points: Points; color: Color; width?: number; dash?: [number, number] };
+export type FigureLine = {
+  points: Points;
+  color: Color;
+  width?: number;
+  dash?: [number, number];
+  /** Bars from 0 instead of a line: green above, red below (MACD). */
+  histogram?: boolean;
+};
 
 /** Polyline segments, broken where a value is missing. */
 function Line({
@@ -91,9 +160,24 @@ function Line({
   color: token,
   width = 2,
   dash,
+  histogram,
   x,
   y,
 }: FigureLine & { x: (index: number) => number; y: (value: number) => number }) {
+  if (histogram)
+    return points.map(
+      (value, index) =>
+        value !== null && (
+          <rect
+            key={index}
+            x={x(index) - 2}
+            y={Math.min(y(value), y(0))}
+            width="4"
+            height={Math.abs(y(value) - y(0))}
+            fill={color(value >= 0 ? 'success-300' : 'error-300')}
+          />
+        ),
+    );
   const segments: string[][] = [[]];
   points.forEach((value, index) =>
     value === null ? segments.push([]) : segments.at(-1)!.push(`${x(index)},${y(value)}`),
@@ -117,11 +201,14 @@ function Line({
 export function PriceFigure({
   bars,
   lines,
+  fill,
   label,
   height = 170,
 }: {
   bars: readonly Bar[];
   lines: FigureLine[];
+  /** Shaded between two lines, under the candles (Bollinger). */
+  fill?: { upper: Points; lower: Points; color: Color };
   label: string;
   height?: number;
 }) {
@@ -136,6 +223,20 @@ export function PriceFigure({
   const y = (value: number) => 8 + ((top - value) / (top - bottom)) * (height - 16);
   return (
     <svg viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={label} className={FIGURE}>
+      {fill && (
+        <polygon
+          opacity=".55"
+          fill={color(fill.color)}
+          points={[
+            ...fill.upper.map((value, index) => value !== null && `${x(index)},${y(value)}`),
+            ...fill.lower
+              .map((value, index) => value !== null && `${x(index)},${y(value)}`)
+              .reverse(),
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        />
+      )}
       {bars.map((bar, index) => {
         const tone = bar.close >= bar.open ? 'chart-up' : 'chart-dn';
         return (
