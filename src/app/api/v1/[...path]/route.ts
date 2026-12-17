@@ -1,6 +1,6 @@
 /** The only API calls the browser may make through this server, which adds the key. */
 const ALLOWED: Record<string, RegExp> = {
-  GET: /^\/api\/v1\/(ping|stocks\/search|stocks\/[^/]+(\/candles|\/indicators)?|watchlist)$/,
+  GET: /^\/api\/v1\/(ping|insights|stocks\/search|stocks\/[^/]+(\/candles|\/indicators|\/insight)?|watchlist)$/,
   POST: /^\/api\/v1\/watchlist$/,
   PATCH: /^\/api\/v1\/watchlist\/order$/,
   DELETE: /^\/api\/v1\/watchlist\/[^/]+$/,

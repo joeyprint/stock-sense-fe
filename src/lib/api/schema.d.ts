@@ -766,6 +766,319 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/stocks/{symbol}/insight": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * AI insight of one stock
+     * @description A short Thai note from Gemini on the stock's chart signal and its recent Finnhub news, for the latest finished
+     *     trading day. Watchlist stocks get theirs from the 05:30 Bangkok job; any other stock gets one on its first view
+     *     of the day, which can take up to 20 seconds, so call it apart from the details and do not hold the page for it.
+     *     When writing fails, the newest older insight comes back with `stale: true`; `data` is null when there is none,
+     *     or when the stock has under 60 finished days (no signal). Score and label are the chart signal, never the AI's;
+     *     headlines, links and times are Finnhub's. Not investment advice; the frontend shows that text.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          /** @description Ticker, any case; 1-10 characters of A-Z or `.` */
+          symbol: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description The insight, or `data` null */
+        200: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "data": {
+             *         "symbol": "NVDA",
+             *         "asOfDate": "2026-12-15",
+             *         "createdAt": "2026-12-15T22:31:00Z",
+             *         "stale": false,
+             *         "signal": {
+             *           "score": -90,
+             *           "label": "CAUTION",
+             *           "previousLabel": "HOLD"
+             *         },
+             *         "changePercent": -1.8,
+             *         "importance": "HIGH",
+             *         "summary": "กราฟยังเป็นขาลงทั้งรายวันและรายเดือน แต่ข่าวจีนเปิดทางให้ส่งออกชิปเพิ่มเป็นข่าวดีที่ขัดกับกราฟ ควรจับตาว่าราคาจะกลับขึ้นเหนือ EMA 50 ได้ไหม",
+             *         "points": [
+             *           "ราคาอยู่ใต้ EMA 50 และ Supertrend เป็นขาลง",
+             *           "RSI 38 ยังไม่ถึงโซนขายมากเกินไป"
+             *         ],
+             *         "news": [
+             *           {
+             *             "headline": "China Reportedly Says Trump Is Open To More Chip Exports",
+             *             "source": "Yahoo",
+             *             "url": "https://finance.yahoo.com/news/example",
+             *             "publishedAt": "2026-12-16T07:44:00Z",
+             *             "why": "ถ้าส่งออกจีนได้อีก ยอดขายส่วนที่หายไปอาจกลับมา",
+             *             "stance": "AGAINST"
+             *           }
+             *         ]
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["StockInsightEnvelope"];
+          };
+        };
+        /** @description The symbol has characters other than A-Z or `.`, or is longer than 10 */
+        400: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "error": {
+             *         "code": "INVALID_PARAMETER",
+             *         "message": "symbol must be 1-10 characters of A-Z or .",
+             *         "details": [
+             *           {
+             *             "field": "symbol",
+             *             "reason": "INVALID_FORMAT"
+             *           }
+             *         ],
+             *         "requestId": "3f0c9a52-6b1d-4c8e-9a41-2f8e5c7d1b90",
+             *         "timestamp": "2026-12-16T01:00:00Z"
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["Error"];
+          };
+        };
+        401: components["responses"]["Unauthorized"];
+        /** @description No active symbol with that ticker */
+        404: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "error": {
+             *         "code": "RESOURCE_NOT_FOUND",
+             *         "message": "no active symbol ZZZZ",
+             *         "requestId": "3f0c9a52-6b1d-4c8e-9a41-2f8e5c7d1b90",
+             *         "timestamp": "2026-12-16T01:00:00Z"
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["Error"];
+          };
+        };
+        500: components["responses"]["InternalError"];
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/insights": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * AI insights of the watchlist, most important first
+     * @description The newest insight of each active watchlist stock that has one (no news; the full insight is on the stock route).
+     *     Order: the label changed from the previous insight (`LABEL_CHANGED`), then importance HIGH (`HIGH_IMPORTANCE`),
+     *     then a move of 3 % or more that day (`BIG_MOVE`), then the size of the score; ties keep the watchlist order.
+     *     `highlights` lists the rules each item matched, possibly none. The Overview shows page 1. Never calls the AI.
+     */
+    get: {
+      parameters: {
+        query?: {
+          /** @description Page number, 1 or more */
+          page?: number;
+          /** @description Items per page */
+          pageSize?: number;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description One page. A page past the end has `items` empty and the real `total`. */
+        200: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "data": {
+             *         "items": [
+             *           {
+             *             "symbol": "NVDA",
+             *             "name": "NVIDIA Corporation",
+             *             "asOfDate": "2026-12-15",
+             *             "createdAt": "2026-12-15T22:31:00Z",
+             *             "stale": false,
+             *             "signal": {
+             *               "score": -90,
+             *               "label": "CAUTION",
+             *               "previousLabel": "HOLD"
+             *             },
+             *             "changePercent": -1.8,
+             *             "importance": "HIGH",
+             *             "highlights": [
+             *               "LABEL_CHANGED",
+             *               "HIGH_IMPORTANCE"
+             *             ],
+             *             "summary": "กราฟยังเป็นขาลง แต่ข่าวจีนเปิดทางส่งออกชิปเป็นข่าวดีที่ขัดกับกราฟ"
+             *           },
+             *           {
+             *             "symbol": "KO",
+             *             "name": "Coca-Cola Company",
+             *             "asOfDate": "2026-12-15",
+             *             "createdAt": "2026-12-15T22:31:00Z",
+             *             "stale": false,
+             *             "signal": {
+             *               "score": -30,
+             *               "label": "HOLD",
+             *               "previousLabel": "HOLD"
+             *             },
+             *             "changePercent": 0.4,
+             *             "importance": "MEDIUM",
+             *             "highlights": [],
+             *             "summary": "กราฟรายวันยังทรงตัว ส่วนรายเดือนยังแข็งแรง"
+             *           }
+             *         ],
+             *         "page": 1,
+             *         "pageSize": 10,
+             *         "total": 2,
+             *         "totalPages": 1
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["InsightPageEnvelope"];
+          };
+        };
+        /** @description Bad `page` or `pageSize`; `details` lists every one */
+        400: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "error": {
+             *         "code": "INVALID_PARAMETER",
+             *         "message": "page must be 1 or more, pageSize 1-50",
+             *         "details": [
+             *           {
+             *             "field": "pageSize",
+             *             "reason": "OUT_OF_RANGE"
+             *           }
+             *         ],
+             *         "requestId": "3f0c9a52-6b1d-4c8e-9a41-2f8e5c7d1b90",
+             *         "timestamp": "2026-12-16T01:00:00Z"
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["Error"];
+          };
+        };
+        401: components["responses"]["Unauthorized"];
+        500: components["responses"]["InternalError"];
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/market/insight": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Market-wide news of the day
+     * @description At most 5 market-wide news items picked from Finnhub general news, each with a Thai `why`, written once a day by
+     *     the 05:30 Bangkok job. `stale` is true when a newer trading day exists. `data` is null before the first run.
+     *     Never calls the AI.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description The newest market insight, or `data` null */
+        200: {
+          headers: {
+            "X-Request-Id": components["headers"]["RequestId"];
+            [name: string]: unknown;
+          };
+          content: {
+            /**
+             * @example {
+             *       "data": {
+             *         "asOfDate": "2026-12-15",
+             *         "createdAt": "2026-12-15T22:31:00Z",
+             *         "stale": false,
+             *         "items": [
+             *           {
+             *             "headline": "S&P 500 posts lowest close since April",
+             *             "source": "Reuters",
+             *             "url": "https://www.reuters.com/markets/example",
+             *             "publishedAt": "2026-12-16T08:42:00Z",
+             *             "why": "ตลาดโดยรวมยังอ่อนแรง หุ้นส่วนใหญ่ใน Watchlist จึงได้ป้ายระวัง"
+             *           }
+             *         ]
+             *       }
+             *     }
+             */
+            "application/json": components["schemas"]["MarketInsightEnvelope"];
+          };
+        };
+        401: components["responses"]["Unauthorized"];
+        500: components["responses"]["InternalError"];
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/watchlist": {
     parameters: {
       query?: never;
@@ -1556,6 +1869,103 @@ export interface components {
       | "RSI_OVERSOLD"
       | "TREND_STRONG"
       | "TREND_WEAK";
+    InsightSignal: {
+      /** @description Daily signal score of `asOfDate` */
+      score: number;
+      label: components["schemas"]["SignalLabel"];
+      /** @description Label of the stock's insight before this one; null when there is none */
+      previousLabel: components["schemas"]["SignalLabel"] | null;
+    };
+    /**
+     * @description HIGH: news about the company itself that can move the price a lot (earnings, guidance, lawsuit, regulation, merger, CEO change). MEDIUM: other news about the company. LOW: nothing notable.
+     * @enum {string}
+     */
+    InsightImportance: "HIGH" | "MEDIUM" | "LOW";
+    /**
+     * @description News against the chart label: SUPPORTS when it points the same way (good news on ADD, bad news on CAUTION), AGAINST the opposite way, NEUTRAL when unclear or the label is HOLD.
+     * @enum {string}
+     */
+    InsightStance: "SUPPORTS" | "AGAINST" | "NEUTRAL";
+    /**
+     * @description Ranking rule an Overview item matched: LABEL_CHANGED, HIGH_IMPORTANCE, BIG_MOVE (|changePercent| ≥ 3).
+     * @enum {string}
+     */
+    InsightHighlight: "LABEL_CHANGED" | "HIGH_IMPORTANCE" | "BIG_MOVE";
+    StockInsight: {
+      symbol: string;
+      /**
+       * Format: date
+       * @description Trading day of the signal the insight was written from
+       */
+      asOfDate: string;
+      /** Format: date-time */
+      createdAt: string;
+      /** @description A newer finished trading day exists; show the date */
+      stale: boolean;
+      signal: components["schemas"]["InsightSignal"];
+      /** @description That day's close against the close before, 2 decimals */
+      changePercent: number;
+      importance: components["schemas"]["InsightImportance"];
+      /** @description Thai, about 130–150 characters */
+      summary: string;
+      /** @description 1–3 Thai points about the chart */
+      points: string[];
+      /** @description At most 5 items, most important first; may be empty */
+      news: {
+        /** @description From Finnhub */
+        headline: string;
+        source: string;
+        url: string;
+        /** Format: date-time */
+        publishedAt: string;
+        /** @description Thai */
+        why: string;
+        stance: components["schemas"]["InsightStance"];
+      }[];
+    } | null;
+    StockInsightEnvelope: {
+      data?: components["schemas"]["StockInsight"];
+    };
+    InsightPageEnvelope: {
+      data?: {
+        items: {
+          symbol: string;
+          name: string;
+          /** Format: date */
+          asOfDate: string;
+          /** Format: date-time */
+          createdAt: string;
+          stale: boolean;
+          signal: components["schemas"]["InsightSignal"];
+          changePercent: number;
+          importance: components["schemas"]["InsightImportance"];
+          highlights: components["schemas"]["InsightHighlight"][];
+          summary: string;
+        }[];
+        page: number;
+        pageSize: number;
+        /** @description Watchlist stocks with an insight */
+        total: number;
+        totalPages: number;
+      };
+    };
+    MarketInsightEnvelope: {
+      data?: {
+        /** Format: date */
+        asOfDate: string;
+        /** Format: date-time */
+        createdAt: string;
+        stale: boolean;
+        items: {
+          headline: string;
+          source: string;
+          url: string;
+          /** Format: date-time */
+          publishedAt: string;
+          why: string;
+        }[];
+      } | null;
+    };
     WatchlistEnvelope: {
       data?: {
         items: components["schemas"]["WatchlistItem"][];
