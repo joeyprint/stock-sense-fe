@@ -11,13 +11,18 @@ const color = (token: Color) => `var(--color-${token})`;
 const WIDTH = 326;
 const FIGURE = 'mx-auto block w-full max-w-82 xl:max-w-105';
 
-/** 60 made-up daily bars: up for two thirds, then down and choppier. Same seed, same picture. */
-export const TREND_BARS: Bar[] = (() => {
-  let state = 5;
-  const random = () => {
+/** Numbers between 0 and 1 that come out the same for the same seed. */
+function seeded(seed: number) {
+  let state = seed;
+  return () => {
     state = (state * 16807) % 2147483647;
     return state / 2147483647;
   };
+}
+
+/** 60 made-up daily bars: up for two thirds, then down and choppier. Same seed, same picture. */
+export const TREND_BARS: Bar[] = (() => {
+  const random = seeded(5);
   let close = 100;
   return Array.from({ length: 60 }, (_, index) => {
     const open = close;
@@ -32,6 +37,35 @@ export const TREND_BARS: Bar[] = (() => {
     };
   });
 })();
+
+/** Shares traded on each of TREND_BARS: more on big moves, most on the fall. */
+export const VOLUMES = (() => {
+  const random = seeded(9);
+  return TREND_BARS.map(
+    (bar, index) =>
+      0.6 + Math.abs(bar.close - bar.open) * 0.35 + random() * 0.5 + (index >= 40 ? 0.4 : 0),
+  );
+})();
+
+/** Plain average over `length` values; none until there are enough. */
+export function sma(values: readonly number[], length: number) {
+  return values.map((_, index) =>
+    index < length - 1
+      ? null
+      : values.slice(index - length + 1, index + 1).reduce((sum, value) => sum + value, 0) / length,
+  );
+}
+
+/** VWAP: the average price so far, each bar's typical price weighted by its volume. */
+export function vwap(bars: readonly Bar[], volumes: readonly number[]) {
+  let traded = 0;
+  let shares = 0;
+  return bars.map((bar, index) => {
+    traded += ((bar.high + bar.low + bar.close) / 3) * volumes[index];
+    shares += volumes[index];
+    return traded / shares;
+  });
+}
 
 /** Exponential average, started at the first value. */
 export function ema(values: readonly number[], length: number) {
@@ -150,7 +184,7 @@ export type FigureLine = {
   color: Color;
   width?: number;
   dash?: [number, number];
-  /** Bars from 0 instead of a line: green above, red below (MACD). */
+  /** Bars from 0 instead of a line: in its colour above 0, red below (MACD, volume). */
   histogram?: boolean;
 };
 
@@ -174,7 +208,7 @@ function Line({
             y={Math.min(y(value), y(0))}
             width="4"
             height={Math.abs(y(value) - y(0))}
-            fill={color(value >= 0 ? 'success-300' : 'error-300')}
+            fill={color(value >= 0 ? token : 'error-300')}
           />
         ),
     );

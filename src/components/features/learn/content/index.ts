@@ -7,8 +7,10 @@ import { ema } from './ema';
 import { macd } from './macd';
 import { rsi } from './rsi';
 import { supertrend } from './supertrend';
+import { volume } from './volume';
+import { vwap } from './vwap';
 
-/** Written lessons by slug; the others still show "เร็วๆ นี้". */
+/** Every lesson's text by slug; a test checks none is missing. */
 export const LESSON_CONTENT: Partial<Record<string, LessonContent>> = {
   candlestick,
   ema,
@@ -18,4 +20,6 @@ export const LESSON_CONTENT: Partial<Record<string, LessonContent>> = {
   macd,
   bollinger,
   atr,
+  volume,
+  vwap,
 };
