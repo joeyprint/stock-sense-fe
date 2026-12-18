@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { Lottie } from '@/components/ui/Lottie';
 import { PriceChart, type ChartBar } from '@/components/ui/PriceChart';
 import type { Candles, ChartRange } from '@/lib/api/stocks';
-import { afterHoursEnd, isOutsideRegularHours } from '@/lib/marketHours';
+import { regularClose } from '@/lib/marketHours';
 import { cn } from '@/lib/utils';
 import { indicatorLegend, type IndicatorLayers } from '../indicatorLayers';
 import { RANGE_LABELS } from '../chartRanges';
@@ -73,12 +73,6 @@ export function ChartCard({
         )}
       >
         {candles && shownBar && <span>{barTime(shownBar, candles.intervalMinutes === 1440)}</span>}
-        {candles?.range === '1D' && (
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="size-3 rounded-sm border border-border bg-gray-100" />
-            ก่อนเปิดและหลังปิดตลาด
-          </span>
-        )}
         {candles && <span className="ml-auto">{INTERVAL_LABELS[candles.intervalMinutes]}</span>}
       </div>
       {/* Keeps its space while loading, so the chart does not jump. */}
@@ -109,12 +103,11 @@ export function ChartCard({
             onPointBar={setPointedBar}
             onExpand={onExpand}
             controlsHint={isFullScreen ? 'หมุนจอเพื่อดูกว้างขึ้น' : undefined}
-            isShaded={candles.range === '1D' ? isOutsideRegularHours : undefined}
-            // 1D runs to the end of after-hours, so the day grows from the left like other apps (Joey, 16 Dec).
-            // shortcut: half days end after-hours at 17:00, so the last 3 hours stay empty; fix when the API sends the day's close.
+            // 1D runs to the close, so the day grows from the left like other apps (Joey, 16 Dec).
+            // shortcut: half days close at 13:00, so the last 3 hours stay empty; fix when the API sends the day's close.
             room={
               candles.range === '1D' && candles.bars.length
-                ? { until: afterHoursEnd(candles.bars[0].time), step: candles.intervalMinutes * 60 }
+                ? { until: regularClose(candles.bars[0].time), step: candles.intervalMinutes * 60 }
                 : undefined
             }
             summary={summary}

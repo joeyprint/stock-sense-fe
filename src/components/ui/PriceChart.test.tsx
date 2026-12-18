@@ -63,7 +63,6 @@ jest.mock(
         }),
       };
     }),
-    AreaSeries: 'area-series',
     HistogramSeries: 'histogram-series',
     LineSeries: 'line-series',
     CandlestickSeries: 'candle-series',
@@ -165,55 +164,37 @@ it('shows intraday bars in Thai time, and leaves daily dates alone', () => {
   ]);
 });
 
-it('draws volume columns and shading only when asked', () => {
+it('draws volume columns only when asked', () => {
   const { unmount } = render(<PriceChart bars={RISING} summary="NVDA" />);
   expect(addSeries).toHaveBeenCalledTimes(1);
   unmount();
 
   addSeries.mockClear();
-  const isShaded = (time: number) => time === DAY;
-  render(<PriceChart bars={RISING} showVolume isShaded={isShaded} summary="NVDA" />);
-  // Shading first: later series are drawn on top.
-  expect(addSeries.mock.calls.map(([kind]) => kind)).toEqual([
-    'area-series',
-    'histogram-series',
-    'line-series',
-  ]);
+  render(<PriceChart bars={RISING} showVolume summary="NVDA" />);
+  // Volume first: later series are drawn on top.
+  expect(addSeries.mock.calls.map(([kind]) => kind)).toEqual(['histogram-series', 'line-series']);
   expect(setData).toHaveBeenCalledWith('histogram-series', [
     expect.objectContaining({ time: DAY, value: 100 }),
     expect.objectContaining({ time: 2 * DAY, value: 100 }),
   ]);
-  expect(setData).toHaveBeenCalledWith('area-series', [
-    expect.not.objectContaining({ topColor: 'transparent' }),
-    expect.objectContaining({ topColor: 'transparent' }),
-  ]);
 });
 
-it('keeps room after the bars up to a time, shaded too, so the day grows from the left', () => {
+it('keeps room after the bars up to a time, so the day grows from the left', () => {
   const step = 300;
   const opening = Date.UTC(2026, 11, 11, 14, 30) / 1000;
   const thai = (time: number) => time + 25200;
-  const isShaded = (time: number) => time >= opening + 2 * step;
   render(
     <PriceChart
       bars={[bar(opening, 10), bar(opening + step, 11)]}
-      isShaded={isShaded}
       room={{ until: opening + 4 * step, step }}
       summary="NVDA"
     />,
   );
-  // Two empty slots after the last bar: times with no value, in a series of their own.
+  // Two empty slots after the last bar, in a series of their own that draws nothing.
   expect(setData).toHaveBeenCalledWith('line-series', [
-    { time: thai(opening + 2 * step) },
-    { time: thai(opening + 3 * step) },
+    { time: thai(opening + 2 * step), value: 0 },
+    { time: thai(opening + 3 * step), value: 0 },
   ]);
-  // The shade covers the room as well as the bars.
-  expect(setData).toHaveBeenCalledWith(
-    'area-series',
-    [opening, opening + step, opening + 2 * step, opening + 3 * step].map((time) =>
-      expect.objectContaining({ time: thai(time) }),
-    ),
-  );
 });
 
 it('tells which bar is pointed at, and when none is', () => {

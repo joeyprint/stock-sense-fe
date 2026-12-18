@@ -52,3 +52,26 @@ it.each([
   expect(get).not.toHaveBeenCalled();
   expect(result.current.data).toBeUndefined();
 });
+
+it('keeps 1D lines at the times of the regular session only', async () => {
+  const at = (hour: number, minute: number) => Date.UTC(2026, 11, 11, hour, minute) / 1000;
+  get.mockImplementationOnce(async (_, range) => ({
+    ...makeIndicators(range, ['vwap']),
+    indicators: [
+      {
+        id: 'vwap',
+        placement: 'overlay',
+        levels: [],
+        zone: null,
+        lines: [
+          { name: 'vwap', points: [at(14, 25), at(14, 30)].map((time) => ({ time, value: 1 })) },
+        ],
+      },
+    ],
+  }));
+  const { result } = setup({ range: '1D', ids: ['vwap'] });
+  await waitFor(() => expect(result.current.data?.range).toBe('1D'));
+  expect(result.current.data?.indicators[0].lines[0].points).toEqual([
+    { time: at(14, 30), value: 1 },
+  ]);
+});

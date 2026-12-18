@@ -65,7 +65,8 @@ export function makeStockDetails(symbol: string, overrides: Partial<StockDetails
 /** Two bars, 100 → 110. */
 export function makeCandles(range: ChartRange, overrides: Partial<Candles> = {}) {
   const intervalMinutes = range === '1H' ? 1 : range === '1D' ? 5 : 1440;
-  const start = Date.UTC(2026, 11, 10) / 1000;
+  // 1D: 09:30 New York, inside the regular session that 1D shows.
+  const start = (Date.UTC(2026, 11, 10) + (range === '1D' ? 14.5 * 3600000 : 0)) / 1000;
   const candles: Candles = {
     symbol: 'NVDA',
     range,

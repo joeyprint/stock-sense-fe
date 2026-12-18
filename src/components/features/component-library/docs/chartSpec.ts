@@ -15,7 +15,6 @@ export const chartSpec: ComponentDocData['spec'] = [
     classes: 'timeScale.timeVisible',
   },
   { property: 'Volume', value: 'ล่าง 20% ของกราฟ', classes: 'success-300 / error-300' },
-  { property: 'พื้นนอกเวลาตลาด', value: 'เต็มความสูง', classes: 'gray-100' },
   {
     property: 'ซูม',
     value: 'นิ้ว · trackpad · คลิกกราฟแล้วหมุนล้อ (มีกรอบ) · Ctrl/⌘ + ล้อ · เห็นอย่างน้อย 10 แท่ง',
@@ -98,12 +97,6 @@ export const chartProps: ComponentDocData['props'] = [
     type: '() => void',
     defaultValue: '–',
     description: 'เพิ่มปุ่มดูเต็มจอในแถวปุ่มซูม (เห็นเมื่อจอแคบกว่า 1024 px) · เปิด Sheet variant="full"',
-  },
-  {
-    name: 'isShaded',
-    type: '(time: number) => boolean',
-    defaultValue: '–',
-    description: 'พื้นเทาหลังแท่งที่ตอบ true เช่น isOutsideRegularHours · ประกาศนอก component',
   },
   {
     name: 'onPointBar',

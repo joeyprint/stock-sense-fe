@@ -46,6 +46,6 @@ it('forgets the pointed bar when the range changes, and shows Thai time for shor
   const { rerender } = render(card(month));
   act(() => pointAt(month.bars[0]));
   rerender(card(day));
-  expect(screen.getByText('10 ธ.ค. 07:05 น.')).toBeInTheDocument();
+  expect(screen.getByText('10 ธ.ค. 21:35 น.')).toBeInTheDocument();
   expect(screen.getByText('ปิด').nextSibling).toHaveTextContent('110.00');
 });

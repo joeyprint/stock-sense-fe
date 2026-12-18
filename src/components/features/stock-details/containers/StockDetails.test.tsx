@@ -146,7 +146,6 @@ it('changes the period of the chart and of the price change together', async () 
   renderWithQuery(<StockDetails symbol="NVDA" />);
   expect(await screen.findByRole('figure', { name: 'NVDA 1 วัน ขึ้น 0.59%' })).toBeInTheDocument();
   expect(screen.getByText('แท่งละ 5 นาที')).toBeInTheDocument();
-  expect(screen.getByText('ก่อนเปิดและหลังปิดตลาด')).toBeInTheDocument();
 
   await user.click(screen.getByRole('radio', { name: '1M' }));
   expect(await screen.findByRole('figure', { name: 'NVDA 1 เดือน ลง 26.16%' })).toBeInTheDocument();

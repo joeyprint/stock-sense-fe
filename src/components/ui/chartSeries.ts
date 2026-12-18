@@ -1,5 +1,4 @@
 import {
-  AreaSeries,
   CandlestickSeries,
   HistogramSeries,
   LineSeries,
@@ -30,30 +29,6 @@ const priceColors = () => ({
   up: token('chart-up') || token('success-600'),
   down: token('chart-dn') || token('error-600'),
 });
-
-/** Gray background: an area filling the whole height, clear where not shaded. Add it first, so it sits behind. */
-export function addShade(
-  chart: IChartApi,
-  time: ToChartTime,
-  isShaded: (time: number) => boolean,
-): (slots: readonly { time: number }[]) => void {
-  const shade = chart.addSeries(AreaSeries, {
-    ...quiet,
-    priceScaleId: 'shade',
-    lineVisible: false,
-    crosshairMarkerVisible: false,
-    autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 1 } }),
-  });
-  shade.priceScale().applyOptions({ scaleMargins: { top: 0, bottom: 0 } });
-  const gray = token('gray-100');
-  return (slots) =>
-    shade.setData(
-      slots.map((slot) => {
-        const color = isShaded(slot.time) ? gray : 'transparent';
-        return { time: time(slot), value: 1, topColor: color, bottomColor: color };
-      }),
-    );
-}
 
 /** Volume columns along the bottom fifth. */
 export function addVolume(chart: IChartApi, time: ToChartTime): FillSeries {

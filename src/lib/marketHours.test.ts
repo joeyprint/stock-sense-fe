@@ -1,4 +1,4 @@
-import { afterHoursEnd, isOutsideRegularHours } from './marketHours';
+import { isOutsideRegularHours, regularClose } from './marketHours';
 
 it.each([
   // Winter: New York is UTC-5, so the market opens at 14:30 UTC (21:30 in Thailand).
@@ -16,16 +16,16 @@ it.each([
 
 it.each([
   {
-    name: 'winter: 20:00 New York is 01:00 UTC the next day',
+    name: 'winter: 16:00 New York is 21:00 UTC',
     time: '2026-12-11T14:30:00Z',
-    end: '2026-12-12T01:00:00Z',
+    end: '2026-12-11T21:00:00Z',
   },
-  { name: 'summer: an hour earlier', time: '2026-07-01T08:00:00Z', end: '2026-07-02T00:00:00Z' },
+  { name: 'summer: an hour earlier', time: '2026-07-01T13:30:00Z', end: '2026-07-01T20:00:00Z' },
   {
-    name: 'pre-market counts as the same New York day',
-    time: '2026-12-11T09:00:00Z',
-    end: '2026-12-12T01:00:00Z',
+    name: 'late evening UTC is still the same New York day',
+    time: '2026-12-11T20:55:00Z',
+    end: '2026-12-11T21:00:00Z',
   },
-])('afterHoursEnd, $name', ({ time, end }) => {
-  expect(afterHoursEnd(Date.parse(time) / 1000)).toBe(Date.parse(end) / 1000);
+])('regularClose, $name', ({ time, end }) => {
+  expect(regularClose(Date.parse(time) / 1000)).toBe(Date.parse(end) / 1000);
 });
