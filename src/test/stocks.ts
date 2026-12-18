@@ -122,6 +122,7 @@ export function makeWatchlistItem(symbol: string, overrides: Partial<WatchlistIt
       previousClose: 127.53,
       changePercent: 0.59,
       sparkline: [120, 124, 127.53],
+      sparklineDay: [125.1, 126.4, 127.53],
     },
     ...overrides,
   };

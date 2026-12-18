@@ -9,6 +9,12 @@ it('draws one point per price, highest price at the top', () => {
   expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
 });
 
+it('leaves the rest of its places empty, so a line that grows over the day starts at the left', () => {
+  const { container } = render(<Sparkline points={[10, 20, 15]} slots={5} />);
+  // 5 places over 64px: 0, 16, 32 drawn, 48 and 64 still to come.
+  expect(container.querySelector('path')).toHaveAttribute('d', 'M0.0 20.0 L16.0 2.0 L32.0 11.0');
+});
+
 it.each([
   { points: [10, 12], colour: 'text-chart-up' },
   { points: [12, 10], colour: 'text-chart-dn' },

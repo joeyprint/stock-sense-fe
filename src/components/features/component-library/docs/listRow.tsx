@@ -15,7 +15,11 @@ export const listRowDoc: ComponentDocData = {
     preview: <WatchRowDemo tickers={['AAPL']} />,
     parts: [
       { title: 'Ticker + ชื่อ', detail: '14px ตัวหนา / 12px' },
-      { title: 'กราฟย่อ', detail: '1 เดือน · สีตามทิศ (Sparkline)' },
+      {
+        title: 'กราฟย่อ',
+        detail:
+          'วันนี้ 09:30–16:00 นิวยอร์ก ทุก 5 นาที · ระหว่างวันเส้นงอกจากซ้าย · ตลาดปิดแสดงวันล่าสุด · สีตามทิศ (Sparkline)',
+      },
       { title: 'ราคา + เปลี่ยนแปลง', detail: 'ชิดขวา · tabular' },
       { title: 'สัญญาณ', detail: 'Signal chip' },
       { title: 'ทั้งแถว', detail: 'แตะเปิด Stock Details · สูง 64' },
