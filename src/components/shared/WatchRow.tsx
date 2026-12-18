@@ -14,8 +14,10 @@ type WatchRowProps = {
   price: number | null;
   /** Percent change today. */
   change: number | null;
-  /** About a month of closes for the mini chart. */
+  /** Prices for the mini chart, oldest first. */
   spark?: readonly number[];
+  /** Places the mini chart fills over the day (see Sparkline). */
+  sparkSlots?: number;
   /** null: the column is there but the stock has no signal yet (under 60 days); left out: no column. */
   signal?: SignalLabel | null;
   /** From the backend: inactive stocks stopped trading. */
@@ -40,6 +42,7 @@ export function WatchRow(props: WatchRowProps) {
     price,
     change,
     spark = [],
+    sparkSlots,
     signal,
     status = 'active',
     href,
@@ -108,7 +111,11 @@ export function WatchRow(props: WatchRowProps) {
           {/* Under 304px inside the padding (phones below 375px) the chart goes, so the ticker has room. */}
           <div className="shrink-0 @max-[19rem]:hidden @lg:flex-1">
             {/* Wider in a table, with the line kept at 2px. */}
-            <Sparkline points={spark} className="@lg:h-8.25 @lg:w-24 @lg:*:stroke-[1.35]" />
+            <Sparkline
+              points={spark}
+              slots={sparkSlots}
+              className="@lg:h-8.25 @lg:w-24 @lg:*:stroke-[1.35]"
+            />
           </div>
           {/* Fixed widths, so chart, price and signal line up from row to row. */}
           <div className="w-18 shrink-0 text-right @lg:flex @lg:w-1/2 @lg:items-center">

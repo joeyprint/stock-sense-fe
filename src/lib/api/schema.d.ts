@@ -599,12 +599,13 @@ export interface paths {
     get: {
       parameters: {
         query: {
-          /** @description Chart range, exact case. `1H` has no indicators */
-          range: "1D" | "1M" | "6M" | "1Y" | "YTD";
+          /** @description Chart range, exact case */
+          range: "1H" | "1D" | "1M" | "6M" | "1Y" | "YTD";
           /**
            * @description Comma-separated indicator ids, each once, answered in this order.
            *     `1M`, `6M`, `1Y`, `YTD`: `ema20`, `ema50`, `ema200`, `supertrend` (10, 3), `bb20` (20, 2) drawn on the price;
-           *     `rsi14`, `macd` (12, 26, 9), `adx14`, `atr14`, `volumeAvg20` in a panel below. `1D`: `vwap` only.
+           *     `rsi14`, `macd` (12, 26, 9), `adx14`, `atr14`, `volumeAvg20` in a panel below. `1H`, `1D`: `vwap` only,
+           *     the session VWAP from 04:00 New York (on `1H` from 1-minute bars, so it continues the `1D` line; a `1H` candle outside 04:00–20:00 is null).
            */
           indicators: string;
         };
@@ -1137,6 +1138,12 @@ export interface paths {
              *                 121.5,
              *                 132.82,
              *                 125.57
+             *               ],
+             *               "sparklineDay": [
+             *                 125.1,
+             *                 124.8,
+             *                 124.9,
+             *                 124.45
              *               ]
              *             },
              *             "signal": {
@@ -1162,6 +1169,11 @@ export interface paths {
              *                 690.1,
              *                 724.75,
              *                 703.5
+             *               ],
+             *               "sparklineDay": [
+             *                 703.9,
+             *                 703.2,
+             *                 702.9
              *               ]
              *             },
              *             "signal": {
@@ -1291,6 +1303,12 @@ export interface paths {
              *             121.5,
              *             132.82,
              *             125.57
+             *           ],
+             *           "sparklineDay": [
+             *             125.1,
+             *             124.8,
+             *             124.9,
+             *             124.45
              *           ]
              *         },
              *         "signal": {
@@ -1449,6 +1467,11 @@ export interface paths {
              *                 690.1,
              *                 724.75,
              *                 703.5
+             *               ],
+             *               "sparklineDay": [
+             *                 703.9,
+             *                 703.2,
+             *                 702.9
              *               ]
              *             },
              *             "signal": {
@@ -1475,6 +1498,12 @@ export interface paths {
              *                 121.5,
              *                 132.82,
              *                 125.57
+             *               ],
+             *               "sparklineDay": [
+             *                 125.1,
+             *                 124.8,
+             *                 124.9,
+             *                 124.45
              *               ]
              *             },
              *             "signal": {
@@ -1721,10 +1750,10 @@ export interface components {
         /** @enum {string} */
         range: "1D" | "1M" | "6M" | "1Y" | "YTD";
         /**
-         * @description Minutes per bar: 5 for 1D, 1440 for one trading day (1M-YTD)
+         * @description Minutes per bar: 1 for 1H, 5 for 1D, 1440 for one trading day (1M-YTD)
          * @enum {integer}
          */
-        intervalMinutes: 5 | 1440;
+        intervalMinutes: 1 | 5 | 1440;
         /** @description In the order asked */
         indicators: {
           /** @example rsi14 */
@@ -1794,6 +1823,12 @@ export interface components {
         changePercent: number | null;
         /** @description Daily closes from the 1M reference close onward, oldest first (about 22 points) */
         sparkline: number[];
+        /**
+         * @description Regular-session 5-minute closes of one trading day, oldest first: point i is the close of the bar starting at 09:30 + 5·i minutes New York, so draw it on 78 slots.
+         *     A slot without trades repeats the point before (the previous close for the first). While the market is open the line grows (data is 15 minutes old, the first point appears about 09:50);
+         *     before that and when closed it is the last trading day, full. A half day stops at 42 points. Empty when the stock had no regular-session trade that day.
+         */
+        sparklineDay: number[];
       } | null;
       /** @description The daily rating, equal to `signal.daily` of `GET /api/v1/stocks/{symbol}`. Null when inactive or under 60 finished days. */
       signal: {

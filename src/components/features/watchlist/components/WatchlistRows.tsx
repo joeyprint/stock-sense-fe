@@ -3,6 +3,9 @@ import { useLongPress } from '@/hooks/useLongPress';
 import type { WatchlistItem } from '@/lib/api/watchlist';
 import { SwipeToRemove } from './SwipeToRemove';
 
+// Five-minute closes 09:30–16:00 New York: today's line starts at the left and grows to the right.
+const DAY_SLOTS = 78;
+
 type WatchlistRowsProps = {
   items: WatchlistItem[];
   /** A stock that stopped trading has no page of its own. */
@@ -35,7 +38,8 @@ export function WatchlistRows({
                 name={item.name}
                 price={item.quote?.last ?? null}
                 change={item.quote?.changePercent ?? null}
-                spark={item.quote?.sparkline}
+                spark={item.quote?.sparklineDay}
+                sparkSlots={DAY_SLOTS}
                 signal={item.signal?.label ?? null}
                 href={`/stocks/${item.symbol}`}
               />
