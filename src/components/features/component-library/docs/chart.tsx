@@ -1,5 +1,4 @@
 import { PriceChart } from '@/components/ui/PriceChart';
-import { ExtendedHoursDemo } from '../components/demos/ExtendedHoursDemo';
 import { PriceChartDemo } from '../components/demos/PriceChartDemo';
 import { sampleBars, sampleOverlays, samplePanels } from '../components/demos/sampleBars';
 
@@ -64,11 +63,6 @@ export const chartDoc: ComponentDocData = {
           className={TILE_CHART}
         />
       ),
-    },
-    {
-      title: 'นอกเวลาตลาด',
-      caption: 'isShaded · พื้นเทาคือก่อนเปิดและหลังปิด',
-      preview: <ExtendedHoursDemo className={TILE_CHART} />,
     },
     {
       title: 'เส้นทับราคา',

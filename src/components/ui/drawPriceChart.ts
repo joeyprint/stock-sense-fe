@@ -8,7 +8,6 @@ import {
 import {
   addCandles,
   addPriceLine,
-  addShade,
   addVolume,
   token,
   type ChartBar,
@@ -30,8 +29,6 @@ export type PriceChartOptions = {
   showVolume?: boolean;
   /** Tag on the price axis with the close of the last bar on screen. */
   showLastPrice?: boolean;
-  /** Gray background behind the bars this returns true for. Define it outside the component: a new function redraws the chart. */
-  isShaded?: (time: number) => boolean;
   /** The bar under the mouse or a held finger, null when there is none. A new function redraws the chart: pass a state setter. */
   onPointBar?: (bar: ChartBar | null) => void;
   /** The time axis runs on to `until`, a slot every `step` seconds, so bars still to come grow from the left (1D in the session). */
@@ -62,7 +59,7 @@ const THAI_OFFSET_SECONDS = 25200;
 export function drawPriceChart(
   element: HTMLElement,
   bars: readonly ChartBar[],
-  { type, showVolume, showLastPrice, isShaded, onPointBar, room }: PriceChartOptions,
+  { type, showVolume, showLastPrice, onPointBar, room }: PriceChartOptions,
 ): DrawnChart {
   // Daily bars are stamped 00:00 UTC of their trading date: moving those would be wrong.
   const intraday = bars.some((bar) => bar.time % DAY_SECONDS !== 0);
@@ -100,8 +97,7 @@ export function drawPriceChart(
   });
   const timeScale = chart.timeScale();
 
-  // Back to front: later series are drawn on top. The shade also covers the room, e.g. after-hours still to come.
-  const shade = isShaded && addShade(chart, time, isShaded);
+  // Back to front: later series are drawn on top.
   const series: FillSeries[] = [];
   if (showVolume) series.push(addVolume(chart, time));
   const addPrice = type === 'candle' ? addCandles : addPriceLine;
@@ -114,7 +110,16 @@ export function drawPriceChart(
     getComputedStyle(element).fontFamily,
   );
   // Times with no value: they hold the room on the axis and draw nothing.
-  const roomSeries = room && chart.addSeries(LineSeries, { visible: false });
+  // Values on a scale of its own, drawn clear: times with no value do not stretch the axis.
+  const roomSeries =
+    room &&
+    chart.addSeries(LineSeries, {
+      priceScaleId: 'room',
+      lineVisible: false,
+      crosshairMarkerVisible: false,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
 
   let drawnBars: readonly ChartBar[] = [];
   // The bars, then the room after them: zooming and "the whole range" count both.
@@ -130,9 +135,8 @@ export function drawPriceChart(
     const view = before && keepView(before, slots, [...newBars, ...future]);
     drawnBars = newBars;
     slots = [...newBars, ...future];
-    if (shade) shade(slots);
     series.forEach((fill) => fill(newBars));
-    roomSeries?.setData(future.map((slot) => ({ time: time(slot) })));
+    roomSeries?.setData(future.map((slot) => ({ time: time(slot), value: 0 })));
     if (view) timeScale.setVisibleLogicalRange(view);
     else timeScale.fitContent();
   };

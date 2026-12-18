@@ -14,14 +14,14 @@ const newYorkParts = new Intl.DateTimeFormat('en-US', {
   hourCycle: 'h23',
 });
 
-/** 20:00 in New York, when after-hours ends, on the New York date of `unixSeconds`. */
-export function afterHoursEnd(unixSeconds: number) {
+/** 16:00 in New York, when the regular session ends, on the New York date of `unixSeconds`. */
+export function regularClose(unixSeconds: number) {
   const part = (date: number, type: string) =>
     Number(newYorkParts.formatToParts(date).find((p) => p.type === type)!.value);
   const date = unixSeconds * 1000;
-  // 20:00 as if New York were UTC, then moved by New York's offset that evening.
-  const guess = Date.UTC(part(date, 'year'), part(date, 'month') - 1, part(date, 'day'), 20);
-  const offsetHours = part(guess, 'hour') - 20;
+  // 16:00 as if New York were UTC, then moved by New York's offset that afternoon.
+  const guess = Date.UTC(part(date, 'year'), part(date, 'month') - 1, part(date, 'day'), 16);
+  const offsetHours = part(guess, 'hour') - 16;
   return (guess - offsetHours * 3600000) / 1000;
 }
 
