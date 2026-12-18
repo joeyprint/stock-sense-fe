@@ -4,7 +4,7 @@ import { closes, LineMark, PanelFigure, PriceFigure, rsi as strength, TREND_BARS
 
 const RSI = strength(closes(TREND_BARS));
 
-// shortcut: Joey checks these words in the PR; the intro and zones are the Hi-fi Help board's.
+// shortcut: Joey checks these words in the PR; the intro, zones and their colours are the Hi-fi Help board's.
 export const rsi: LessonContent = {
   intro:
     'บอกว่าตอนนี้คนแห่ซื้อหรือแห่ขายหุ้นตัวนี้มากเกินไปหรือยัง ค่าอยู่ระหว่าง 0 ถึง 100 ดูจากแรงขึ้นเทียบกับแรงลงในช่วง 14 วัน',
@@ -58,9 +58,9 @@ export const rsi: LessonContent = {
     ],
   },
   read: [
-    { tone: 'hold', tag: 'เกิน 70', text: 'ซื้อกันร้อนเกินไป ระวังราคาย่อ' },
+    { tone: 'dn', tag: 'เกิน 70', text: 'ซื้อกันร้อนเกินไป ระวังราคาย่อ' },
     { tone: 'plain', tag: '30 ถึง 70', text: 'กลางๆ ยังไม่ร้อนหรือเย็นเกินไป' },
-    { tone: 'hold', tag: 'ต่ำกว่า 30', text: 'ขายกันมากเกินไป อาจใกล้เด้ง' },
+    { tone: 'up', tag: 'ต่ำกว่า 30', text: 'ขายกันมากเกินไป อาจใกล้เด้ง' },
   ],
   inApp: {
     tryStock: 'NVDA',

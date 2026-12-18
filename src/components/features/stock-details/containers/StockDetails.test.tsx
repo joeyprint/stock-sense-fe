@@ -16,6 +16,7 @@ import {
 } from '@/test/stocks';
 import { StockDetails } from './StockDetails';
 
+jest.mock('next/navigation', () => ({ useRouter: () => ({ push: jest.fn() }) }));
 jest.mock('next/link', () => jest.requireActual('@/test/MockLink'));
 jest.mock('@/lib/api/stocks', () => ({
   getCandles: jest.fn(),

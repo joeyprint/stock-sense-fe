@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/utils';
 import { LessonContents } from './LessonContents';
-import { LESSON_PARTS, type LessonContent, type ReadTone } from '../lessonContent';
+import { LESSON_PARTS, TONE_CLASSES, type LessonContent } from '../lessonContent';
 
 /** A neighbouring lesson for the cards at the end; none: the card goes back to every lesson. */
 export type LessonLink = { slug: string; title: string; tagline: string; number: number };
@@ -24,14 +24,6 @@ type LessonArticleProps = {
   next?: LessonLink;
   /** Every other lesson, for the desktop side panel. */
   others: { slug: string; title: string }[];
-};
-
-// The Signal chip's colours (Hi-fi .sig up / hold / dn / chip).
-const TONES: Record<ReadTone, string> = {
-  up: 'bg-up-bg text-up',
-  hold: 'bg-warning-50 text-warning-800',
-  dn: 'bg-dn-bg text-dn',
-  plain: 'bg-primary-100 text-primary-800',
 };
 
 function Part({ index, children }: { index: number; children: ReactNode }) {
@@ -145,7 +137,7 @@ export function LessonArticle({
                     <span
                       className={cn(
                         'flex w-31 shrink-0 items-center gap-2 rounded-full px-3 py-1 text-small font-bold xl:w-33',
-                        TONES[tone],
+                        TONE_CLASSES[tone],
                       )}
                     >
                       {mark}
