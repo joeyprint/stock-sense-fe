@@ -1,4 +1,4 @@
-import { adx, bollinger, closes, macd, rsi, supertrend, TREND_BARS } from './figures';
+import { adx, bollinger, closes, macd, rsi, sma, supertrend, TREND_BARS, vwap } from './figures';
 
 it('keeps the Supertrend under the price going up, over it going down, and turns once on the sample', () => {
   const { up, down } = supertrend(TREND_BARS);
@@ -47,4 +47,11 @@ it('reads ADX high while the sample climbs steadily, lower at its turn', () => {
   expect(values.slice(0, 27).every((value) => value === null)).toBe(true);
   expect(values[38]).toBeGreaterThan(25);
   expect(Math.min(...values.slice(40, 50).map(Number))).toBeLessThan(values[38]!);
+});
+
+it('averages volume plainly, and weighs VWAP by volume', () => {
+  expect(sma([1, 2, 3, 4], 2)).toEqual([null, 1.5, 2.5, 3.5]);
+  const bar = (price: number) => ({ open: price, high: price, low: price, close: price });
+  // 10 at volume 3 and 20 at volume 1: 12.5, not the plain 15.
+  expect(vwap([bar(10), bar(20)], [3, 1])).toEqual([10, 12.5]);
 });
