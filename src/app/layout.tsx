@@ -20,6 +20,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="th" className={`${lato.variable} ${chakra.variable} antialiased`}>
+      <head>
+        {/* Not metadata.manifest: Next adds use-credentials only on Vercel, and IAP blocks a manifest fetched without the cookie. */}
+        <link rel="manifest" href="/site.webmanifest" crossOrigin="use-credentials" />
+      </head>
       <body>
         <QueryProvider>{children}</QueryProvider>
         <Toaster />
